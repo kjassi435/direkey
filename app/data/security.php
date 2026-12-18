@@ -46,10 +46,12 @@ function release_data(): array
             ['date' => '2026-12-01', 'title' => 'Documentation release 1.0.0', 'text' => 'First public documentation release for D Key 7 and D Key 5. No firmware files are published for download.'],
             ['date' => '2026-12-17', 'title' => 'Seed-generation remediation note published', 'text' => 'Public remediation note for seed generation in D Key 7 and D Key 5 published with file hash and limits. No independent audit is published.'],
             ['date' => '2026-12-17', 'title' => 'Status page verified', 'text' => 'Status page and status.json checked. No public firmware download is listed.'],
+            ['date' => '2026-12-18', 'title' => 'Security evidence roadmap published', 'text' => 'The audit status page now publishes a dated roadmap for the independent security assessment, signed firmware releases, reproducible builds and firmware source publication. No engagement is signed yet.'],
         ],
         'changelog' => [
             ['date' => '2026-12-17', 'text' => 'Initial status page publication. Added machine-readable status.json.'],
             ['date' => '2026-12-18', 'text' => 'Removed public firmware download claims until signed release files and a release key are available.'],
+            ['date' => '2026-12-18', 'text' => 'Published the security evidence roadmap on the audit status page. No audit engagement, firmware release or source repository exists yet.'],
         ],
     ];
     return $data;
@@ -66,6 +68,7 @@ function security_pages(): array
                 ['heading' => 'What we publish today', 'paragraphs' => [
                     'Dire Key publishes verification steps, a dated status page and a seed-generation remediation note (<a href="/blog/seed-generation-audit-review">read the note</a>). This material is vendor-authored release documentation, not an independent audit. We do not present another vendor’s report, incident history or contributor list as our own.',
                     'A security claim is only useful if you can check it. Each control below states what it proves and what it does not prove. If a claim has no evidence yet, we say so.',
+                    'A public <a href="/security/audits">independent review roadmap</a> states what we intend to commission and publish next: an independent security assessment, signed firmware releases, reproducible build instructions and firmware source publication. Each item shows its current status.',
                 ]],
                 ['heading' => 'Four checks you can run', 'list' => [
                     '<strong>Read the design notes.</strong> Understand how the seed is split across the main processor and two secure elements.',
@@ -223,11 +226,21 @@ function security_pages(): array
         'audits' => [
             'title' => 'Audit status and release verification',
             'kicker' => 'Security · Evidence',
-            'summary' => 'No independent audit has been published. This page states the current status and the release evidence we publish instead.',
+            'summary' => 'No independent audit has been published. This page states the current status, our independent review roadmap, and the release evidence we publish instead.',
             'sections' => [
                 ['heading' => 'Current status', 'paragraphs' => [
                     'No independent security audit or laboratory review of Dire Key products has been published.',
                     'We publish a seed-generation remediation note, verification guidance, disclosure history and a dated status page. No public firmware download, release manifest, SHA-256 hash or signature file is published yet. This material is vendor-authored release documentation.',
+                ]],
+                ['heading' => 'Independent review roadmap', 'paragraphs' => [
+                    'We treat independent review as a planned obligation, not a marketing slogan. The roadmap below states what we intend to commission and publish, and each item shows its current status. No engagement is signed yet, and no completion date is promised until a contract exists. This page is updated the day any item changes status.',
+                ]],
+                ['heading' => 'Roadmap items and publication standard', 'table' => [
+                    ['Roadmap item', 'Current status', 'What will be published'],
+                    ['Independent security assessment', 'Not commissioned yet', 'The named reviewer and report date; the exact hardware revision, firmware version and source commit reviewed; the scope with explicit exclusions; a findings summary with severity and remediation status; and a link to the primary report.'],
+                    ['Signed firmware releases', 'Not published yet', 'Firmware images with a release manifest, SHA-256 hashes, a detached signature and the Dire Key release key fingerprint on the verification page.'],
+                    ['Reproducible build instructions', 'Not published yet', 'Build steps and toolchain details so an independent party can rebuild the firmware image and confirm it matches the published hash.'],
+                    ['Firmware source publication', 'Not published yet', 'A public source repository for the firmware, referenced from this page with a license statement.'],
                 ]],
                 ['heading' => 'Release evidence we publish', 'list' => [
                     'A dated security status page that states no public firmware release is available yet.',

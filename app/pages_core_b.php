@@ -159,7 +159,7 @@ function page_security_status(): array
         <h2>What to do</h2>
         <ul><li><strong>Creating a new seed:</strong> follow the first-run checklist, add private user entropy and complete a recovery drill.</li><li><strong>Using an existing seed:</strong> keep firmware current when releases are available, then confirm the seed is not affected by any advisory. If in doubt, migrate to a new seed.</li><li><strong>Older hardware:</strong> legacy D Key 3 and D Key 1 do not receive new features. If a legacy seed is affected, create a new seed on current hardware.</li><li><strong>Passphrase wallets:</strong> a passphrase does not repair a weak seed. Migrate the base seed and recreate the passphrase wallet.</li><li><strong>Multisig:</strong> replace every affected key. Do not reuse an affected seed as a co-signer.</li></ul>
         <h2>Release verification</h2>
-        <p>We publish a seed-generation remediation note and verification guidance. No firmware files are published for download yet, and no independent audit has been published. Read <a href="/blog/seed-generation-audit-review">the note</a> and <a href="/security/audits">audit status</a> for scope and limits.</p>
+        <p>We publish a seed-generation remediation note and verification guidance. No firmware files are published for download yet, and no independent audit has been published. Read <a href="/blog/seed-generation-audit-review">the note</a> and the <a href="/security/audits">audit status and independent review roadmap</a> for scope, limits and planned evidence.</p>
         <h2>Open follow-ups</h2>
         <p>None. No open remediation or migration work is listed as of 17 Dec 2026.</p>
         <h2>Timeline</h2>
