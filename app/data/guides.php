@@ -54,7 +54,7 @@ function guides_data(): array
                 ['Inspect the bag', 'Check the tamper-evident bag, record the number and open it only if intact.', 'The bag is intact and the number is recorded.'],
                 ['Power on and check Genuine', 'Insert the battery. Compare the screen number with the bag. Check Genuine before PIN entry.', 'The numbers match and the device is genuine.'],
                 ['Set PIN and anti-phishing words', 'Type the first PIN prefix, read the two words and memorise them. Finish the PIN.', 'You recognise the word pair.'],
-                ['Update firmware', 'Stop at the main menu. Install the verified release and confirm the version.', 'The LCD shows the recommended version.'],
+                ['Check firmware status', 'Stop at the main menu. Check the security status page; no public firmware download is available yet. Install any signed release that is published and confirm the version.', 'You know the device version and whether an update is available.'],
                 ['Create and back up a seed', 'Generate a seed with private entropy. Write it down, pass the quiz and test recovery.', 'The backup is tested.'],
             ],
             [
@@ -76,7 +76,7 @@ function guides_data(): array
                 ['Inspect the bag', 'Check the tamper-evident bag, record the number and open it only if intact.', 'The bag is intact and the number is recorded.'],
                 ['Power on and check Genuine', 'Connect power-only USB. Compare the screen number with the bag. Check Genuine before PIN entry.', 'The numbers match and the device is genuine.'],
                 ['Set PIN and anti-phishing words', 'Type the first PIN prefix, read the two words and memorise them. Finish the PIN.', 'You recognise the word pair.'],
-                ['Update firmware', 'Stop at the main menu. Install the verified release and confirm the version.', 'The OLED shows the recommended version.'],
+                ['Check firmware status', 'Stop at the main menu. Check the security status page; no public firmware download is available yet. Install any signed release that is published and confirm the version.', 'You know the device version and whether an update is available.'],
                 ['Create and back up a seed', 'Generate a seed with private entropy. Write it down, pass the quiz and test recovery.', 'The backup is tested.'],
             ],
             [

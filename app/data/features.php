@@ -97,27 +97,27 @@ function start_data(): array
 {
     return [
         'hub_steps' => [
-            ['title' => 'First run', 'text' => 'Inspect the bag, set your PIN, update firmware and create a seed with your own entropy.', 'href' => '/start/first-run'],
+            ['title' => 'First run', 'text' => 'Inspect the bag, set your PIN, check the firmware status and create a seed with your own entropy.', 'href' => '/start/first-run'],
             ['title' => 'Choose D Key 7 or D Key 5', 'text' => 'Pick the screen, input and signing paths that fit how you will use the device.', 'href' => '/start/choose-model'],
             ['title' => 'Back up first', 'text' => 'Write the seed clearly, add a metal or encrypted backup and test recovery before the stack.', 'href' => '/start/backup-first'],
-            ['title' => 'Update and verify firmware', 'text' => 'Check the current release, verify the hash and signature, then confirm the version on the device.', 'href' => '/start/firmware-update'],
+            ['title' => 'Update and verify firmware', 'text' => 'Check the security status page. No public firmware download exists yet; when a signed release is published, verify the hash and signature, then confirm the version on the device.', 'href' => '/start/firmware-update'],
         ],
         'first-run' => [
             'title' => 'First run',
-            'summary' => 'Take an unopened Dire Key hardware device to a tested backup and recovery drill. Stop at the main menu to update firmware before you create, import or restore a seed.',
-            'outcome' => 'A device with a PIN you chose, a verified firmware version, a seed with a tested backup and a completed recovery drill.',
-            'warning' => 'Do not create, import or restore a seed until you have checked the bag, set your PIN and installed the recommended firmware. If the bag number and the screen number do not match, stop and contact support. Never type a seed into this website or any support form.',
+            'summary' => 'Take an unopened Dire Key hardware device to a tested backup and recovery drill. Stop at the main menu and check the firmware status before you create, import or restore a seed.',
+            'outcome' => 'A device with a PIN you chose, the on-device firmware version checked against the security status page, a seed with a tested backup and a completed recovery drill.',
+            'warning' => 'Do not create, import or restore a seed until you have checked the bag, set your PIN and checked the security status page (installing any signed release that is published). If the bag number and the screen number do not match, stop and contact support. Never type a seed into this website or any support form.',
             'steps' => [
                 ['title' => 'Inspect the bag and device', 'text' => 'Check the tamper-evident bag for cuts, resealing or missing pieces. Note the bag number. Open it only after you are satisfied.', 'outcome' => 'The bag is intact and the number is recorded.'],
                 ['title' => 'Power on and check the bag number', 'text' => 'Insert a battery or connect power-only USB. Compare the number on the screen with the bag and tear-off tab. Check the Genuine status before you enter a PIN.', 'outcome' => 'The numbers match and the device shows Genuine.'],
                 ['title' => 'Set a PIN and learn the anti-phishing words', 'text' => 'Choose a PIN you can remember. Split it into two parts. After the first part, read the two words and memorise them. Never share them.', 'outcome' => 'You can enter the PIN and recognise the word pair.'],
-                ['title' => 'Update firmware before creating a seed', 'text' => 'Stop at the main menu. Follow the firmware update guide. Verify the hash and signature before you install. Confirm the version on the device.', 'outcome' => 'The device runs the recommended release.'],
+                ['title' => 'Check firmware status before creating a seed', 'text' => 'Stop at the main menu. Open the security status page. No public firmware download is available yet. If a signed release is published, follow the firmware update guide and verify the hash and signature before you install. Confirm the version shown on the device against the status page.', 'outcome' => 'You know the current firmware version and whether a signed update is available.'],
                 ['title' => 'Create a seed with your own entropy', 'text' => 'Start seed generation. Add private user entropy with unpredictable key presses, dice rolls or coin flips. Do not use a seed from a website or a photo.', 'outcome' => 'The device shows a new 24-word seed.'],
                 ['title' => 'Write and verify the backup', 'text' => 'Write every word clearly in sequence. Run the device backup quiz. Store the seed apart from the passphrase and the device.', 'outcome' => 'The backup quiz passes and the words are readable.'],
                 ['title' => 'Run a recovery drill', 'text' => 'Restore the seed on a spare device. Confirm the same addresses appear. Do not skip this step.', 'outcome' => 'The restored device matches the original.'],
             ],
             'faqs' => [
-                ['q' => 'Can I skip the firmware update?', 'a' => '<p>No. Update before you create, import or restore a seed. An update later does not repair a seed created with a weakened random generator.</p>'],
+                ['q' => 'Can I skip the firmware check?', 'a' => '<p>No. Check the security status page before you create, import or restore a seed, and install any signed release that is published. An update later does not repair a seed created with a weakened random generator.</p>'],
                 ['q' => 'Do I need a computer?', 'a' => '<p>No. Setup and recovery work on the device itself. The signer can stay offline.</p>'],
             ],
         ],
@@ -159,7 +159,7 @@ function start_data(): array
         'firmware-update' => [
             'title' => 'Update and verify firmware',
             'summary' => 'When a signed firmware release is available, verify it before you install and confirm the version on the device. No public firmware download exists yet.',
-            'outcome' => 'A device running a verified release, with a verified hash and signature.',
+            'outcome' => 'When a signed release is published: a device running that verified release, with the hash and signature checked before install. Today, a checked status page and the confirmed on-device version.',
             'warning' => 'An update does not repair an existing weakened seed. If a release note says a seed must be migrated, updating the firmware is not enough. Follow the migration guide. Never install a build from a random mirror.',
             'steps' => [
                 ['title' => 'Check the current status', 'text' => 'Open the security status page. No public firmware download is available yet. When a release is published, confirm the recommended version for your model and read any open advisory.', 'outcome' => 'You know whether a release is available and which version to install.'],

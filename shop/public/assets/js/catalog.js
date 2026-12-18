@@ -133,7 +133,7 @@
     var priceHtml = avail
       ? '<span class="pd-price">' + money(p.price_cents) + ' USD</span>' +
         (p.compare_at_cents ? '<span class="pd-compare">' + money(p.compare_at_cents) + '</span>' : '') +
-        '<span class="badge badge-green">' + esc(p.status || "In stock") + '</span>'
+        '<span class="badge badge-green">' + esc(p.status || "Available to order") + '</span>'
       : '<span class="pd-price" style="font-size:24px">Unavailable</span><span class="badge badge-amber">Out of stock</span>';
 
     var cartHtml = avail

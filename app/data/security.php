@@ -118,7 +118,7 @@ function security_pages(): array
                     ['title' => 'Get the files from the official source', 'text' => 'No firmware files are published for download yet. When they are, get the manifest, detached signature and SHA256SUMS.txt only from the official link on the security status page. Do not use a random mirror or a file from a chat.'],
                     ['title' => 'Compare the SHA-256 hash', 'text' => 'Run a SHA-256 tool on the manifest and compare the result with the value on the security status page. They must match exactly.'],
                     ['title' => 'Verify the signature', 'text' => 'Import the Dire Key release key, confirm its fingerprint, then verify the detached signature against the manifest.'],
-                    ['title' => 'Install and confirm the version', 'text' => 'Install the verified release. After reboot, open the version screen and confirm the version matches the status page.'],
+                    ['title' => 'Install and confirm the version', 'text' => 'When a signed release is published, install the verified release. After reboot, open the version screen and confirm the version matches the status page. Today, only the on-device version check applies.'],
                 ]],
                 ['heading' => 'What each check proves', 'table' => [
                     ['Check', 'What it proves', 'What it does not prove'],
@@ -241,6 +241,17 @@ function security_pages(): array
                     ['Signed firmware releases', 'Not published yet', 'Firmware images with a release manifest, SHA-256 hashes, a detached signature and the Dire Key release key fingerprint on the verification page.'],
                     ['Reproducible build instructions', 'Not published yet', 'Build steps and toolchain details so an independent party can rebuild the firmware image and confirm it matches the published hash.'],
                     ['Firmware source publication', 'Not published yet', 'A public source repository for the firmware, referenced from this page with a license statement.'],
+                ]],
+                ['heading' => 'Firmware release and signing policy', 'paragraphs' => [
+                    'This is the policy every future Dire Key firmware release will follow. It applies from the first public release; no release exists yet, so nothing below describes a published artifact.',
+                ], 'list' => [
+                    'Every release is published on the security status page only, with a version number, release date, SHA-256 hashes, a detached signature and a signed manifest.',
+                    'Releases are signed with a dedicated Dire Key release key. The key fingerprint is published on the verification page before the first release ships and is changed only with a signed transition statement.',
+                    'Version numbering is MAJOR.MINOR.PATCH: security fixes increment PATCH at minimum, and breaking changes increment MAJOR.',
+                    'Security fixes are released as soon as a fix is validated; feature releases follow a documented schedule that will be stated when the first release is published.',
+                    'Downgrades are blocked after a security fix unless a signed advisory says otherwise, and every advisory states the minimum safe version.',
+                    'Pre-release builds are never distributed to customers. Only final, signed releases are published.',
+                    'Release notes always separate “update” (install a fixed firmware) from “migrate” (create a new seed and move funds) so no one relies on an update to repair a weakened seed.',
                 ]],
                 ['heading' => 'Release evidence we publish', 'list' => [
                     'A dated security status page that states no public firmware release is available yet.',

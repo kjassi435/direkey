@@ -240,7 +240,7 @@ function page_home(): array
           <tr><th scope="row">QR scanner</th><td class="dk yes">Yes</td><td class="dk no">No</td></tr>
           <tr><th scope="row">MicroSD</th><td class="dk">Dual</td><td class="dk">Single</td></tr>
           <tr><th scope="row">Coercion tools</th><td class="dk">Trick PINs</td><td class="dk">Trick PINs</td></tr>
-          <tr><th scope="row">Firmware verification</th><td class="dk">Hash, signature, version</td><td class="dk">Hash, signature, version</td></tr>
+          <tr><th scope="row">Firmware verification</th><td class="dk">Version check on device; hash and signature checks when a signed release is published (none yet)</td><td class="dk">Version check on device; hash and signature checks when a signed release is published (none yet)</td></tr>
           <tr><th scope="row">Where it may fit better</th><td class="dk">Bitcoin-only, QR and on-device review</td><td class="dk">Pocketable, air-gapped signing</td></tr>
         </tbody>
       </table>
