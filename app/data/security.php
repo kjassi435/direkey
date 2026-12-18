@@ -70,6 +70,17 @@ function security_pages(): array
                     'A security claim is only useful if you can check it. Each control below states what it proves and what it does not prove. If a claim has no evidence yet, we say so.',
                     'A public <a href="/security/audits">independent review roadmap</a> states what we intend to commission and publish next: an independent security assessment, signed firmware releases, reproducible build instructions and firmware source publication. Each item shows its current status.',
                 ]],
+                ['heading' => 'Claims and evidence', 'paragraphs' => [
+                    'Every public security claim maps to where you can check it. Where evidence does not exist yet, the row says so plainly.',
+                ], 'table' => [
+                    ['Public claim', 'Where to check it', 'Evidence status'],
+                    ['Non-custodial device', 'Terms of Sale; setup needs no account', 'Published policy'],
+                    ['Dual secure elements', 'Product specifications page', 'Vendor specification'],
+                    ['Signed boot and Genuine status light', 'On-device check at boot', 'On-device check'],
+                    ['Seed-generation remediation', 'Remediation note with scope, checks and file hash', 'Vendor-authored note'],
+                    ['Independent security audit', 'Audit status page (/security/audits)', 'Not published yet — roadmap item'],
+                    ['Firmware download with hash and signature', 'Verification page (/security/verification)', 'Not published yet — roadmap item'],
+                ]],
                 ['heading' => 'Four checks you can run', 'list' => [
                     '<strong>Read the design notes.</strong> Understand how the seed is split across the main processor and two secure elements.',
                     '<strong>Verify a download.</strong> When a signed release is published, compare the SHA-256 hash and check the detached signature before you install it. No public firmware download is available yet.',

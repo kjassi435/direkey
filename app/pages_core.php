@@ -38,6 +38,7 @@ function page_home(): array
 <section class="definition">
   <div class="container">
     <p><strong>More than a signer.</strong> D Key stays Bitcoin-only and keeps standard recovery material. Set it up on the device without a Dire Key account. Move signed data by QR, MicroSD, NFC or USB. The keys stay offline.</p>
+    <p class="definition-compliance">Dire Key sells physical, non-custodial Bitcoin signing devices. The device stores private keys and signs transactions approved by the user. MN Electronics does not buy, sell, exchange, trade or custody cryptocurrency. <a href="/about">About</a> · <a href="/legal/product-terms">Terms of Sale</a> · <a href="/contact">Contact</a></p>
   </div>
 </section>
 
@@ -169,12 +170,13 @@ function page_home(): array
 
 <section class="section">
   <div class="container">
-    <?= section_head('More than a transaction signer', 'One Bitcoin signer. Several security roles.', 'Keep recovery phrases from other devices, derive child seeds and store critical notes in encrypted settings. Model availability is shown on each card.') ?>
+    <?= section_head('More than a transaction signer', 'One Bitcoin signer. Several security roles.', 'Keep recovery phrases from other devices, derive child seeds and store critical notes in encrypted settings. These are functions performed locally by the physical device, not hosted services — MN Electronics does not host, manage or control customer funds. Model availability is shown on each card.') ?>
     <div class="content-grid-3">
       <div class="beyond-card"><?= icon('note') ?><h3>Secure Notes &amp; Passwords</h3><p>Keep encrypted notes and critical passwords in settings protected by the master seed key. D Key 7 only.</p><span class="badge badge-red">D Key 7</span></div>
       <div class="beyond-card"><?= icon('seed') ?><h3>BIP-85 child seeds</h3><p>Derive separate child seeds for other wallets from one master backup. Back up the master seed and test recovery.</p><span class="badge">Both models</span></div>
       <div class="beyond-card"><?= icon('key') ?><h3>Seed Vault &amp; Temporary Seed</h3><p>Keep multiple secrets in encrypted settings or use a temporary secret for one session. Not a replacement for your main seed.</p><span class="badge">Both models</span></div>
     </div>
+    <p class="table-note text-center mt-4">Advanced tools — Secure Notes, Seed Vault, Temporary Seed, co-signing and Key Teleport — all run locally on the device.</p>
     <div class="text-center mt-4"><a class="link-arrow" href="/docs/secure_notes">Go deeper with the docs</a></div>
   </div>
 </section>
@@ -350,6 +352,7 @@ function page_product(string $slug): array
           <div><strong>No account required.</strong><span><?= e($p['name']) ?> is available through official Dire Key channels. Contact support for regional availability.</span></div>
           <span class="status-pill"><?= e($p['status']) ?></span>
         </div>
+        <p class="product-card-note">Dire Key sells physical, non-custodial Bitcoin signing devices. The device stores private keys and signs transactions approved by the user. MN Electronics does not buy, sell, exchange, trade or custody cryptocurrency. <a href="/about">About</a> · <a href="/legal/product-terms">Terms of Sale</a></p>
       </div>
       <div class="product-hero-media">
         <?= product_image($p['image'], $p['name'] . ' product render with clear case and red accents', '', 'eager') ?>
@@ -519,6 +522,10 @@ function page_accessories_hub(): array
       </article>
       <?php endforeach; ?>
     </div>
+    <h2 class="mt-6 mb-3">Which D-series products hold keys?</h2>
+    <p class="mb-3">The D-series mixes key-holding signers with accessories that never hold keys. This table states the role of each product so you never have to guess.</p>
+    <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Product</th><th scope="col">Holds private keys</th><th scope="col">Signs transactions</th><th scope="col">Role</th></tr></thead><tbody><tr><th scope="row">D Key 7</th><td>Yes</td><td>Yes</td><td>Hardware wallet — handheld signing device</td></tr><tr><th scope="row">D Key 5</th><td>Yes</td><td>Yes</td><td>Hardware wallet — handheld signing device</td></tr><tr><th scope="row">D Tag</th><td>Yes</td><td>Yes — tap to sign over NFC</td><td>NFC signing card — a signer in card form</td></tr><tr><th scope="row">D Display</th><td>No</td><td>No</td><td>Desk display for network data — accessory only</td></tr><tr><th scope="row">D Plate</th><td>No</td><td>No</td><td>Metal seed backup — accessory only, no electronics</td></tr><tr><th scope="row">D Power</th><td>No</td><td>No</td><td>Power adapter — accessory only, no data lines</td></tr><tr><th scope="row">D Card</th><td>No</td><td>No</td><td>Storage media — accessory only, no keys</td></tr></tbody></table></div>
+    <p class="table-note">MN Electronics does not operate a hosted wallet, exchange or trading service for any product on this page. Third-party wallet software named in our guides is operated by its own provider.</p>
   </div>
 </section>
 <?php

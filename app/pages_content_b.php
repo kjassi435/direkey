@@ -389,7 +389,7 @@ function page_availability(): array
     <h2 class="mt-6 mb-3">D-series accessories</h2>
     <div class="content-grid-3">
       <?php foreach (['d-plate', 'd-power', 'd-card', 'd-display', 'd-tag'] as $slug): $a = $acc[$slug]; ?>
-      <div class="card"><span class="badge <?= $a['status_type'] === 'green' ? 'badge-green' : 'badge-amber' ?>"><?= e($a['status']) ?></span><h3 class="mt-3"><?= e($a['name']) ?></h3><p><?= e($a['summary']) ?></p><a class="text-link mt-3" href="<?= e($a['shop_url']) ?>">Order hardware device — <?= e($a['name']) ?> <?= icon('arrow') ?></a></div>
+      <div class="card"><span class="badge <?= $a['status_type'] === 'green' ? 'badge-green' : 'badge-amber' ?>"><?= e($a['status']) ?></span><h3 class="mt-3"><?= e($a['name']) ?></h3><p><?= e($a['summary']) ?></p><a class="text-link mt-3" href="<?= e($a['shop_url']) ?>">Order <?= e($a['name']) ?> <?= icon('arrow') ?></a></div>
       <?php endforeach; ?>
     </div>
     <div class="content-grid-2 mt-5">
@@ -932,7 +932,7 @@ function page_features_hub(): array
     <?= breadcrumbs([['Home', '/'], ['Features', null]]) ?>
     <p class="eyebrow">Features · How the work gets done</p>
     <h1>Security tools you can see on the device.</h1>
-    <p class="lead">Each feature page states the problem, the workflow, the limits and the models that support it. No claim without a check.</p>
+    <p class="lead">Each feature page states the problem, the workflow, the limits and the models that support it. Every feature runs locally on the physical device — no claim without a check, and no hosted service behind it.</p>
     <div class="product-cta-row"><a class="btn btn-red" href="https://shop.direkey.world/p/d-key-7">Order hardware device — D Key 7</a><a class="btn btn-outline" href="https://shop.direkey.world/p/d-key-5">Order hardware device — D Key 5</a><a class="btn" href="/compare/why-dire-key-goes-beyond-signing">Beyond signing</a></div>
   </div>
 </section>
@@ -943,7 +943,7 @@ function page_features_hub(): array
       <a class="card card-link" href="/features/<?= e($slug) ?>"><span class="badge"><?= e($f['kicker']) ?></span><h3 class="mt-3"><?= e($f['title']) ?></h3><p><?= e($f['summary']) ?></p><span class="text-link">Read feature page <?= icon('arrow') ?></span></a>
       <?php endforeach; ?>
     </div>
-    <div class="card card-soft mt-5"><h3>Need the exact steps?</h3><p>Feature pages explain what a tool does and where it stops. Docs and guides give the step-by-step path for your model.</p><div class="product-cta-row"><a class="btn btn-outline" href="/docs/feature-guides">Feature guides</a><a class="btn btn-outline" href="/docs">All docs</a></div></div>
+    <div class="card card-soft mt-5"><h3>Need the exact steps?</h3><p>Feature pages explain what a tool does and where it stops. Docs and guides give the step-by-step path for your model. All features are functions of the physical device — MN Electronics does not host, manage or control customer funds or operate any exchange, trading or custodial service.</p><div class="product-cta-row"><a class="btn btn-outline" href="/docs/feature-guides">Feature guides</a><a class="btn btn-outline" href="/docs">All docs</a></div></div>
     <div class="mt-5"><?= page_feedback() ?></div>
   </div>
 </section>
