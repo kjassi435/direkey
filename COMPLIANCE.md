@@ -260,3 +260,13 @@ Fixes made in this pass (source `app/` + `shop/`, rebuilt into `dist/`, shop pag
 11. **Advertisement copy reviewed against landing pages.** Every draft headline/description/sitelink from §6 is re-checked in `GOOGLE-ADS-APPLICATION.md` §5 with a per-asset verdict; all approved. Banned-claims list extended with price-saving claims and removed compare-at references.
 
 Verification after rebuild: forbidden-string gate 0 hits; sitemap 174/174 files present; 0 dead internal links; 0 shop residues (no "In stock", no compare-at, no 369); 0 stale release-assuming instructions.
+
+## 17. Fifth pass — deployment and live verification (18 December 2026)
+
+- Committed as `14b2ee5` and pushed to `github.com/kjassi435/direkey` `main`.
+- Deployed via wrangler direct upload: `dist/` → `dire-key-demo` (serves direkey.world + www), `shop/public/` → `direkey-shop` (serves shop.direkey.world).
+- Live checks after deploy: homepage shows the corrected firmware-verification row; `/start/first-run` shows "Check firmware status before creating a seed" and the no-public-download statement; `/security/audits` shows the new "Firmware release and signing policy" section; shop `/p/d-key-7` shows "Available to order", "Availability confirmed by email" and no 369/compare-at; checkout country selector has exactly one option (United States) and the state selector covers US states/territories.
+- AdsBot user agent (`AdsBot-Google`) receives HTTP 200 on `https://direkey.world/`, `/d-key-7`, `/d-key-5` and `https://shop.direkey.world/p/d-key-7`. robots.txt on both hosts does not block AdsBot (shop disallows `/admin` only). Legacy redirects verified live (`/downloads` → `/security/status`, `/wallet` → `/`).
+- Mobile rendering (iPhone 14 viewport, 390×844): no horizontal scroll on the homepage, the D Key 7 shop page or checkout; product badge and price render correctly; visual review found no broken layout or placeholder text. Screenshots archived.
+- API protection re-verified live: unauthenticated `GET /api/leads` returns 401.
+- Remaining owner-side items are unchanged: MN Electronics registration/EIN/brand-authorisation evidence, phone test for +1 425 258 9193, one external test email to support@direkey.world, Google Ads advertiser verification as MN Electronics, and the certification application itself (use `GOOGLE-ADS-APPLICATION.md`).
