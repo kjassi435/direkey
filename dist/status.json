@@ -1,0 +1,43 @@
+{
+    "schemaVersion": "1.0",
+    "lastVerified": "2026-12-18",
+    "releases": [
+        {
+            "product": "D Key 7",
+            "track": "documentation",
+            "current": null,
+            "minimumSafe": null,
+            "documentationRelease": "1.0.0",
+            "releaseDate": "2026-12-01",
+            "status": "no_public_firmware_download",
+            "downloadUrl": null,
+            "advisoryUrl": null
+        },
+        {
+            "product": "D Key 5",
+            "track": "documentation",
+            "current": null,
+            "minimumSafe": null,
+            "documentationRelease": "1.0.0",
+            "releaseDate": "2026-12-01",
+            "status": "no_public_firmware_download",
+            "downloadUrl": null,
+            "advisoryUrl": null
+        }
+    ],
+    "minimumSafe": [
+        {
+            "product": "D Key 7",
+            "track": "Standard",
+            "version": "Not published",
+            "meaning": "No public firmware download yet. Follow this status page for updates."
+        },
+        {
+            "product": "D Key 5",
+            "track": "Standard",
+            "version": "Not published",
+            "meaning": "No public firmware download yet. Follow this status page for updates."
+        }
+    ],
+    "advisories": []
+}

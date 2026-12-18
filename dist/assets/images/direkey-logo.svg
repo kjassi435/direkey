@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" role="img" aria-label="Dire Key">
+  <rect width="96" height="96" rx="12" fill="#e20000"/>
+  <path d="M28 22h20c16 0 26 10 26 26s-10 26-26 26H28V22zm13 12v28h7c8 0 13-5 13-14s-5-14-13-14h-7z" fill="#fff"/>
+  <text x="116" y="64" font-family="Archivo, Arial, Helvetica, sans-serif" font-size="52" font-weight="900" letter-spacing="-2" fill="#111">DIRE<tspan fill="#e20000">KEY</tspan></text>
+</svg>

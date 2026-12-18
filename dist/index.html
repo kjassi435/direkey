@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dire Key — Bitcoin-only hardware wallets built to verify</title>
+  <meta name="description" content="D Key 7 and D Key 5 are Bitcoin-only signing devices with dual secure elements, air-gapped signing and no account required. Compare models, read the security status and start with a tested backup.">
+  <link rel="canonical" href="https://direkey.world/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dire Key">
+  <meta property="og:title" content="Dire Key — Bitcoin-only hardware wallets built to verify">
+  <meta property="og:description" content="D Key 7 and D Key 5 are Bitcoin-only signing devices with dual secure elements, air-gapped signing and no account required. Compare models, read the security status and start with a tested backup.">
+  <meta property="og:image" content="https://direkey.world/assets/images/d-key-7.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="/assets/images/favicon.svg?v=1797492365" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo-500.ttf?v=1797492202" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797568851">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dire Key","legalName":"MN Electronics","url":"https://direkey.world/","email":"support@direkey.world","telephone":"+1-425-258-9193","address":{"@type":"PostalAddress","streetAddress":"3826 Smith Ave","addressLocality":"Everett","addressRegion":"WA","postalCode":"98201","addressCountry":"US"}}</script>  </head>
+<body class="home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <a class="advisory-bar audit-bar" href="/security/status">
+  <svg class="advisory-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"></path><path d="m8.5 11.5 2.2 2.2 4.8-5"></path></svg>
+  <strong>Security status and release verification</strong>
+  <span class="advisory-detail">Firmware status, verification guidance and disclosure history for D Key 7 and D Key 5.</span>
+  <span class="advisory-link">See current status <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+</a>
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Dire Key home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-word">DIRE<span>KEY</span></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <ul class="nav-list">
+        <li class="has-mega">
+          <button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="megaProducts">Products <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="mega-menu" id="megaProducts" hidden>
+            <div class="mega-grid">
+              <div class="mega-feature">
+                <p class="eyebrow">Choose your signer</p>
+                <h3>Two sizes. One security foundation.</h3>
+                <p>D Key 7 adds a large screen, full keyboard and QR camera. D Key 5 is pocketable with an OLED and numeric keypad.</p>
+                <a class="text-link" href="/compare/d-key-7-vs-d-key-5">Compare D Key 7 vs D Key 5 <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+              </div>
+              <div>
+                <p class="mega-label">Devices</p>
+                <a class="mega-link" href="/d-key-7"><strong>D Key 7</strong><span>Flagship · QR, keyboard, dual MicroSD</span></a>
+                <a class="mega-link" href="/d-key-5"><strong>D Key 5</strong><span>Compact · OLED, keypad, NFC</span></a>
+                <a class="mega-link" href="/compare"><strong>Compare models</strong><span>Dated, source-linked comparisons</span></a>
+              </div>
+              <div>
+                <p class="mega-label">D-series</p>
+                <a class="mega-link" href="/accessories/d-plate"><strong>D Plate</strong><span>Metal seed backup</span></a>
+                <a class="mega-link" href="/accessories/d-power"><strong>D Power</strong><span>9V battery to USB power</span></a>
+                <a class="mega-link" href="/accessories/d-card"><strong>D Card</strong><span>MicroSD card</span></a>
+                <a class="mega-link" href="/accessories/d-display"><strong>D Display</strong><span>Desk display</span></a>
+                <a class="mega-link" href="/accessories/d-tag"><strong>D Tag</strong><span>NFC signing card</span></a>
+                <a class="mega-link" href="/accessories"><strong>All D-series</strong><span>Five D-series products</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="has-mega">
+          <button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="megaSecurity">Security <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="mega-menu mega-menu-small" id="megaSecurity" hidden>
+            <div class="mega-grid mega-grid-2">
+              <div>
+                <p class="mega-label">Verify</p>
+                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
+                <a class="mega-link" href="/security/status"><strong>Current status</strong><span>Firmware status and advisories</span></a>
+                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>Hashes, signatures and version checks</span></a>
+                <a class="mega-link" href="/security/migrate"><strong>Migrate a seed</strong><span>When an update is not enough</span></a>
+              </div>
+              <div>
+                <p class="mega-label">Evidence</p>
+                <a class="mega-link" href="/security/audits"><strong>Audit status</strong><span>Evidence we publish and limits</span></a>
+                <a class="mega-link" href="/security/disclosures"><strong>Disclosures</strong><span>Dated findings and fixes</span></a>
+                <a class="mega-link" href="/security/how-to-evaluate"><strong>Evaluate a signer</strong><span>Vendor-neutral checklist</span></a>
+                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, PGP-first coordination</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li class="has-mega">
+          <button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="megaLearn">Learn <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="mega-menu mega-menu-small" id="megaLearn" hidden>
+            <div class="mega-grid mega-grid-2">
+              <div>
+                <p class="mega-label">Learn</p>
+                <a class="mega-link" href="/learn"><strong>Learn</strong><span>Hardware wallet and seed education</span></a>
+                <a class="mega-link" href="/guides"><strong>Guides</strong><span>Step-by-step setup and signing</span></a>
+                <a class="mega-link" href="/docs"><strong>Docs</strong><span>The complete product manual</span></a>
+              </div>
+              <div>
+                <p class="mega-label">Start</p>
+                <a class="mega-link" href="/start"><strong>Start here</strong><span>From unopened box to tested device</span></a>
+                <a class="mega-link" href="/faq"><strong>FAQ</strong><span>Short answers with deeper links</span></a>
+                <a class="mega-link" href="/support"><strong>Support</strong><span>Fix common problems safely</span></a>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-link" href="/support">Support</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-button" id="searchOpen" aria-label="Search Dire Key" aria-haspopup="dialog">
+        <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>      </button>
+      <button type="button" class="icon-button mobile-menu-button" id="mobileMenuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <div class="mobile-menu-head">
+    <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-word">DIRE<span>KEY</span></span></a>
+    <button type="button" class="icon-button" id="mobileMenuClose" aria-label="Close menu"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav aria-label="Mobile navigation">
+    <p class="mobile-group-label">Devices</p>
+    <a href="/d-key-7">D Key 7</a>
+    <a href="/d-key-5">D Key 5</a>
+    <a href="/compare">Compare models</a>
+    <a href="/accessories">D-series accessories</a>
+    <p class="mobile-group-label">Trust</p>
+    <a href="/security">Security</a>
+    <a href="/security/status">Security status</a>
+    <p class="mobile-group-label">Learn and help</p>
+    <a href="/start">Start here</a>
+    <a href="/docs">Docs</a>
+    <a href="/learn">Learn</a>
+    <a href="/guides">Guides</a>
+    <a href="/faq">FAQ</a>
+    <a href="/support">Support</a>
+    <p class="mobile-group-label">Company</p>
+    <a href="/about">About</a>
+    <a href="/careers">Careers</a>
+    <a href="/media-kit">Media kit</a>
+    <a href="/opresearch">Open research</a>
+    <a href="/contact">Contact</a>
+    <a href="/official-links">Official links</a>
+    <a href="/legal">Legal and policies</a>
+    <div class="mobile-menu-cta">
+      <a class="btn btn-red btn-block" href="https://shop.direkey.world/p/d-key-7">Order hardware device — D Key 7</a>
+      <a class="btn btn-outline btn-block" href="https://shop.direkey.world/p/d-key-5">Order hardware device — D Key 5</a>
+    </div>
+  </nav>
+</div>
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-labelledby="searchTitle" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <h2 id="searchTitle">Search Dire Key</h2>
+      <button type="button" class="icon-button" id="searchClose" aria-label="Close search"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <form class="search-form" action="/search" method="get" role="search">
+      <label class="sr-only" for="siteSearchInput">Search products, docs, guides, support and FAQ</label>
+      <input id="siteSearchInput" name="q" type="search" placeholder="Search products, docs, guides, support and FAQ" autocomplete="off" maxlength="100">
+      <button class="btn btn-red" type="submit">Search</button>
+    </form>
+    <div class="search-results" id="searchResults" aria-live="polite">
+      <p class="search-hint">Popular: <a href="/d-key-7">D Key 7</a>, <a href="/docs/passphrase">passphrase</a>, <a href="/security/status">firmware status</a>, <a href="/start">setup checklist</a>.</p>
+    </div>
+  </div>
+</div>
+  <main id="main" tabindex="-1">
+    <section class="hero-home">
+  <div class="container">
+    <p class="eyebrow">Bitcoin-only hardware wallet</p>
+    <h1>Own Your Bitcoin.<br><span class="red">Verify every key.</span></h1>
+    <p class="hero-sub">No account. No lock-in.<small>Two Dire Key hardware devices built to keep keys offline, make every transaction readable, and make recovery testable. Pick the screen and signing paths that fit how you live.</small></p>
+    <p class="hero-proof">D Key 7 and D Key 5 share the same security foundation. <a href="/security">Read what we publish today</a>.</p>
+    <div class="hero-actions">
+      <a class="btn btn-red btn-large" href="https://shop.direkey.world/p/d-key-7">Order hardware device — D Key 7</a>
+      <a class="btn btn-outline btn-large" href="https://shop.direkey.world/p/d-key-5">Order hardware device — D Key 5</a>
+      <a class="btn btn-large" href="/compare/d-key-7-vs-d-key-5">Compare models</a>
+    </div>
+    <div class="hero-visual" aria-label="D Key 7 and D Key 5 product renders">
+      <div class="hero-device hero-device-7">
+        <img src="/assets/images/d-key-7.webp?v=1797492190" alt="D Key 7 flagship Bitcoin signer with LCD, full keyboard and QR camera in a clear case" class="" loading="eager" decoding="async" width="1200" height="900">        <span class="hero-device-label">D Key 7 <small>LCD · keyboard · QR</small></span>
+      </div>
+      <div class="hero-device hero-device-5">
+        <img src="/assets/images/d-key-5.webp?v=1797492190" alt="D Key 5 compact Bitcoin signer with OLED, numeric keypad and clear case" class="" loading="eager" decoding="async" width="1200" height="900">        <span class="hero-device-label">D Key 5 <small>OLED · keypad · NFC</small></span>
+      </div>
+    </div>
+    <div class="hero-trust" aria-label="Core properties">
+      <a href="/compare"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5L12 2z"/></svg><span>Bitcoin Only</span></a>
+      <a href="/features/nfc-push-tx"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3zM3 12h18M9 6v6M15 6v6M6 12v6M12 12v6M18 12v6"/></svg><span>Air-Gapped Signing</span></a>
+      <a href="/security/verification"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Firmware Verification</span></a>
+      <a href="/security"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>No Account Needed</span></a>
+      <a href="/start/backup-first"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c-4-3-7-6-7-11a7 7 0 0114 0c0 5-3 8-7 11z"/><path d="M12 8v6M9 11h6"/></svg><span>Tested Recovery First</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="definition">
+  <div class="container">
+    <p><strong>More than a signer.</strong> D Key stays Bitcoin-only and keeps standard recovery material. Set it up on the device without a Dire Key account. Move signed data by QR, MicroSD, NFC or USB. The keys stay offline.</p>
+  </div>
+</section>
+
+<section class="evidence-wrap">
+  <div class="container">
+    <div class="evidence">
+      <div>
+        <span class="evidence-status">Security and release evidence</span>
+        <h2>What we publish today.</h2>
+        <p>We publish a dated security status page, a seed-generation remediation note, verification guidance and disclosure history. No public firmware download, release manifest, SHA-256 hash or signature file is published yet. No independent audit has been published yet.</p>
+        <div class="evidence-links">
+          <a href="/blog/seed-generation-audit-review">Seed-generation remediation note →</a>
+          <a href="/security/status">Current status →</a>
+          <a href="/security/verification">Verify firmware →</a>
+          <a href="/security/audits">Audit status →</a>
+        </div>
+      </div>
+      <div class="evidence-stats">
+        <div class="evidence-stat"><strong>2</strong><span>Current Standard releases: D Key 7 and D Key 5</span></div>
+        <div class="evidence-stat"><strong>0</strong><span>Open advisories as of 17 Dec 2026</span></div>
+        <div class="evidence-stat"><strong>1.0.0</strong><span>Documentation release 1.0.0 — no firmware download yet</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="start-here">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">Start here</p><h2>From unopened box to a tested Dire Key hardware device.</h2><p class="lead">Verify the device, create and test the backup, then choose the signing path that fits your setup. Do not start with your stack.</p></div>    <div class="start-grid">
+              <a class="start-card" href="/start/first-run">
+          <span class="start-num">01</span>
+          <h3>First run</h3>
+          <p>Inspect the bag, set your PIN, update firmware and create a seed with your own entropy.</p>
+          <span class="text-link">Open step <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+        </a>
+              <a class="start-card" href="/start/choose-model">
+          <span class="start-num">02</span>
+          <h3>Choose D Key 7 or D Key 5</h3>
+          <p>Pick the screen, input and signing paths that fit how you will use the device.</p>
+          <span class="text-link">Open step <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+        </a>
+              <a class="start-card" href="/start/backup-first">
+          <span class="start-num">03</span>
+          <h3>Back up first</h3>
+          <p>Write the seed clearly, add a metal or encrypted backup and test recovery before the stack.</p>
+          <span class="text-link">Open step <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+        </a>
+              <a class="start-card" href="/start/firmware-update">
+          <span class="start-num">04</span>
+          <h3>Update and verify firmware</h3>
+          <p>Check the current release, verify the hash and signature, then confirm the version on the device.</p>
+          <span class="text-link">Open step <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+        </a>
+          </div>
+    <div class="text-center mt-5">
+      <a class="btn btn-red" href="/start">Start the checklist</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">Proof, not promises</p><h2>Three controls in the security model.</h2><p class="lead">Each control has a limit. We state the limit beside the claim. Firmware verification steps will be published when a signed release is available.</p></div>    <div class="reasons-grid">
+      <div class="reason-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="8" y="8" width="8" height="8" rx="1"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg><h3>Dual secure elements</h3><p>Two secure elements from different vendors are designed so that a flaw in one chip does not, by itself, expose the seed.</p><span class="limit">Limit: a photographed seed or a shared passphrase is outside this control.</span></div>
+      <div class="reason-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><h3>Firmware verification</h3><p>Signed boot checks are designed to verify firmware at boot. We will publish release hashes and verification steps when a signed firmware release is available. We do not claim open source until the repository is public.</p><span class="limit">Limit: verification checks a release, not the security of your computer.</span></div>
+      <div class="reason-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3zM3 12h18M9 6v6M15 6v6M6 12v6M12 12v6M18 12v6"/></svg><h3>Air-gap workflow</h3><p>Sign PSBTs with QR, MicroSD, NFC or USB-C. No account and no live internet connection for the signer.</p><span class="limit">Limit: the signer still parses untrusted transaction data. Read every field.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="choose">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">Choose your D Key</p><h2>One security foundation. Two sizes.</h2><p class="lead">D Key 7 adds a large screen, full keyboard and QR camera. D Key 5 is pocketable with an OLED and numeric keypad. Both keep the keys offline and both use the same dual-secure-element design.</p></div>    <div class="product-chooser">
+            <article class="product-card">
+        <div class="product-card-media">
+          <span class="badge badge-red">Flagship signer</span>
+          <img src="/assets/images/d-key-7.webp?v=1797492190" alt="D Key 7 Bitcoin hardware wallet product render" class="" loading="lazy" decoding="async" width="1200" height="900">        </div>
+        <div class="product-card-body">
+          <p class="product-kicker">See more. Type more. Verify every detail.</p>
+          <h3>D Key 7</h3>
+          <p>The flagship Dire Key. A large LCD, full QWERTY keyboard and QR camera make long passphrases, multisig and on-device transaction review easier.</p>
+          <ul class="feature-list">
+            <li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>3.2&quot; LCD</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Full QWERTY</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>QR scanner</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Dual MicroSD</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>NFC</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>AAA or USB-C</li>            <li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Dual secure elements</li>
+            <li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Bitcoin only</li>
+          </ul>
+          <div class="product-card-actions">
+                      <a class="btn btn-red" href="https://shop.direkey.world/p/d-key-7">Order hardware device — D Key 7</a>
+            <a class="btn btn-outline" href="/compare/d-key-7-vs-d-key-5">Compare</a>
+          </div>
+          <p class="product-card-note">No account required. Order requests at shop.direkey.world (United States).</p>
+        </div>
+      </article>
+            <article class="product-card">
+        <div class="product-card-media">
+          <span class="badge badge-red">Compact signer</span>
+          <img src="/assets/images/d-key-5.webp?v=1797492190" alt="D Key 5 Bitcoin hardware wallet product render" class="" loading="lazy" decoding="async" width="1200" height="900">        </div>
+        <div class="product-card-body">
+          <p class="product-kicker">Pocket-sized signing. Same security foundation.</p>
+          <h3>D Key 5</h3>
+          <p>The compact Dire Key. An OLED screen, numeric keypad, MicroSD, NFC and USB-C fit into a pocketable signer with dual secure elements.</p>
+          <ul class="feature-list">
+            <li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>OLED display</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Numeric keypad</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>MicroSD</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>NFC</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>USB-C</li><li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Virtual Disk</li>            <li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Dual secure elements</li>
+            <li><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Bitcoin only</li>
+          </ul>
+          <div class="product-card-actions">
+                      <a class="btn btn-red" href="https://shop.direkey.world/p/d-key-5">Order hardware device — D Key 5</a>
+            <a class="btn btn-outline" href="/compare/d-key-7-vs-d-key-5">Compare</a>
+          </div>
+          <p class="product-card-note">No account required. Order requests at shop.direkey.world (United States).</p>
+        </div>
+      </article>
+          </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">Sign any PSBT, move it your way</p><h2>Choose QR, MicroSD, NFC, USB or Virtual Disk.</h2><p class="lead">Every transport ends with the same step: review the destination, amount, fee and change on the signer before you approve.</p></div>    <div class="connectivity-grid">
+      <div class="connect-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21V5"/><path d="M12 5l-3 3M12 5l3 3"/><circle cx="12" cy="21" r="1.5"/><path d="M5 14l3-3M19 14l-3-3"/></svg><h3>USB-C</h3><p>Power and direct data with a computer. Use a power-only adapter when you want an air gap.</p></div>
+      <div class="connect-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h8l3 3v15H7z"/><path d="M10 3v5M13 3v5M16 3v5"/></svg><h3>MicroSD</h3><p>File-based air gap for PSBTs, encrypted backups and firmware updates. D Key 7 has two slots.</p></div>
+      <div class="connect-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 8a7 7 0 010 8M10 6a10 10 0 010 12M13 4a13 13 0 010 16"/><circle cx="4" cy="12" r="1"/></svg><h3>NFC Tap</h3><p>Short-range transfer with a compatible phone. The signer stays offline. Confirm the transaction on screen.</p></div>
+      <div class="connect-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M8 17h.01M16 7h.01"/></svg><h3>Virtual Disk</h3><p>D Key 5 appears as a USB drive so you can drag PSBT files directly.</p></div>
+      <div class="connect-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v3M14 20h6"/></svg><h3>QR Scanner</h3><p>D Key 7 reads animated QR or BBQr frames with its camera. Review the parsed transaction on the LCD.</p></div>
+    </div>
+    <p class="table-note text-center mt-4">All five transports work with the on-device review flow.</p>
+  </div>
+</section>
+
+<section class="section section-soft" id="trick-pins">
+  <div class="container">
+    <div class="trick-layout">
+      <div class="trick-intro">
+        <p class="eyebrow">Coercion response</p>
+        <h2>What happens if someone forces you to unlock your device?</h2>
+        <p>D Key includes optional Trick PIN behaviors. You can define alternate PINs that open a decoy wallet, start a delay or disable the device. They are optional, powerful and can permanently destroy access.</p>
+        <p class="mt-3"><a class="btn btn-outline" href="/features/trick-pins">How Trick PINs work</a></p>
+        <div class="callout callout-warning mt-4">
+          <div class="callout-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></div>
+          <div><strong class="callout-title">Test before you rely on it</strong><div class="callout-body"><p>Trick PINs are not a substitute for a tested backup. Test destructive modes on a spare device or a test seed. Learn the basics first.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="accordion" data-accordion id="trick-pins-home"><div class="accordion-item" id="trick-pins-home-1"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="trick-pins-home-1-panel" id="trick-pins-home-1-button"><span>Duress PIN</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="trick-pins-home-1-panel" role="region" aria-labelledby="trick-pins-home-1-button" hidden><div class="accordion-content"><p>A Duress PIN is an alternate PIN that opens a separate wallet derived from your seed. The screen looks normal. The main wallet stays hidden. Put a small plausible balance in the duress wallet so the decoy is believable.</p><p><a href="/features/trick-pins">Read the feature guide</a></p></div></div></div><div class="accordion-item" id="trick-pins-home-2"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="trick-pins-home-2-panel" id="trick-pins-home-2-button"><span>Countdown to Brick PIN</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="trick-pins-home-2-panel" role="region" aria-labelledby="trick-pins-home-2-button" hidden><div class="accordion-content"><p>A covert variant of the brick mode. Entering this PIN starts a delay of minutes, hours or days before the device disables itself. You can cancel during the countdown with the correct PIN. After the delay, access is destroyed.</p></div></div></div><div class="accordion-item" id="trick-pins-home-3"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="trick-pins-home-3-panel" id="trick-pins-home-3-button"><span>BIP-39 Passphrase</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="trick-pins-home-3-panel" role="region" aria-labelledby="trick-pins-home-3-button" hidden><div class="accordion-content"><p>A passphrase is not a Trick PIN, but it is a separate secret that opens a separate wallet. Use a strong unique passphrase for meaningful funds. Back it up exactly and separately from the seed, then test recovery.</p></div></div></div><div class="accordion-item" id="trick-pins-home-4"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="trick-pins-home-4-panel" id="trick-pins-home-4-button"><span>Brick Me PIN</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="trick-pins-home-4-panel" role="region" aria-labelledby="trick-pins-home-4-button" hidden><div class="accordion-content"><p>Entering this PIN disables the device at once. It is designed for a situation where you prefer losing access to giving it away. Back up your seed before you enable any brick mode.</p></div></div></div><div class="accordion-item" id="trick-pins-home-5"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="trick-pins-home-5-panel" id="trick-pins-home-5-button"><span>Login Countdown</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="trick-pins-home-5-panel" role="region" aria-labelledby="trick-pins-home-5-button" hidden><div class="accordion-content"><p>Force a delay after a correct PIN entry. The screen shows a countdown. Enter the PIN again after the delay. This slows repeated attempts and adds friction under coercion.</p></div></div></div></div>      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">More than a transaction signer</p><h2>One Bitcoin signer. Several security roles.</h2><p class="lead">Keep recovery phrases from other devices, derive child seeds and store critical notes in encrypted settings. Model availability is shown on each card.</p></div>    <div class="content-grid-3">
+      <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg><h3>Secure Notes &amp; Passwords</h3><p>Keep encrypted notes and critical passwords in settings protected by the master seed key. D Key 7 only.</p><span class="badge badge-red">D Key 7</span></div>
+      <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c-4-3-7-6-7-11a7 7 0 0114 0c0 5-3 8-7 11z"/><path d="M12 8v6M9 11h6"/></svg><h3>BIP-85 child seeds</h3><p>Derive separate child seeds for other wallets from one master backup. Back up the master seed and test recovery.</p><span class="badge">Both models</span></div>
+      <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><h3>Seed Vault &amp; Temporary Seed</h3><p>Keep multiple secrets in encrypted settings or use a temporary secret for one session. Not a replacement for your main seed.</p><span class="badge">Both models</span></div>
+    </div>
+    <div class="text-center mt-4"><a class="link-arrow" href="/docs/secure_notes">Go deeper with the docs</a></div>
+  </div>
+</section>
+
+<section class="section section-soft" id="ecosystem">
+  <div class="container">
+        <div class="section-head">
+      <p class="eyebrow">D-series ecosystem</p>
+      <h2>Accessories that fit the custody workflow.</h2>
+      <p class="lead">Five D-series products: a metal seed backup, a power adapter, a microSD card, a desk display and an NFC signing card. Order requests are open at shop.direkey.world for United States addresses.</p>
+    </div>
+    <div class="ecosystem-grid">
+            <article class="eco-card">
+        <div class="eco-media"><img src="/assets/images/d-plate.webp?v=1797492191" alt="D Plate product render" class="" loading="lazy" decoding="async" width="1200" height="900"></div>
+        <div class="eco-body">
+          <span class="badge badge-green">Available</span>
+          <h3>D Plate</h3>
+          <p>A stainless-steel plate for a 12- or 24-word BIP-39 seed. Twelve words fit on each side. Marks can be etched or punched for legibility.</p>
+          <a class="text-link" href="/accessories/d-plate">View D Plate <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+            <article class="eco-card">
+        <div class="eco-media"><img src="/assets/images/d-power.webp?v=1797492191" alt="D Power product render" class="" loading="lazy" decoding="async" width="1200" height="900"></div>
+        <div class="eco-body">
+          <span class="badge badge-green">Available</span>
+          <h3>D Power</h3>
+          <p>A 9-volt battery-to-USB adapter for low-power devices. It supplies power only, with no USB data lines.</p>
+          <a class="text-link" href="/accessories/d-power">View D Power <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+            <article class="eco-card">
+        <div class="eco-media"><img src="/assets/images/d-card.webp?v=1797492190" alt="D Card product render" class="" loading="lazy" decoding="async" width="1200" height="900"></div>
+        <div class="eco-body">
+          <span class="badge badge-green">Available</span>
+          <h3>D Card</h3>
+          <p>A microSD card for PSBT transfer, encrypted settings backups and firmware updates.</p>
+          <a class="text-link" href="/accessories/d-card">View D Card <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+            <article class="eco-card">
+        <div class="eco-media"><img src="/assets/images/d-display.webp?v=1797492190" alt="D Display product render" class="" loading="lazy" decoding="async" width="1200" height="900"></div>
+        <div class="eco-body">
+          <span class="badge badge-green">Available</span>
+          <h3>D Display</h3>
+          <p>A compact desk display for block height, network activity and optional connected-device data. It runs on Wi-Fi and USB-C power. It does not hold keys.</p>
+          <a class="text-link" href="/accessories/d-display">View D Display <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+            <article class="eco-card">
+        <div class="eco-media"><img src="/assets/images/d-tag.webp?v=1797492191" alt="D Tag product render" class="" loading="lazy" decoding="async" width="1200" height="900"></div>
+        <div class="eco-body">
+          <span class="badge badge-green">Available</span>
+          <h3>D Tag</h3>
+          <p>A thin NFC signing card for mobile wallet workflows. Tap to sign with a compatible NFC phone and wallet. Back up a 24-word seed you write down yourself.</p>
+          <a class="text-link" href="/accessories/d-tag">View D Tag <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+          </div>
+  </div>
+</section>
+
+<section class="section" id="security-architecture">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">Security architecture</p><h2>Security controls you can inspect.</h2><p class="lead">Each control below states what it proves and what it does not prove. Read the full security overview for evidence and limits.</p></div>    <div class="arch-layout">
+      <div class="arch-visual">
+        <img src="/assets/images/d-key-5.webp?v=1797492190" alt="D Key 5 compact signer with clear case showing the circuit board and secure elements" class="" loading="lazy" decoding="async" width="1200" height="900">        <p class="arch-caption">D Key 5 with clear case. The board is visible so you can inspect it.</p>
+      </div>
+      <div>
+        <div class="accordion" data-accordion id="security-arch-home"><div class="accordion-item" id="security-arch-home-1"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="security-arch-home-1-panel" id="security-arch-home-1-button"><span>Dual secure elements, from two vendors</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="security-arch-home-1-panel" role="region" aria-labelledby="security-arch-home-1-button" hidden><div class="accordion-content"><p>The wallet secret is split across the main processor and two secure elements from different vendors. This reduces dependence on one chip. It does not protect a seed that is photographed or typed into a website.</p></div></div></div><div class="accordion-item" id="security-arch-home-2"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="security-arch-home-2-panel" id="security-arch-home-2-button"><span>Genuine and Caution status lights</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="security-arch-home-2-panel" role="region" aria-labelledby="security-arch-home-2-button" hidden><div class="accordion-content"><p>At boot, the device checks firmware and shows a clear status before PIN entry. The light is controlled by dedicated circuitry connected to a secure element, not by the main processor alone.</p></div></div></div><div class="accordion-item" id="security-arch-home-3"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="security-arch-home-3-panel" id="security-arch-home-3-button"><span>Anti-phishing words</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="security-arch-home-3-panel" role="region" aria-labelledby="security-arch-home-3-button" hidden><div class="accordion-content"><p>After the first PIN prefix, the screen shows two words tied to the device and prefix. Memorise them and check them every time. They are sensitive; never share them.</p></div></div></div><div class="accordion-item" id="security-arch-home-4"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="security-arch-home-4-panel" id="security-arch-home-4-button"><span>Clear case and physical inspection</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="security-arch-home-4-panel" role="region" aria-labelledby="security-arch-home-4-button" hidden><div class="accordion-content"><p>The transparent case lets you look for implants. Use it with the bag number, firmware verification and source checks. A careful implant can still be hidden; inspection is one layer.</p></div></div></div><div class="accordion-item" id="security-arch-home-5"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="security-arch-home-5-panel" id="security-arch-home-5-button"><span>Bring your own entropy</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="security-arch-home-5-panel" role="region" aria-labelledby="security-arch-home-5-button" hidden><div class="accordion-content"><p>Seed generation mixes device randomness with private user input: unpredictable key presses, at least 50 six-sided dice rolls or 128 coin flips. Dice-only mode is a separate advanced path.</p></div></div></div><div class="accordion-item" id="security-arch-home-6"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="security-arch-home-6-panel" id="security-arch-home-6-button"><span>Supply-chain protection</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="security-arch-home-6-panel" role="region" aria-labelledby="security-arch-home-6-button" hidden><div class="accordion-content"><p>Each device ships in a numbered tamper-evident bag. On first power-up, compare the bag number with the screen. If they differ, stop.</p></div></div></div></div>      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft" id="compare">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">Compare Bitcoin signers</p><h2>How D Key 7 and D Key 5 differ.</h2><p class="lead">A dated feature snapshot based on public official pages checked on 17 Dec 2026. Full comparisons with other signers, dated sources and limits are on the Compare page.</p></div>    <div class="compare-table-wrap">
+      <table class="compare-table">
+        <thead><tr><th scope="col">Feature</th><th scope="col">D Key 7</th><th scope="col">D Key 5</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bitcoin only</th><td class="dk yes">Yes</td><td class="dk yes">Yes</td></tr>
+          <tr><th scope="row">Signing workflow</th><td class="dk">QR, MicroSD, NFC, USB-C</td><td class="dk">MicroSD, NFC, USB-C, Virtual Disk</td></tr>
+          <tr><th scope="row">Account required</th><td class="dk yes">No account required</td><td class="dk yes">No account required</td></tr>
+          <tr><th scope="row">Secure elements</th><td class="dk">Two, from different vendors</td><td class="dk">Two, from different vendors</td></tr>
+          <tr><th scope="row">Power</th><td class="dk">AAA or USB-C</td><td class="dk">USB-C</td></tr>
+          <tr><th scope="row">QR scanner</th><td class="dk yes">Yes</td><td class="dk no">No</td></tr>
+          <tr><th scope="row">MicroSD</th><td class="dk">Dual</td><td class="dk">Single</td></tr>
+          <tr><th scope="row">Coercion tools</th><td class="dk">Trick PINs</td><td class="dk">Trick PINs</td></tr>
+          <tr><th scope="row">Firmware verification</th><td class="dk">Hash, signature, version</td><td class="dk">Hash, signature, version</td></tr>
+          <tr><th scope="row">Where it may fit better</th><td class="dk">Bitcoin-only, QR and on-device review</td><td class="dk">Pocketable, air-gapped signing</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Feature scope as of 17 Dec 2026. Full comparisons with other devices, dated sources and limits are on the <a href="/compare">Compare page</a>. Ledger, Trezor and BitBox are trademarks of their respective owners. Dire Key is not affiliated with them.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">Beyond transaction signing</p><h2>Four security roles in one Bitcoin signer.</h2><p class="lead">A feature-scope comparison, not a security ranking. A simpler device may fit better if signing is all you need.</p></div>    <div class="beyond-grid">
+      <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c-4-3-7-6-7-11a7 7 0 0114 0c0 5-3 8-7 11z"/><path d="M12 8v6M9 11h6"/></svg><h3>Temporary Seed &amp; Seed Vault</h3><p>Use a temporary secret for one session or keep multiple secrets in encrypted settings for recall later.</p></div>
+      <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg><h3>Secure Notes &amp; Passwords</h3><p>D Key 7 keeps encrypted notes and critical passwords in settings protected by the master seed key.</p></div>
+      <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><h3>Dire Key Co-Signing</h3><p>Co-Signing uses a separate co-signer seed and a Spending Policy Key with transaction limits, destination rules and optional second-factor rules enforced on the device.</p></div>
+      <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h12M12 4l4 4-4 4M20 16H8M12 12l-4 4 4 4"/></svg><h3>Key Teleport</h3><p>D Key 7 moves seeds, notes and multisig files between devices with QR and NFC.</p></div>
+    </div>
+    <p class="table-note text-center mt-4">Feature scope is dated 17 Dec 2026. Compare D Key features, dated 17 Dec 2026, with seven other signing devices. <a href="/compare/why-dire-key-goes-beyond-signing">View the feature review</a>.</p>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head section-head-center"><p class="eyebrow">Learn even more</p><h2>Video walkthroughs and written guides.</h2><p class="lead">Short practical walkthroughs. Captions and transcripts are added as videos are published. Every video has a matching written guide.</p></div>    <div class="video-grid">
+      <a class="video-card" href="/guides/setup/d-key-7-setup">
+        <div class="video-thumb"><span class="video-play"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7V5z"/></svg></span></div>
+        <div class="video-body"><h3>Set up D Key 7</h3><p>Bag check, PIN, firmware, seed and first QR test.</p></div>
+      </a>
+      <a class="video-card" href="/guides/using-dire-key/qr-signing">
+        <div class="video-thumb"><span class="video-play"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7V5z"/></svg></span></div>
+        <div class="video-body"><h3>Sign a transaction with QR</h3><p>Build, scan, review on the LCD and broadcast.</p></div>
+      </a>
+      <a class="video-card" href="/security/migrate">
+        <div class="video-thumb"><span class="video-play"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5l11 7-11 7V5z"/></svg></span></div>
+        <div class="video-body"><h3>Migrate to a new seed</h3><p>When an update is not enough and how to move safely.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <p class="eyebrow eyebrow-light">Choose your signer</p>
+    <h2>Your keys. Your proof.</h2>
+    <p>Start with a tested backup and a recovery drill. Add complexity only when the basics are boring and repeatable.</p>
+    <div class="final-cta-actions">
+      <a class="btn btn-red btn-large" href="https://shop.direkey.world/p/d-key-7">Order hardware device — D Key 7</a>
+      <a class="btn btn-outline-light btn-large" href="https://shop.direkey.world/p/d-key-5">Order hardware device — D Key 5</a>
+      <a class="btn btn-outline-light btn-large" href="/start">Start checklist</a>
+    </div>
+  </div>
+</section>
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-cta">
+      <p class="eyebrow eyebrow-light">Bitcoin only. Built to verify.</p>
+      <h2>A clear way to<br>hold your own keys.</h2>
+      <div class="footer-cta-actions">
+        <a class="btn btn-red btn-large" href="https://shop.direkey.world/p/d-key-7">Order hardware device — D Key 7</a>
+        <a class="btn btn-outline-light btn-large" href="https://shop.direkey.world/p/d-key-5">Order hardware device — D Key 5</a>
+      </div>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-footer" href="/" aria-label="Dire Key home">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span class="brand-word">DIRE<span>KEY</span></span>
+        </a>
+        <p>Bitcoin-only hardware devices for self-custody. No account. No lock-in.</p>
+        <p class="footer-warning"><strong>Never share secrets.</strong> Dire Key support will never ask for seed words, PIN, passphrase, private keys or backup files.</p>
+        <p class="footer-caution"><strong>Non-custodial hardware.</strong> Dire Key hardware wallets are non-custodial. They store your private keys on the device and sign transactions you approve. MN Electronics does not hold, custody, exchange or transmit your funds, and does not operate any service that controls them.</p>
+        <p class="footer-caution"><strong>Third-party software.</strong> Wallet software named on this site is independently developed and operated by its own provider. Dire Key sells only the physical signing device and does not own, operate or endorse that software. Review the provider’s terms and privacy policy before use.</p>
+        <p class="footer-legal"><strong>MN Electronics</strong><br>3826 Smith Ave, Everett, WA 98201, United States<br>Phone: <a href="tel:+14252589193">+1 425 258 9193</a></p>
+      </div>
+      <div class="footer-col">
+        <h3>Products</h3>
+        <ul>
+          <li><a href="/d-key-7">D Key 7</a></li>
+          <li><a href="/d-key-5">D Key 5</a></li>
+          <li><a href="/compare">Compare models</a></li>
+          <li><a href="/accessories">D-series accessories</a></li>
+          <li><a href="https://shop.direkey.world/">Where to shop</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Learn</h3>
+        <ul>
+          <li><a href="/learn/hardware-wallets/what-is-a-hardware-wallet">What is a hardware wallet?</a></li>
+          <li><a href="/learn/seed-phrases/how-to-store-seed-phrase">How to store a seed phrase</a></li>
+          <li><a href="/learn">All Learn articles</a></li>
+          <li><a href="/guides">Guides</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="/support">Support home</a></li>
+          <li><a href="/security/status">Security status</a></li>
+          <li><a href="/faq">FAQ</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="/contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/about">About</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/official-links">Official links</a></li>
+          <li><a href="/editorial-policy">Editorial policy</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/media-kit">Media kit</a></li>
+          <li><a href="/opresearch">Open research</a></li>
+          <li><a href="/resources">Resources</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="/legal/privacy-policy">Privacy policy</a></li>
+          <li><a href="/legal/terms-of-use">Terms of use</a></li>
+          <li><a href="/legal/product-terms">Terms of sale</a></li>
+          <li><a href="/legal/cookie-policy">Cookie policy</a></li>
+          <li><a href="/legal/delivery-policy">Delivery policy</a></li>
+          <li><a href="/legal/returns-refunds">Returns and refunds</a></li>
+          <li><a href="/legal/warranty">Warranty</a></li>
+          <li><a href="/legal/responsible-disclosure">Responsible disclosure</a></li>
+          <li><a href="/accessibility">Accessibility</a></li>
+          <li><a href="/legal">All policies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Copyright &copy; 2026 MN Electronics. All rights reserved. Dire Key is a brand of MN Electronics.</p>
+      <p class="footer-tagline"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg> Bitcoin only. Built to verify.</p>
+      <div class="footer-connect">
+        <a href="/official-links">Official links</a>
+        <a href="/contact">Contact</a>
+        <a href="/security/report">Report a vulnerability</a>
+        <a href="#cookie-settings" data-cookie-open>Cookie settings</a>
+      </div>
+    </div>
+  </div>
+</footer>
+  <div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie preferences" aria-live="polite" hidden>
+    <div class="cookie-inner">
+      <div>
+        <strong>Cookies on Dire Key</strong>
+        <p>We use essential storage to run this site. Optional analytics and advertising stay off until you allow them. <a href="/legal/cookie-policy">Read the cookie policy</a>.</p>
+      </div>
+      <div class="cookie-actions">
+        <button type="button" class="btn btn-small btn-outline" data-cookie="reject">Reject all non-essential</button>
+        <button type="button" class="btn btn-small btn-outline" data-cookie="customize" aria-expanded="false" aria-controls="cookieCustomize">Customize</button>
+        <button type="button" class="btn btn-small btn-outline" data-cookie="accept">Accept all</button>
+      </div>
+      <div class="cookie-customize" id="cookieCustomize" hidden>
+        <label><input type="checkbox" data-cookie-toggle="analytics"> Analytics</label>
+        <label><input type="checkbox" data-cookie-toggle="advertising"> Advertising and remarketing</label>
+        <button type="button" class="btn btn-small btn-red" data-cookie="save">Save choices</button>
+        <p class="small muted">No analytics or advertising tags are active on this site today. Your choices apply if we add them. Essential storage is always on.</p>
+      </div>
+    </div>
+  </div>
+  <script src="/assets/js/site.js?v=1797582676" defer></script>
+</body>
+</html>

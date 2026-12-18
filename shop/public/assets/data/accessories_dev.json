@@ -1,0 +1,29 @@
+{
+  "d-plate": {
+    "specs": [
+      ["Slots", "24 labeled word slots"],
+      ["Memo", "Memo line for account and date"],
+      ["Cover", "Wipe-clean cover for a working copy"],
+      ["Use", "Long-term physical record of seed words"]
+    ],
+    "chips": ["24-word layout", "Memo line", "Wipe-clean cover"]
+  },
+  "d-power": {
+    "specs": [
+      ["Type", "Power-only USB-C cable"],
+      ["End-to-end", "One listed end-to-end"],
+      ["Data path", "None on the cable"],
+      ["Use", "Charge without a data path"]
+    ],
+    "chips": ["Power-only", "USB-C"]
+  },
+  "d-card": {
+    "specs": [
+      ["Form", "MicroSD card"],
+      ["Use", "MicroSD signing and copies"],
+      ["Format", "Format through device or wallet before use"],
+      ["Rule", "Do not store seed words on the card"]
+    ],
+    "chips": ["MicroSD", "For signing copies"]
+  }
+}

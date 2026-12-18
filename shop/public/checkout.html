@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Dire Key shop</title>
+  <meta name="description" content="Enter your US shipping address and place your Dire Key order request.">
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+  <link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body>
+  <div class="shop-bar">
+    <div class="shop-bar-inner">
+      <div class="shop-bar-left">
+        <span>Official Dire Key storefront · Operated by MN Electronics</span>
+        <span class="shop-bar-dot"></span>
+        <span>Order requests only · No payment taken online</span>
+      </div>
+      <div class="shop-bar-right">
+        <span class="shop-bar-secure">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Secure request form
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header shop-header" id="shopHeader">
+    <div class="container header-inner">
+      <a class="brand" href="/" aria-label="Dire Key shop home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span class="brand-word">DIRE<span>KEY</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Shop navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="/products">Shop all</a></li>
+          <li><a class="nav-link" href="/p/d-key-7">D Key 7</a></li>
+          <li><a class="nav-link" href="/p/d-key-5">D Key 5</a></li>
+          <li><a class="nav-link" href="/products?category=accessories">Accessories</a></li>
+          <li><a class="nav-link" href="https://direkey.world/">Dire Key home</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a class="icon-button shop-cart-button" href="/cart" data-shop-cart aria-label="Cart, empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          <span class="cart-count"></span>
+        </a>
+        <button type="button" class="icon-button mobile-menu-button" id="mobileMenuOpen" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <div class="mobile-menu-head">
+      <a class="brand" href="/" aria-label="Dire Key shop home"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-word">DIRE<span>KEY</span></span></a>
+      <button type="button" class="icon-button" id="mobileMenuClose" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <nav aria-label="Mobile navigation">
+      <p class="mobile-group-label">Shop</p>
+      <a href="/products">Shop all</a>
+      <a href="/products?category=devices">Devices</a>
+      <a href="/products?category=accessories">Accessories</a>
+      <p class="mobile-group-label">Devices</p>
+      <a href="/p/d-key-7">D Key 7</a>
+      <a href="/p/d-key-5">D Key 5</a>
+      <p class="mobile-group-label">Order</p>
+      <a href="/cart">Cart</a>
+      <a href="/checkout">Checkout</a>
+      <p class="mobile-group-label">Dire Key</p>
+      <a href="https://direkey.world/">Main website</a>
+      <a href="https://direkey.world/support">Support</a>
+      <a href="https://direkey.world/contact">Contact</a>
+      <div class="mobile-menu-cta">
+        <a class="btn btn-red btn-block" href="/products">Shop all products</a>
+        <a class="btn btn-outline btn-block" href="/p/d-key-7">Order hardware device — D Key 7</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="main">
+    <section class="co-checkout-page">
+      <div class="container">
+        <div class="co-checkout-wrap">
+          <div class="co-topline">
+            <h1>Checkout</h1>
+            <a class="co-startover" href="/cart">Start Over</a>
+          </div>
+
+          <ol class="co-steps" aria-label="Checkout steps">
+            <li class="co-step is-active" aria-current="step">
+              <svg class="co-step-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+              <span>Address</span>
+            </li>
+            <li class="co-step">
+              <svg class="co-step-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m8 12 3 3 5-6"/></svg>
+              <span>Done</span>
+            </li>
+          </ol>
+
+          <div class="co-order-table" id="coOrderTable" aria-live="polite">
+            <div class="co-order-head"><span>Description</span><span>SKU</span><span>Qty</span><span class="co-order-amount">Amount</span></div>
+            <div class="co-order-row"><div class="co-order-desc"><span class="co-order-name">Loading your cart…</span></div><span class="co-order-sku">—</span><span class="co-order-qty">—</span><span class="co-order-amount">—</span></div>
+          </div>
+
+          <form class="co-address-form" id="checkoutForm" novalidate autocomplete="on">
+            <h2>Shipping Address</h2>
+
+            <div class="co-field">
+              <span class="co-name-label">Name</span>
+              <div class="co-grid-2">
+                <div>
+                  <label class="sr-only" for="firstName">First Name</label>
+                  <input id="firstName" name="first_name" type="text" maxlength="60" autocomplete="given-name" placeholder="First Name" required>
+                  <div class="field-error" data-error-for="first_name"></div>
+                </div>
+                <div>
+                  <label class="sr-only" for="lastName">Last Name</label>
+                  <input id="lastName" name="last_name" type="text" maxlength="60" autocomplete="family-name" placeholder="Last Name" required>
+                  <div class="field-error" data-error-for="last_name"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="co-field">
+              <label for="company">Company</label>
+              <div class="co-company-row">
+                <input id="company" name="company" type="text" maxlength="120" autocomplete="organization" placeholder="Company Name (optional)">
+                <label class="co-radio"><input type="radio" name="address_type" value="residential" checked> Residential</label>
+                <label class="co-radio"><input type="radio" name="address_type" value="business"> Business Address</label>
+              </div>
+            </div>
+
+            <div class="co-field">
+              <label for="address">Address</label>
+              <input id="address" name="address" type="text" maxlength="200" autocomplete="address-line1" placeholder="Street Address" required>
+              <div class="field-error" data-error-for="address"></div>
+              <input id="address2" name="address2" type="text" maxlength="200" autocomplete="address-line2" placeholder="Street Address (line 2 - optional)" style="margin-top:10px">
+            </div>
+
+            <div class="co-field">
+              <label for="city">City</label>
+              <input id="city" name="city" type="text" maxlength="100" autocomplete="address-level2" placeholder="City" required>
+              <div class="field-error" data-error-for="city"></div>
+            </div>
+
+            <div class="co-grid-3">
+              <div class="co-field">
+                <label for="state">Province / State / Region</label>
+                <select id="state" name="state" autocomplete="address-level1" required>
+                  <option value="">Choose...</option>
+                </select>
+                <div class="field-error" data-error-for="state"></div>
+              </div>
+              <div class="co-field">
+                <label for="postalCode">Postal Code</label>
+                <input id="postalCode" name="postal_code" type="text" maxlength="10" inputmode="numeric" autocomplete="postal-code" placeholder="ZIP/Postal Code" required>
+                <div class="field-error" data-error-for="postal_code"></div>
+              </div>
+              <div class="co-field">
+                <label for="country">Country (US shipping only)</label>
+                <select id="country" name="country" autocomplete="country" required>
+                  <option value="US" selected>United States</option>
+                </select>
+                <div class="field-error" data-error-for="country"></div>
+              </div>
+            </div>
+
+            <div class="co-grid-2">
+              <div class="co-field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" required>
+                <div class="field-error" data-error-for="email"></div>
+              </div>
+              <div class="co-field">
+                <label for="phone">Phone Number (shipping only)</label>
+                <input id="phone" name="phone" type="tel" maxlength="20" inputmode="tel" autocomplete="tel-national" placeholder="+1 (206) 555-0123" required>
+                <div class="field-error" data-error-for="phone"></div>
+              </div>
+            </div>
+
+            <div class="co-checkboxes">
+              <label><input type="checkbox" id="agreeTerms" name="agree_terms" required><span>I agree to the <a href="https://direkey.world/legal/product-terms" target="_blank" rel="noopener">Terms of Sale</a>, the <a href="https://direkey.world/legal/returns-refunds" target="_blank" rel="noopener">Returns &amp; Refunds Policy</a>, and the <a href="https://direkey.world/legal/warranty" target="_blank" rel="noopener">Warranty Policy</a>.</span></label>
+              <label><input type="checkbox" id="agreeCustoms" name="agree_customs" required><span>I confirm this order is for delivery within the United States. I am responsible for any customs, duties, tariffs, import fees or local taxes when applicable. MN Electronics is not responsible for damage if officials unseal your package.</span></label>
+            </div>
+
+            <div class="co-error-box" id="coErrorSummary" role="alert" hidden>
+              <ul id="coErrorList"></ul>
+            </div>
+
+            <div class="co-actions">
+              <button type="submit" class="btn btn-red btn-large co-next-btn" id="checkoutSubmit">Submit order request <span aria-hidden="true">→</span></button>
+              <a class="co-back-link" href="/cart">Back to cart</a>
+            </div>
+            <p class="co-form-note"><strong>Seller and payment recipient:</strong> MN Electronics, 3826 Smith Ave, Everett, WA 98201, United States, phone <a href="tel:+14252589193">+1 425 258 9193</a>. Dire Key is a brand of MN Electronics. Your request is not a confirmed order until we accept it by email. Any invoice or payment link comes from MN Electronics.</p>
+            <p class="co-form-note">We collect your name, email, phone, shipping address and cart items to review and respond to your order request. Cloudflare hosts this shop and stores the request in our database. Read the <a href="https://direkey.world/legal/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>. No payment is taken online, and we never ask for card or bank details by email.</p>
+            <p class="co-form-note">After you submit the request, our team will reply by email within 1 business day with an invoice or payment link and the next steps. We ship only within the United States. Never send seed words, PINs or wallet secrets.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cta">
+        <p class="eyebrow eyebrow-light">Bitcoin only. Built to verify.</p>
+        <h2>A clear way to<br>hold your own keys.</h2>
+        <div class="footer-cta-actions">
+          <a class="btn btn-red btn-large" href="/p/d-key-7">Order hardware device — D Key 7</a>
+          <a class="btn btn-outline-light btn-large" href="/p/d-key-5">Order hardware device — D Key 5</a>
+        </div>
+      </div>
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-footer" href="/" aria-label="Dire Key shop home">
+            <span class="brand-mark" aria-hidden="true">D</span>
+            <span class="brand-word">DIRE<span>KEY</span></span>
+          </a>
+          <p>Bitcoin-only hardware devices for self-custody. No account. No lock-in.</p>
+          <p class="footer-warning"><strong>Never share secrets.</strong> Dire Key support will never ask for seed words, PIN, passphrase, private keys or backup files.</p>
+          <p class="footer-caution"><strong>Non-custodial hardware.</strong> Dire Key hardware wallets are non-custodial. They store your private keys on the device and sign transactions you approve. MN Electronics does not hold, custody, exchange or transmit your funds, and does not operate any service that controls them.</p>
+          <p class="footer-legal"><strong>MN Electronics</strong><br>3826 Smith Ave, Everett, WA 98201, United States<br>Phone: <a href="tel:+14252589193">+1 425 258 9193</a></p>
+        </div>
+        <div class="footer-col">
+          <h3>Products</h3>
+          <ul>
+            <li><a href="/products">Shop all</a></li>
+            <li><a href="/p/d-key-7">D Key 7</a></li>
+            <li><a href="/p/d-key-5">D Key 5</a></li>
+            <li><a href="/products?category=accessories">D-series accessories</a></li>
+            <li><a href="/cart">Cart</a></li>
+            <li><a href="/checkout">Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Learn</h3>
+          <ul>
+            <li><a href="https://direkey.world/learn">What is Bitcoin?</a></li>
+            <li><a href="https://direkey.world/learn/self-custody/what-is-bitcoin-self-custody">What is self-custody?</a></li>
+            <li><a href="https://direkey.world/learn/hardware-wallets/what-is-a-hardware-wallet">What is a hardware wallet?</a></li>
+            <li><a href="https://direkey.world/learn/seed-phrases/how-to-store-seed-phrase">How to store a seed phrase</a></li>
+            <li><a href="https://direkey.world/learn">All Learn articles</a></li>
+            <li><a href="https://direkey.world/guides">Guides</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="https://direkey.world/support">Support home</a></li>
+            <li><a href="https://direkey.world/security/status">Security status</a></li>
+            <li><a href="https://direkey.world/faq">FAQ</a></li>
+            <li><a href="https://direkey.world/docs">Docs</a></li>
+            <li><a href="https://direkey.world/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="https://direkey.world/about">About</a></li>
+            <li><a href="https://direkey.world/official-links">Official links</a></li>
+            <li><a href="https://direkey.world/editorial-policy">Editorial policy</a></li>
+            <li><a href="https://direkey.world/blog">Blog</a></li>
+            <li><a href="https://direkey.world/careers">Careers</a></li>
+            <li><a href="https://direkey.world/media-kit">Media kit</a></li>
+            <li><a href="https://direkey.world/opresearch">Open research</a></li>
+            <li><a href="https://direkey.world/contact">Newsletter</a></li>
+            <li><a href="https://direkey.world/resources">Resources</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Legal</h3>
+          <ul>
+            <li><a href="https://direkey.world/legal/privacy-policy">Privacy policy</a></li>
+            <li><a href="https://direkey.world/legal/terms-of-use">Terms of use</a></li>
+            <li><a href="https://direkey.world/legal/product-terms">Terms of sale</a></li>
+            <li><a href="https://direkey.world/legal/cookie-policy">Cookie policy</a></li>
+            <li><a href="https://direkey.world/legal/delivery-policy">Delivery policy</a></li>
+            <li><a href="https://direkey.world/legal/returns-refunds">Returns and refunds</a></li>
+            <li><a href="https://direkey.world/legal/warranty">Warranty</a></li>
+            <li><a href="https://direkey.world/legal/responsible-disclosure">Responsible disclosure</a></li>
+            <li><a href="https://direkey.world/accessibility">Accessibility</a></li>
+            <li><a href="https://direkey.world/legal">All policies</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 MN Electronics. All rights reserved. Dire Key is a brand of MN Electronics.</p>
+        <p class="footer-tagline">Orders are submitted as requests. No payment is taken online.</p>
+        <div class="footer-connect">
+          <a href="https://direkey.world/official-links">Official links</a>
+          <a href="https://direkey.world/contact">Contact</a>
+          <a href="https://direkey.world/security/report">Report a vulnerability</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="shop-toast" id="shopToast" role="status" aria-live="polite"></div>
+  <script src="assets/js/shop.js" defer></script>
+  <script src="assets/js/checkout.js" defer></script>
+</body>
+</html>

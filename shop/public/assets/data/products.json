@@ -1,0 +1,463 @@
+{
+  "currency": "USD",
+  "updated": "2026-12-17",
+  "products": [
+    {
+      "id": "d-key-7",
+      "name": "D Key 7",
+      "category": "Devices",
+      "type": "device",
+      "kicker": "Flagship signer",
+      "tagline": "See more. Type more. Verify every detail.",
+      "summary": "The flagship Dire Key. A large LCD, full QWERTY keyboard and QR camera make long passphrases, multisig and on-device transaction review easier.",
+      "description": [
+        "D Key 7 is for people who want the most signing options in one handheld device. The 3.2-inch LCD gives each transaction room to breathe. The full keyboard makes long passphrases and policy rules practical to type on the device.",
+        "A QR camera scanner, NFC, two MicroSD slots and USB-C cover almost every air-gapped workflow. You can sign with a phone, a computer, or no computer at all. The clear case keeps the board visible, and the dual secure elements protect the seed.",
+        "Choose D Key 7 if screen space, a full keyboard and QR scanning matter to you. Choose D Key 5 if you want the same security foundation in a smaller pocket format."
+      ],
+      "chipRow": [
+        "3.2\" LCD",
+        "Full QWERTY",
+        "QR scanner",
+        "Dual MicroSD",
+        "NFC",
+        "AAA or USB-C"
+      ],
+      "specs": [
+        [
+          "Display",
+          "3.2-inch LCD"
+        ],
+        [
+          "Input",
+          "Full QWERTY keyboard"
+        ],
+        [
+          "Secure elements",
+          "Two, from different vendors"
+        ],
+        [
+          "Storage",
+          "Two MicroSD slots"
+        ],
+        [
+          "Wireless",
+          "NFC and QR camera; no Bluetooth"
+        ],
+        [
+          "Wired",
+          "USB-C"
+        ],
+        [
+          "Power",
+          "AAA battery or USB-C power"
+        ],
+        [
+          "Case",
+          "Transparent clear case with visible board"
+        ],
+        [
+          "Compatibility",
+          "Bitcoin only; PSBT and BIP-39 standards"
+        ],
+        [
+          "Status",
+          "Order requests at shop.direkey.world (United States)"
+        ]
+      ],
+      "price_cents": 31900,
+      "compare_at_cents": 36900,
+      "status": "In stock",
+      "available": true,
+      "badge": "Flagship",
+      "image": "assets/images/d-key-7.webp",
+      "image_alt": "D Key 7 Bitcoin signing device",
+      "notes": "USB cable is not included. Ships in a numbered tamper-evident bag.",
+      "includes": [
+        "One D Key 7 device in a numbered tamper-evident bag",
+        "Quick-start card with the first-run checklist",
+        "Recovery worksheet and tamper-evident bag log"
+      ],
+      "not_included": [
+        "USB-C cable is not included",
+        "MicroSD card is not included",
+        "A metal backup plate is not included"
+      ]
+    },
+    {
+      "id": "d-key-5",
+      "name": "D Key 5",
+      "category": "Devices",
+      "type": "device",
+      "kicker": "Pocket signer",
+      "tagline": "Pocket-sized. Numeric keypad. MicroSD, NFC and USB-C.",
+      "summary": "The pocket Dire Key. A compact OLED, numeric keypad, MicroSD, NFC and USB-C give you the same security foundation in a smaller format.",
+      "description": [
+        "D Key 5 is for people who want a signer that fits in a pocket or a travel bag. The compact OLED shows each transaction clearly. The numeric keypad handles PIN entry and recovery words.",
+        "Sign through MicroSD, NFC or USB-C, or drag PSBT files to the device in Virtual Disk mode. There is no account required.",
+        "Choose D Key 5 for portability. Choose D Key 7 if you need a large screen, a full keyboard and a QR camera."
+      ],
+      "chipRow": [
+        "Compact OLED",
+        "Numeric keypad",
+        "NFC",
+        "MicroSD",
+        "USB-C"
+      ],
+      "specs": [
+        [
+          "Display",
+          "High-contrast OLED"
+        ],
+        [
+          "Input",
+          "Numeric keypad"
+        ],
+        [
+          "Secure elements",
+          "Two, from different vendors"
+        ],
+        [
+          "Storage",
+          "MicroSD slot"
+        ],
+        [
+          "Wireless",
+          "NFC; no Bluetooth"
+        ],
+        [
+          "Wired",
+          "USB-C; Virtual Disk mode"
+        ],
+        [
+          "Power",
+          "USB-C"
+        ],
+        [
+          "Case",
+          "Transparent clear case with visible board"
+        ],
+        [
+          "Compatibility",
+          "Bitcoin only; PSBT and BIP-39 standards"
+        ],
+        [
+          "Status",
+          "Order requests at shop.direkey.world (United States)"
+        ]
+      ],
+      "price_cents": 21900,
+      "compare_at_cents": 26900,
+      "status": "In stock",
+      "available": true,
+      "badge": "Pocket",
+      "image": "assets/images/d-key-5.webp",
+      "image_alt": "D Key 5 Bitcoin signing device",
+      "notes": "USB cable is not included. Ships in a numbered tamper-evident bag.",
+      "includes": [
+        "One D Key 5 device in a numbered tamper-evident bag",
+        "Quick-start card with the first-run checklist",
+        "Recovery worksheet and tamper-evident bag log"
+      ],
+      "not_included": [
+        "MicroSD card is not included",
+        "USB-C cable is not included",
+        "A metal backup plate is not included"
+      ]
+    },
+    {
+      "id": "d-plate",
+      "name": "D Plate",
+      "category": "Accessories",
+      "type": "accessory",
+      "kicker": "Metal seed backup",
+      "tagline": "A fire-resistant home for 24 words.",
+      "summary": "A stainless-steel plate for a 12- or 24-word BIP-39 seed. Twelve words fit on each side. Marks can be etched or punched for legibility.",
+      "description": [
+        "D Plate stores your seed words away from paper, water and heat. Twelve words fit on each side, with a memo line for the account and date.",
+        "A wipe-clean cover keeps the working copy legible. The plate stores seed words only. It does not store a passphrase, PIN or device backup.",
+        "Check spelling and word sequence before you punch or etch. Test recovery from the plate before you rely on it."
+      ],
+      "chipRow": [
+        "24-word layout",
+        "Memo line",
+        "Wipe-clean cover"
+      ],
+      "specs": [
+        [
+          "Material",
+          "Stainless steel"
+        ],
+        [
+          "Capacity",
+          "12 words per side; 24 words total"
+        ],
+        [
+          "Finish",
+          "Etched or punched marks"
+        ],
+        [
+          "Size",
+          "5 x 3 in (12.7 x 7.62 cm)"
+        ],
+        [
+          "Storage",
+          "Flat, compact, concealable"
+        ],
+        [
+          "Protects",
+          "Seed words against fire, water and physical wear"
+        ]
+      ],
+      "price_cents": 5997,
+      "compare_at_cents": 6999,
+      "status": "In stock",
+      "available": true,
+      "badge": "Backup",
+      "image": "assets/images/d-plate.webp",
+      "image_alt": "D Plate stainless steel seed backup plate",
+      "notes": "Works with any 12- or 24-word BIP-39 seed. Store your passphrase separately.",
+      "includes": [
+        "One D Plate stainless-steel seed plate",
+        "Punch or etching guide",
+        "Recovery verification card"
+      ],
+      "not_included": [
+        "Punch or etching tools are not included"
+      ]
+    },
+    {
+      "id": "d-power",
+      "name": "D Power",
+      "category": "Accessories",
+      "type": "accessory",
+      "kicker": "Power accessory",
+      "tagline": "Power from a 9-volt battery. No data path.",
+      "summary": "A 9-volt battery-to-USB adapter for low-power devices. It supplies power only, with no USB data lines.",
+      "description": [
+        "Use D Power to run a compatible signer from a standard 9-volt battery when mains power or a computer is not available.",
+        "D Power has no USB data lines. It supplies 5 V at up to 500 mA. It is not a charger for high-draw devices such as phones.",
+        "Check the power rating of your signer before use and remove the battery when the device is not in use."
+      ],
+      "chipRow": [
+        "Power-only",
+        "9-volt input",
+        "No data path"
+      ],
+      "specs": [
+        [
+          "Input",
+          "Standard 9-volt battery snap"
+        ],
+        [
+          "Output",
+          "USB power, 5 V / 500 mA maximum"
+        ],
+        [
+          "Data lines",
+          "None; power only"
+        ],
+        [
+          "Use",
+          "Low-power USB devices"
+        ],
+        [
+          "Limit",
+          "Not a charger for high-draw devices"
+        ]
+      ],
+      "price_cents": 2499,
+      "compare_at_cents": null,
+      "status": "In stock",
+      "available": true,
+      "badge": "Power",
+      "image": "assets/images/d-power.webp",
+      "image_alt": "D Power 9-volt battery to USB power adapter",
+      "notes": "A 9-volt battery is not included.",
+      "includes": [
+        "One D Power adapter",
+        "Quick-start card"
+      ],
+      "not_included": [
+        "9-volt battery is not included"
+      ]
+    },
+    {
+      "id": "d-card",
+      "name": "D Card",
+      "category": "Accessories",
+      "type": "accessory",
+      "kicker": "microSD card",
+      "tagline": "A card built for PSBTs and encrypted backups.",
+      "summary": "A microSD card for PSBT transfer, encrypted settings backups and firmware updates.",
+      "description": [
+        "Use D Card to move PSBT files between a signer and a compatible wallet, or to keep an encrypted settings backup.",
+        "The card is not the seed. Keep a separate seed backup. Format the card as FAT32 at 32 GB or smaller and test it before you rely on it.",
+        "Keep one card for incoming files and another for outgoing files if you want a stricter air gap."
+      ],
+      "chipRow": [
+        "MicroSD",
+        "FAT32",
+        "For signing copies"
+      ],
+      "specs": [
+        [
+          "Type",
+          "microSD card"
+        ],
+        [
+          "Format",
+          "FAT32"
+        ],
+        [
+          "Capacity",
+          "32 GB or smaller"
+        ],
+        [
+          "Use",
+          "PSBT transfer, encrypted backups, firmware updates"
+        ],
+        [
+          "Limit",
+          "Not a seed backup by itself"
+        ]
+      ],
+      "price_cents": 3994,
+      "compare_at_cents": 4299,
+      "status": "In stock",
+      "available": true,
+      "badge": "Storage",
+      "image": "assets/images/d-card.webp",
+      "image_alt": "D Card microSD card",
+      "notes": "Format through the device or wallet before use. Do not store seed words on the card.",
+      "includes": [
+        "One D Card microSD card",
+        "Protective case",
+        "Label sheet"
+      ],
+      "not_included": []
+    },
+    {
+      "id": "d-display",
+      "name": "D Display",
+      "category": "Accessories",
+      "type": "accessory",
+      "kicker": "Desk display",
+      "tagline": "Bitcoin network data on a quiet desk screen.",
+      "summary": "A compact desk display for block height, network activity and optional connected-device data. It runs on Wi-Fi and USB-C power. It does not hold keys.",
+      "description": [
+        "D Display keeps block height and network activity visible on a desk without opening a phone or a computer. The quiet screen shows the data you choose and stays out of the way.",
+        "It connects over Wi-Fi and is powered by USB-C. You can pair it with D Key 7 or D Key 5 to show optional connected-device data on the same screen.",
+        "D Display is a display only. It is not a signer and does not hold keys or sign transactions."
+      ],
+      "chipRow": [
+        "Desk display",
+        "Wi-Fi",
+        "USB-C power",
+        "No keys"
+      ],
+      "specs": [
+        [
+          "Type",
+          "Desk display"
+        ],
+        [
+          "Data",
+          "Block height, network activity, optional connected-device data"
+        ],
+        [
+          "Connectivity",
+          "Wi-Fi; USB-C power"
+        ],
+        [
+          "Keys",
+          "Does not hold keys; not a signer"
+        ],
+        [
+          "Status",
+          "Order requests at shop.direkey.world (United States)"
+        ]
+      ],
+      "price_cents": 14900,
+      "compare_at_cents": 17900,
+      "status": "In stock",
+      "available": true,
+      "badge": "Display",
+      "image": "assets/images/d-display.webp",
+      "image_alt": "D Display desktop Bitcoin data display",
+      "notes": "Use a trusted Wi-Fi network. D Display is not a signer and does not hold keys.",
+      "includes": [
+        "One D Display",
+        "USB-C power cable",
+        "Quick-start card"
+      ],
+      "not_included": [
+        "USB power adapter is not included"
+      ]
+    },
+    {
+      "id": "d-tag",
+      "name": "D Tag",
+      "category": "Accessories",
+      "type": "accessory",
+      "kicker": "NFC signing card",
+      "tagline": "A signer that fits in a card slot.",
+      "summary": "A thin NFC signing card for mobile wallet workflows. Tap to sign with a compatible NFC phone and wallet. Back up a 24-word seed you write down yourself.",
+      "description": [
+        "D Tag is a card-format signer for mobile-first users. It works with compatible NFC phones and wallets that support PSBT transfer over NFC.",
+        "Set up the card with a compatible phone, write down the 24-word BIP-39 seed and test a recovery before you add meaningful funds. Keep the backup separate from the card.",
+        "D Tag fits in a wallet card slot, so you can carry a signer without a cable or battery."
+      ],
+      "chipRow": [
+        "NFC",
+        "Card format",
+        "24-word seed backup"
+      ],
+      "specs": [
+        [
+          "Type",
+          "NFC signing card"
+        ],
+        [
+          "Form",
+          "Credit-card size"
+        ],
+        [
+          "Workflow",
+          "Mobile NFC signing"
+        ],
+        [
+          "Backup",
+          "24-word BIP-39 seed written by the user"
+        ],
+        [
+          "Wireless",
+          "NFC"
+        ],
+        [
+          "Compatibility",
+          "Compatible NFC phones and wallets"
+        ],
+        [
+          "Status",
+          "Order requests at shop.direkey.world (United States)"
+        ]
+      ],
+      "price_cents": 5900,
+      "compare_at_cents": 6900,
+      "status": "In stock",
+      "available": true,
+      "badge": "NFC card",
+      "image": "assets/images/d-tag.webp",
+      "image_alt": "D Tag NFC signing card",
+      "notes": "Requires a compatible NFC phone and wallet. Test a small transaction and a full recovery first.",
+      "includes": [
+        "One D Tag NFC signing card",
+        "Recovery card and quick-start guide"
+      ],
+      "not_included": [
+        "A phone is not included"
+      ]
+    }
+  ]
+}

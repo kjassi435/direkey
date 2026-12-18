@@ -1,0 +1,15 @@
+name = "direkey-shop"
+pages_build_output_dir = "public"
+compatibility_date = "2026-06-02"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "direkey-shop-db"
+database_id = "45fabf2a-0247-43e0-9727-9a4a544973bb"
+
+# Admin credentials are Cloudflare Pages secrets, not repo config:
+#   ADMIN_USERNAME      plain text (e.g. admin)
+#   ADMIN_PASSWORD_HASH secret hash from scripts/hash_admin_password.mjs
+#   SESSION_SECRET      secret signing key (32+ random bytes)
+# Set them with `wrangler pages secret put <NAME> --project-name direkey-shop`
+# or in the Cloudflare dashboard. The Worker fails closed when they are absent.

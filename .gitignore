@@ -1,0 +1,8 @@
+.dev.vars
+shop/.dev.vars
+shop/.wrangler/
+.freebuff/
+.cloud-attachments/
+lead_unauth.json
+me_unauth.json
+node_modules/

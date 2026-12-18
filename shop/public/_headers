@@ -1,0 +1,28 @@
+# Cache and security headers for the shop storefront.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+/assets/images/*
+  Cache-Control: public, max-age=3600
+
+/assets/fonts/*
+  Cache-Control: public, max-age=3600
+
+/assets/css/*
+  Cache-Control: public, max-age=300
+
+/assets/js/*
+  Cache-Control: public, max-age=300
+
+/assets/data/*
+  Cache-Control: public, max-age=60, stale-while-revalidate=60
+
+/*.html
+/
+  Cache-Control: no-cache, must-revalidate

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — Dire Key shop order requests</title>
+  <meta name="description" content="Admin console for Dire Key shop order requests.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/shop.css">
+  <link rel="stylesheet" href="assets/css/store.css">
+</head>
+<body class="admin-page">
+  <header class="admin-head">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-word">DIRE<span>KEY</span></span></a>
+    <div class="admin-head-right">
+      <span class="admin-user" id="adminUser"></span>
+      <a class="link-arrow" href="./">View shop</a>
+      <button type="button" class="btn btn-small" id="adminLogout" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-body">
+    <section id="adminLogin" class="admin-login-card">
+      <span class="brand"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-word">DIRE<span>KEY</span></span></span>
+      <h3>Admin sign in</h3>
+      <p>Enter the admin username and password to view submitted order requests.</p>
+      <div class="admin-login-form">
+        <div class="form-row">
+          <label for="adminUsername">Username</label>
+          <input id="adminUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </div>
+        <div class="form-row">
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="admin-login-error" id="adminLoginError" role="alert"></div>
+        <button type="button" class="btn btn-red btn-block" id="adminLoginSubmit">Sign in</button>
+      </div>
+      <p class="small">Order requests contain customer contact details. Keep this login private.</p>
+    </section>
+
+    <section id="adminDashboard" hidden>
+      <div class="admin-head-row">
+        <h1>Order requests</h1>
+        <span class="admin-freshness" id="adminFreshness"></span>
+      </div>
+
+      <div class="admin-stats">
+        <div class="admin-stat">
+          <div class="stat-label">Total requests</div>
+          <div class="stat-value" id="adminStatTotal">0</div>
+          <div class="stat-sub">All time</div>
+        </div>
+        <div class="admin-stat">
+          <div class="stat-label">New</div>
+          <div class="stat-value" id="adminStatNew">0</div>
+          <div class="stat-sub">Not yet processed</div>
+        </div>
+        <div class="admin-stat">
+          <div class="stat-label">Request value</div>
+          <div class="stat-value" id="adminStatValue">0.00 USD</div>
+          <div class="stat-sub">Sum of order totals</div>
+        </div>
+      </div>
+
+      <div class="admin-toolbar">
+        <input class="search-input" id="adminSearch" type="search" placeholder="Search name, email, order ref, item…" aria-label="Search order requests">
+        <button type="button" class="btn btn-small" id="adminReload">Reload</button>
+        <button type="button" class="btn btn-small" id="adminDownloadCSV">Download CSV</button>
+        <button type="button" class="btn btn-small" id="adminClear">Clear view</button>
+      </div>
+
+      <div class="admin-table-wrap" id="adminTableWrap" hidden>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Order ref</th>
+              <th>Date</th>
+              <th>Name</th>
+              <th>Company</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Address</th>
+              <th>City</th>
+              <th>State</th>
+              <th>ZIP</th>
+              <th>Country</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-list-wrap" id="adminListWrap" hidden>
+        <div id="adminList"></div>
+      </div>
+
+      <div class="admin-head-row" style="margin-top:40px">
+        <h2>Contact messages</h2>
+        <span class="admin-freshness" id="adminMessagesFreshness"></span>
+      </div>
+      <p class="small muted">Messages sent from the direkey.world contact form.</p>
+      <div class="admin-list-wrap" id="adminMessagesWrap" hidden>
+        <div id="adminMessageList"></div>
+      </div>
+      <p class="small muted" id="adminMessagesEmpty">No contact messages yet.</p>
+
+      <div class="admin-empty" id="adminEmpty">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+        <h3>No order requests yet</h3>
+        <p>Submitted checkout forms will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="shop-toast" id="shopToast" role="status" aria-live="polite"></div>
+  <script src="assets/js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+# Dire Key — Google Ads Hardware-Wallet Readiness
+
+Status date: 18 December 2026. Target market: United States only.
+Prepared for the Google Ads Cryptocurrencies and related products certification (hardware wallets).
+This file is an engineering and evidence handoff, not legal advice. Counsel and the owner must sign off before applying.
+
+## 1. Build and checks
+
+```bash
+# 1. Build the static main site (PHP server on 127.0.0.1:8080 required)
+php -S 127.0.0.1:8080 -t public public/router.php
+php scripts/export_static.php
+
+# 2. Forbidden-string gate (PRD §8.2) — must print 0 hits
+php scripts/check_compliance.php
+
+# 3. Generate a new admin hash (Cloudflare Workers PBKDF2 max is 100,000 iterations)
+node scripts/hash_admin_password.mjs "strong-password"
+```
+
+Deployed projects: `direkey-main` and `dire-key-demo` (main site, `dist/`), `direkey-shop` (`shop/public`).
+Shop admin credentials are Cloudflare Pages secrets (`ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `SESSION_SECRET`), not repo files. Local copy of the rotated credentials: `.freebuff/shop_creds.json` (gitignored; do not commit or email).
+
+## 2. What is now live
+
+- Main site: `https://direkey.world` (header security headers, `_headers`, `_redirects`).
+- Shop: `https://shop.direkey.world` (header security headers, Worker API hardening).
+- Admin: `https://shop.direkey.world/admin` (new password only; old password returns 401).
+- Main sitemap: 174 URLs; downloads, newsletter, D Stick product page, wallet-software pages and non-hardware education pages are excluded. `/downloads*` redirects to `/security/status`; `/newsletter` redirects to `/contact`; `/legal/terms-of-sale` redirects to `/legal/product-terms` (Terms of Sale); `/wallet*` redirects to `/`; `/start/wallet-software` redirects to `/start`.
+- Hardware-only cleanup (18 Dec 2026): all shop and main-site order buttons now say “Order hardware device”; wallet-software hub/pages, companion-app wording, third-party wallet guides, software/developer docs and buy/sell/exchange education pages were removed or redirected; `/start` now has four steps and no “Test with a small amount” step; Learn has four hardware/seed/security categories.
+- Static shop catalog: 7 SKUs (D Key 7, D Key 5, D Plate, D Power, D Card, D Display, D Tag). D Stick removed from shop catalog, shop sitemap, main nav, home, accessories grid, availability page, media kit, contact content, search index and main sitemap.
+
+## 3. Findings register status
+
+| ID | Finding | Status on 18 Dec 2026 |
+|---|---|---|
+| F-01 | Old operator LLC tied to external DireBit / diremoneyllc.com exchange/custodial claims | Site-side resolved by owner decision (18 Dec 2026): Dire Key now names **MN Electronics, 3826 Smith Ave, Everett, WA 98201, United States, phone +1 425 258 9193** as its operator on every page, policy and structured-data block. The old LLC name is fully removed from the site and shop. Live check on 18 Dec 2026 still finds outside sites (diremoneyllc.com, direcoins.com, ashford.co.com, exorvia.org, direbitt.com, direbit.org) naming the old LLC for exchange/custodial services; they are not in this project. **OWNER — evidence before applying:** attach MN Electronics business registration, EIN and written ownership/authorisation for the Dire Key brand; confirm the outside sites do not mention Dire Key or MN Electronics; make the Google Ads advertiser name, address and phone match MN Electronics exactly. |
+| F-02 | About page overbroad “we do not run a custodial wallet…” claim | Fixed: About now states Dire Key is a hardware-wallet brand of MN Electronics and does not buy, sell, exchange or trade bitcoin, custody funds or operate wallet accounts. |
+| F-03 | Dead `@direkey.com` emails | Address fixed; delivery open by owner decision (18 Dec 2026): all published contacts and `security.txt` use `support@direkey.world`; zero `@direkey.com` in build/source. Owner chose not to set up email now. **BLOCKER before applying:** `direkey.world` still has 0 MX and Email Routing disabled. Configure a mailbox/routing and SPF/DKIM/DMARC, then test external delivery before submitting. |
+| F-04 | Dead contact/newsletter/careers forms | Fixed: forms and `data-local-form` handler removed. Contact, newsletter and careers are email-only with no fake success state. |
+| F-05 | Preview/placeholder copy on live pages | Fixed: forbidden-string gate passes with 0 hits. Firmware download pages removed. |
+| F-06 | “All sales are final, no refunds” vs returns/warranty | Fixed: checkout checkbox now links Terms of Sale, Returns & Refunds Policy and Warranty Policy; server error text matches. |
+| F-07 | Privacy policy excluded shop/order data | Fixed: policy covers `shop.direkey.world`, order requests, Cloudflare D1, payment provider, careers, security reports, retention; checkout shows a privacy notice. |
+| F-08 | `/api/orders?ref=` PII exposure and abuse controls | Fixed: order lookup requires `ref` + email (constant-time normalized compare) and returns masked data only. Lead creation has 16 KB body limit, Origin check, honeypot and D1-backed rate limits. |
+| F-09 | Unverifiable audit claim | Fixed (Path B): banner/third-party claims removed; pages state no independent audit is published; seed-generation note is labelled vendor-authored. |
+| F-10 | D Stick in catalog/nav/shop | Fixed for unlisting: removed from shop catalog, main nav, home, accessories grid, availability page, sitemap and search index. Legacy direct URL `/accessories/d-stick` shows “Not available for order” and is unlisted. Exclude D Stick from all campaigns/feeds/assets. |
+| F-11 | Cookie/analytics mismatch | Fixed: no Cloudflare Insights/GA/gtag script is loaded on main or shop. Cookie Policy lists actual storage keys and states no analytics tags are active. |
+| F-12 | Country selector / response-time mismatch | Fixed: checkout offers only United States; US-only copy on checkout and delivery page; response promise unified to 1 business day. |
+| F-13 | Hardcoded fallback admin credentials | Fixed: fallback removed; Worker fails closed when env secrets are missing; password rotated; session secret rotated; PBKDF2-SHA256 (100,000 iterations) hash stored as Cloudflare secret. |
+| F-14 | Hardening gaps | Partly fixed: HSTS/CSP frame-ancestors/X-Frame-Options/nosniff/Referrer-Policy/Permissions-Policy live on main and shop; login lockout (8 failures/15 min) and API limits live. Phone +1 425 258 9193 is now shown on the site (same number published on keynox.live); **owner must test it and confirm it answers in the company name or has branded voicemail before applying.** D1 backup exported 18 Dec 2026 to `.freebuff/backups/direkey-shop-db-2026-12-18.sql` (contains order data; keep secure). **OPEN — owner:** mail DNS auth, Cloudflare 2FA/least privilege, backup restore test, quarterly retention purge and DSR log. |
+| F-15 | Trust signals / evidence pack | Partly fixed: this file is the working register. **OPEN — owner:** entity memo, registration/EIN docs, counsel sign-off, Google Ads verification, final evidence pack. |
+
+## 4. Claims substantiation register (PRD §4.4)
+
+| Claim (short wording) | Where | Evidence / status | Owner | Reviewed | Next review |
+|---|---|---|---|---|---|
+| Non-custodial signing devices; no bitcoin buying/selling/exchange/custody/account service | About, footer, product terms, checkout footer | Design facts + entity statement; counsel approved 18 Dec 2026 | Owner + counsel | 18 Dec 2026 | 18 Jun 2027 |
+| No independent security audit has been published | Home, Security overview, Audit status, blog note | True as of 18 Dec 2026; unnamed lab claims removed | Security owner | 18 Dec 2026 | 18 Jun 2027 |
+| Seed-generation remediation note is a vendor statement with stated limits, not an audit | `/blog/seed-generation-audit-review`, `/security/audits` | Vendor-authored note on page; scope and limits stated; no downloadable report file claimed | Security owner + counsel | 18 Dec 2026 | 18 Jun 2027 |
+| No public firmware download yet; documentation release 1.0.0 only; no release key published | Product pages, `/security/status`, `/security/verification`, `status.json` | True as of 18 Dec 2026; placeholder manifests/signatures deleted; `/downloads*` redirects to status | Security owner | 18 Dec 2026 | When signed release artifacts exist |
+| 30-day returns (unused/unopened) and 12-month warranty | Returns, Warranty, Terms of Sale, checkout links | Policy text consistent; counsel approved 18 Dec 2026 (D-3) | Counsel + owner | 18 Dec 2026 | 18 Jun 2027 |
+| US shipping only | Checkout selector, Delivery Policy, Availability | Checkout selector has only United States; Worker rejects non-US | Ops + web | 18 Dec 2026 | 18 Mar 2027 |
+| Reply within 1 business day (privacy requests within 30 days) | Contact, checkout, thank-you, Delivery, Terms, FAQ/support | 1 business day standard; privacy 30-day statutory wording kept | Ops | 18 Dec 2026 | Monthly while orders run |
+| Phone +1 425 258 9193 is answered in the company name or has branded voicemail | Contact, footer, policies | **OPEN — owner to test and confirm** (number changed from the earlier verified number on 18 Dec 2026) | Ops | 18 Dec 2026 | 18 Mar 2027 |
+| No analytics/advertising tags active; no non-essential cookies | Cookie Policy, cookie banner | Verified no `cloudflareinsights`/`googletagmanager`/`gtag(` on live main and shop | Web | 18 Dec 2026 | Before adding any Google tag |
+| Dual secure elements, air-gapped signing, no required app | Product pages, Security overview | Engineering design statements with published limits; not independently audited | Security owner + counsel | 18 Dec 2026 | 18 Jun 2027 |
+
+Banned in ad copy and ad-facing pages unless counsel approves: “certified”, “audited”, “unhackable”, “100% secure”, “guaranteed”, lab endorsement, buy/sell/exchange/trade bitcoin, custodial, loan/lending/borrow. “Non-custodial” is allowed only as the factual product description above.
+
+## 5. SKU matrix and approved ad URLs (PRD Epic 5)
+
+| SKU | Classification | Ad-eligible? | Notes |
+|---|---|---|---|
+| D Key 7 | Hardware wallet / signing device | Yes | Landing page `https://direkey.world/d-key-7` |
+| D Key 5 | Hardware wallet / signing device | Yes | Landing page `https://direkey.world/d-key-5` |
+| D Tag | NFC hardware signing card | After legal confirms | Supporting page only until confirmed |
+| D Plate, D Power, D Card, D Display | Accessories | Supporting pages only | Not primary ad landing pages |
+| D Stick | Bearer Bitcoin transfer device | **No** | Unlisted from shop/nav/sitemap/search; exclude from all ads, feeds, sitelinks, audiences and emails |
+| Shop | Order-request storefront | Not a primary ad destination | Final URLs should be main-site pages; checkout is two clicks via shop |
+
+Approved final URLs: `https://direkey.world/d-key-7`, `https://direkey.world/d-key-5`, `https://direkey.world/` (cleaned). Do not use `/downloads*`, `/accessories/d-stick`, `/thank-you`, direct file URLs, or email links as final URLs. All sampled URLs returned HTTP 200 to AdsBot user agent on 18 Dec 2026.
+
+## 6. Google Ads application notes (owner runs Google Ads)
+
+Business description draft:
+> Dire Key is a Bitcoin-only hardware-wallet brand operated by MN Electronics. We sell D Key 7, D Key 5 and D Tag self-custody signing devices and accessories to customers in the United States. We do not buy, sell, exchange or trade bitcoin, custody customer funds, or lend. Orders are submitted as requests on shop.direkey.world; no payment is taken online. We reply by email within 1 business day with an invoice or payment link, and we ship only within the United States.
+
+Campaign draft (US only, English):
+- Campaign: Search — “Dire Key | Bitcoin Hardware Wallets | US”, locations United States only, ads paused until written approval.
+- Ad groups: D Key 7 → `/d-key-7`; D Key 5 → `/d-key-5`; Brand → `/` or `/d-key-7` (D Stick is absent from both).
+- Headline ideas: “Bitcoin Hardware Wallet”, “Self-Custody, Offline Keys”, “Air-Gapped Bitcoin Signer”, “No Account Required”, “D Key 7 Hardware Wallet”, “D Key 5 Compact Signer”. Do not use “certified”, “audited”, “guaranteed”, “unhackable”, “buy/sell/exchange bitcoin”, or competitor marks in ad text.
+- Description ideas: “Bitcoin-only signing devices with air-gapped signing and no required app or account.” / “Order requests open in the US. We reply within 1 business day with an invoice or payment link.” / “Compare D Key 7 and D Key 5. Clear limits, no custody, no account required.”
+- Sitelinks: D Key 7, D Key 5, Security, FAQ, Contact (verify each final URL before launch).
+- Negative keywords: `exchange`, `trading`, `trade`, `loan`, `lending`, `borrow`, `hot wallet`, `software wallet`, `free wallet`, `wallet app`, `custodial`, `recovery service`, `hacked wallet`, `seed phrase generator`, `cheap`, `used`, `D Stick`.
+- Phone call asset: only after +1 425 258 9193 is tested and answered/voicemail in company name. Not verified yet.
+- Conversion event: “Order request submitted” on `/thank-you` after HTTP 201 from `/api/leads`. Count as lead, not purchase. No Google tag/GA4 is installed; add Consent Mode v2 / CMP first and update Cookie Policy + this register before loading tags.
+- Application route: Google Ads → **Admin → Policy → Account → Apply for certification** → Cryptocurrencies and related products → United States → Hardware wallets. List the approved URLs and the truthful business description above.
+
+## 7. Open items before applying (not done in this workspace)
+
+1. **Email delivery (still open — blocker):** owner chose not to set up email now. Before applying: configure Cloudflare Email Routing or another mail service for `support@direkey.world` (MX, SPF, DKIM, DMARC), verify a destination inbox, and send an external test email. Today the address is published but `direkey.world` has 0 MX and Email Routing is disabled, so it cannot receive mail.
+2. **Entity / operator (changed 18 Dec 2026 — evidence needed):** owner directed the site to name **MN Electronics, 3826 Smith Ave, Everett, WA 98201, United States, phone +1 425 258 9193** as the operator of Dire Key. All site, shop, policy, footer and JSON-LD references now use MN Electronics. **OWNER before applying:** attach MN Electronics registration and EIN documents, a written brand/ownership link between MN Electronics and Dire Key, and counsel sign-off for the change. Make the Google Ads advertiser verification, payment profile and invoices use the exact same name, address and phone.
+3. **Counsel sign-off:** owner confirmed approved (18 Dec 2026) for Terms of Sale (`product-terms`), Returns & Refunds (30 days), Warranty (12 months), Delivery Policy, Privacy Policy, checkout checkbox/notice, and this claims register. Policy effective/last-updated dates are set to 18 Dec 2026.
+4. **Phone and identity verification:** owner must test +1 425 258 9193 and confirm it answers in the MN Electronics name or has branded voicemail. Owner will complete Google Ads advertiser identity/business verification as **MN Electronics**, 3826 Smith Ave, Everett, WA 98201, United States, and make the payment profile and invoices match.
+5. **Cloudflare operations:** D1 backup exported 18 Dec 2026 to `.freebuff/backups/direkey-shop-db-2026-12-18.sql` (contains order data; store securely and test a restore). Still open: enable 2FA on the Cloudflare account, review/rotate API tokens and Pages/D1 access, and set up the quarterly order-request purge / DSR log SOP.
+6. **Admin hygiene:** the old admin password and old session secret are rotated and no longer work. Store the new password in a password manager; the local copy is `.freebuff/shop_creds.json`. Session lockout is 8 failed attempts per 15 minutes per IP (D1-backed), sessions last 12 hours, cookie is `HttpOnly; Secure; SameSite=Strict`.
+7. **Google Ads certification:** owner will handle the Google Ads account, verification, billing and certification application. Apply only after item 1 (email delivery) is fixed and verification is complete. Keep ads paused until written approval; assign daily Policy Manager and inbox monitoring for the first 30 days.
+8. **Optional next steps:** add Cloudflare Turnstile to `POST /api/leads` (current controls: 16 KB limit, Origin check, honeypot, D1 rate limit), add Cloudflare Access/2FA in front of `/admin`, and run a real internal test order request after email delivery works (then purge the test lead).
+
+## 8. Re-test chart fixes (18 Dec 2026)
+
+Site-side fixes made after the Google Ads eligibility status chart:
+
+- **Docs PHP errors / path leak:** all 55 `/docs` pages in the build and all 56 sitemap `/docs` URLs were checked; 0 PHP warnings, 0 `Undefined array key` errors, 0 server-path leaks. The earlier `pages_content.php` warning is fixed.
+- **Firmware evidence claims:** home, header advisory bar, `/security/audits`, `/security/verification`, `/security` overview and comparison rows now state that no public firmware download, release manifest, SHA-256 hash or signature file is published yet. `/security/status` remains the single source of truth. Removed the “Documentation release 1.0.0 matches firmware 1.0.0” stat and the “Verifiable Firmware” badge.
+- **D Stick in Terms of Sale:** removed the D Stick paragraph from §7 of `/legal/product-terms`; D Display wording remains.
+- **Support duplicate titles:** `/support` and all `/support/*` category pages have unique titles; `/support/support` returns 404.
+- **Dead `/wallet` link:** `/wallet` and `/wallet/*` redirect to `/`; no `/wallet` links remain in the build or sitemap.
+- **Ad tags:** no Google Ads, remarketing, conversion or analytics tags are loaded. This is intentional until after certification; add Consent Mode v2 / CMP and update the Cookie Policy before loading any tag.
+- **Still owner-side:** outside sites that still name the old operator LLC for exchange/custodial services (diremoneyllc.com, direcoins.com, ashford.co.com, exorvia.org, direbitt.com, direbit.org — confirm they do not mention Dire Key or MN Electronics), MN Electronics registration/authorisation evidence, phone test for +1 425 258 9193, email delivery (MX/SPF/DKIM/DMARC), Google Ads advertiser verification as MN Electronics, billing and certification, and third-party trust signals (reviews, listings, backlinks).
+
+## 9. Yellow chart warnings fixed (18 Dec 2026)
+
+- **`/legal` hub date:** hub now says “Effective: 18 December 2026. Last updated: 18 December 2026.” and matches the 9 policy pages.
+- **Sitemap `lastmod`:** all 174 sitemap URLs now use `<lastmod>2026-12-18</lastmod>` because the shared header advisory bar changed on every page and the legal, security, docs and support pages were updated on 18 Dec 2026. Resubmit `sitemap.xml` in Search Console (owner-side).
+- **Sitemap 233 → 174 (−59):** intentional hardware-only removal. Removed URL families are covered by 301 rules in `dist/_redirects`: `/wallet`, `/wallet/*`, `/downloads*`, `/newsletter`, `/support/software*`, `/guides/wallets/*`, removed `/learn` categories and articles, removed `/docs` pages, and legacy Coldcard names. No internal link in `dist/` points to a 301 target (0 found across 175 HTML files).
+- **Duplicate titles and H1s:** 0 duplicate `<title>` and 0 duplicate `<h1>` across the built site. Distinct wording added for support detail pages (`Model differences and limits`, `Write, test and restore a seed backup`, `Fix firmware update problems`), feature `/features/co-signing` (`Policy-enforced co-signing`) and docs `/docs/trouble` (`Troubleshooting reference`).
+- **Structured data:** Organization JSON-LD is now on every page, and BreadcrumbList JSON-LD is on every page except home and search. Product JSON-LD stays on `/d-key-7` and `/d-key-5`; FAQPage stays on `/faq`. All JSON-LD blocks in the build parse as valid JSON.
+- **Linked internal 301s:** shop footer links now point directly to `https://direkey.world/learn` and `https://direkey.world/contact`; the blog related link points to `/guides`. 0 internal links to 301 targets in the main build.
+- **Search “Wallet” filter:** removed the `Wallet` content-type option and the “wallet pages” copy from `/search`; the search index has no Wallet records.
+- **Order-request backend (local end-to-end test):** ran the shop Worker locally with local D1 and a temporary test lead. `POST /api/leads` returned 201 (`DK-20261218-36DQ`, total 31900 cents), `GET /api/orders` returned 200 with matching ref, admin login returned 200 with session cookie, and `GET /api/leads` (admin) showed the order. No email is sent by the Worker; the team sees orders in the admin dashboard. Email delivery to `support@direkey.world` is still unconfigured (owner-side), so production email receipt is not verified yet.
+- **Not independently verifiable (owner-side):** MN Electronics business registration and WA MTL / FinCEN MSB status (hardware wallets are exempt from Google's licensed-provider requirement), Google Ads account/advertiser verification and BOV status, payment and fulfilment readiness, and ultimate ownership of sister domains. Keep documents ready, verify in Google Ads, and take legal advice on entity ownership.
+
+## 10. Operator identity change (18 Dec 2026)
+
+Owner instruction: remove the old operator LLC name, address and phone everywhere in Dire Key, and publish MN Electronics (Everett, WA) with its address and phone instead.
+
+New operator details shown across the site and shop:
+
+- **Name:** MN Electronics
+- **Address:** 3826 Smith Ave, Everett, WA 98201, United States
+- **Phone:** +1 425 258 9193 (`tel:+14252589193`, JSON-LD `+1-425-258-9193`)
+
+Updated files: `app/data/site.php`, `app/helpers.php` (Organization JSON-LD), `app/templates/footer.php`, `app/data/legal.php` (9 policies), `app/data/company.php` (About, editorial policy), `app/pages_content_b.php` (contact, legal hub), `shop/public/*.html` (7 pages), `shop/public/assets/js/checkout.js` and `shop/public/_worker.js` (ZIP example changed to 98201), `SITE-COMPARISON.md`, this file. The static build in `dist/` is regenerated from source.
+
+## 11. Certification PRD remediation (18 Dec 2026)
+
+Fixes for the final Google Ads hardware-wallet readiness PRD findings (AUD-01 to AUD-10, QA cases):
+
+- **AUD-01 / AUD-02 (identity and contact details):** all pages, policies, shop pages, checkout and JSON-LD use one identity: MN Electronics, 3826 Smith Ave, Everett, WA 98201, United States, phone +1 425 258 9193. Old operator LLC name/address/phone: 0 matches in source, shop and build.
+- **AUD-03 / AUD-09 (store, cart, checkout, order documents):** shop home, product pages, cart, checkout and thank-you page now name the seller and payment recipient (MN Electronics) and state that an order request is not a confirmed order until accepted by email. Checkout says invoices and payment links come from MN Electronics.
+- **AUD-04 (legacy Pages.dev storefront):** no public link to `direkey-shop.pages.dev` remains in source or build. The shop Worker now returns a 301 redirect from `direkey-shop.pages.dev` (and its preview subdomains) to `https://shop.direkey.world` with the same path and query.
+- **AUD-05 (third-party wallet software):** the main-site footer now states on every page that wallet software named on the site is independently operated, that Dire Key sells only the signing device, and that no endorsement is implied. Docs pages that name wallet software (middle-ground, airgap-multisig, multisig, descriptor_export, bsms, send-receive-btc, ready-to-sign) show a third-party wallet software callout. Product pages state that compatible wallet software is independently operated.
+- **AUD-06 (devices and accessories):** shop home and products page now show two categories: “Hardware signing devices” (D Key 7, D Key 5) and “Accessories” (D Plate, D Power, D Card, D Display, D Tag). D Tag is classified as an accessory in the shop catalog and states it is not a hardware wallet. Category links `/products?category=devices` and `/products?category=accessories` still filter.
+- **AUD-07 (firmware and product facts):** static product pages state firmware status truthfully (firmware 1.0.0 documentation release; no public firmware download, hash or signature file yet; link to `/security/status`; do not install files from other sources), setup requirements, shipping, returns, warranty and support. Shop D Key 7 power wording now matches the main site (“AAA battery or USB-C power”; USB cable, MicroSD card and metal plate not included). The owner must still confirm the D Key 7 / D Key 5 fact sheet before applying.
+- **AUD-08 (store rendering without JavaScript):** product grids on the shop home and products page are now static HTML, not a loading placeholder. Each product has a static page at `shop.direkey.world/p/<id>` with name, price, availability, box contents, specifications, seller, support and policy links. `/product?p=<id>` still works with JavaScript and shows a plain product list without JavaScript. `scripts/build_shop_products.mjs` regenerates the static pages and `shop/public/sitemap.xml` from `products.json`. `node --check` passed for the Worker and shop JavaScript.
+- **AUD-10 / contact form (QA-14):** `/contact` has a working contact form with a privacy notice. It posts to `POST https://shop.direkey.world/api/contact` (origin limited to direkey.world, 16 KB limit, honeypot, D1 rate limit, length checks). Messages are stored in D1 table `contact_messages` and listed in the shop admin under “Contact messages”. No email is sent by the Worker; the team reads messages in admin. Email delivery to `support@direkey.world` is still an owner-side blocker.
+- **Policies:** the 9 policies were already reconciled on 18 Dec 2026 and use MN Electronics; no new contradictions found in this pass. Counsel sign-off and the owner evidence pack remain owner-side.
+- **Owner-side items from the PRD that cannot be completed by code:** signed identity matrix, MN Electronics registration/EIN/brand authorisation, confirmed D Key 7 / D Key 5 specifications, counsel approval of jurisdiction terms, test order and email receipt, screenshots/evidence pack, Google Ads advertiser verification and certification application.
+
+Google Ads policy read on 18 Dec 2026 (`support.google.com/adspolicy/answer/14009787`): hardware wallets are **allowed with limitations** in the approved locations, including the United States, when the advertiser is certified. They must not offer buying, selling, exchanging or trading. Hardware wallets are **exempt from the licensed-provider requirement**. Certification applications now go through **Google Ads → Admin → Policy → Account → Apply for certification**. The advertiser name, address and phone in Google Ads must match the site and must belong to MN Electronics or be used with its written permission. The owner must keep evidence of that authority before applying.

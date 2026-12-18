@@ -1,0 +1,367 @@
+<?php
+declare(strict_types=1);
+
+function release_data(): array
+{
+    static $data = null;
+    if ($data !== null) {
+        return $data;
+    }
+    $releases = [
+        [
+            'product' => 'D Key 7',
+            'slug' => 'd-key-7',
+            'track' => 'Documentation',
+            'version' => '1.0.0',
+            'release_date' => '2026-12-01',
+            'status' => 'Documentation only',
+            'status_type' => 'amber',
+            'minimum_safe' => 'Not published',
+            'notes' => 'Documentation release only. No firmware image, manifest or signature file is published for download yet.',
+            'previous' => [],
+        ],
+        [
+            'product' => 'D Key 5',
+            'slug' => 'd-key-5',
+            'track' => 'Documentation',
+            'version' => '1.0.0',
+            'release_date' => '2026-12-01',
+            'status' => 'Documentation only',
+            'status_type' => 'amber',
+            'minimum_safe' => 'Not published',
+            'notes' => 'Documentation release only. No firmware image, manifest or signature file is published for download yet.',
+            'previous' => [],
+        ],
+    ];
+    $data = [
+        'schemaVersion' => '1.0',
+        'lastVerified' => '2026-12-18',
+        'releases' => $releases,
+        'advisories' => [],
+        'minimumSafe' => [
+            ['product' => 'D Key 7', 'track' => 'Standard', 'version' => 'Not published', 'meaning' => 'No public firmware download yet. Follow this status page for updates.'],
+            ['product' => 'D Key 5', 'track' => 'Standard', 'version' => 'Not published', 'meaning' => 'No public firmware download yet. Follow this status page for updates.'],
+        ],
+        'timeline' => [
+            ['date' => '2026-12-01', 'title' => 'Documentation release 1.0.0', 'text' => 'First public documentation release for D Key 7 and D Key 5. No firmware files are published for download.'],
+            ['date' => '2026-12-17', 'title' => 'Seed-generation remediation note published', 'text' => 'Public remediation note for seed generation in D Key 7 and D Key 5 published with file hash and limits. No independent audit is published.'],
+            ['date' => '2026-12-17', 'title' => 'Status page verified', 'text' => 'Status page and status.json checked. No public firmware download is listed.'],
+        ],
+        'changelog' => [
+            ['date' => '2026-12-17', 'text' => 'Initial status page publication. Added machine-readable status.json.'],
+            ['date' => '2026-12-18', 'text' => 'Removed public firmware download claims until signed release files and a release key are available.'],
+        ],
+    ];
+    return $data;
+}
+
+function security_pages(): array
+{
+    return [
+        'overview' => [
+            'title' => 'Security overview',
+            'kicker' => 'Security · Overview',
+            'summary' => 'Check the code, the firmware and the device. Verification means checking a specific control, not trusting a logo.',
+            'sections' => [
+                ['heading' => 'What we publish today', 'paragraphs' => [
+                    'Dire Key publishes verification steps, a dated status page and a seed-generation remediation note (<a href="/blog/seed-generation-audit-review">read the note</a>). This material is vendor-authored release documentation, not an independent audit. We do not present another vendor’s report, incident history or contributor list as our own.',
+                    'A security claim is only useful if you can check it. Each control below states what it proves and what it does not prove. If a claim has no evidence yet, we say so.',
+                ]],
+                ['heading' => 'Four checks you can run', 'list' => [
+                    '<strong>Read the design notes.</strong> Understand how the seed is split across the main processor and two secure elements.',
+                    '<strong>Verify a download.</strong> When a signed release is published, compare the SHA-256 hash and check the detached signature before you install it. No public firmware download is available yet.',
+                    '<strong>Check the device before PIN entry.</strong> Confirm the bag number, the Genuine status and the anti-phishing words.',
+                    '<strong>Report a vulnerability privately.</strong> Send details to support@direkey.world. Do not post secrets or exploit details in public.',
+                ]],
+                ['heading' => 'Security model and limits', 'cards' => [
+                    ['title' => 'Dual secure elements', 'text' => 'Two chips from different vendors protect the seed. Limit: a photographed seed or a weak backup is outside this control.'],
+                    ['title' => 'Signed boot', 'text' => 'Firmware is checked at boot and the status light is driven by a separate circuit. Limit: it does not make a compromised computer safe.'],
+                    ['title' => 'Anti-phishing words', 'text' => 'Two words tied to the device and PIN prefix help detect a fake prompt. Limit: they are sensitive and must stay private.'],
+                    ['title' => 'Physical inspection', 'text' => 'The clear case lets you look for implants. Limit: inspection is not a substitute for source and firmware checks.'],
+                    ['title' => 'User entropy', 'text' => 'Seed generation mixes device randomness with private user input. Limit: your input must be private and unpredictable.'],
+                    ['title' => 'Air-gap workflow', 'text' => 'Sign with QR, MicroSD, NFC or USB without an internet connection. Limit: the signer still parses untrusted transaction data.'],
+                ]],
+                ['heading' => 'Know the limits', 'paragraphs' => [
+                    'An air gap removes a network path. It does not make the signer immune to malicious transaction data. Always review the destination, amount, fee and change address on the device screen.',
+                    'Two secure elements reduce dependence on one chip. They do not protect a seed that is photographed, typed into a website or stored with its passphrase. Bitcoin-only design reduces scope, but it does not remove firmware bugs.',
+                ]],
+                ['heading' => 'Start with a tested backup', 'paragraphs' => [
+                    'Security controls do not replace a tested backup. Follow the first-run checklist: inspect the bag, set a PIN, check firmware status and update when a signed release is available, create a seed with your own entropy, write the backup, test recovery and send a small test amount.',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Current security status', 'href' => '/security/status'],
+                ['label' => 'Verify firmware', 'href' => '/security/verification'],
+                ['label' => 'Migrate a seed', 'href' => '/security/migrate'],
+                ['label' => 'Report an issue', 'href' => '/security/report'],
+            ],
+        ],
+        'verification' => [
+            'title' => 'Verify firmware',
+            'kicker' => 'Security · Verification',
+            'summary' => 'How we will publish hashes, signatures and version checks when a signed firmware release is available. No public firmware download yet.',
+            'sections' => [
+                ['heading' => 'Why verify', 'paragraphs' => [
+                    'A download can be corrupted, replaced or served from a mirror you did not intend to use. A hash catches corruption. A signature checks who published the file. Neither check is useful if you skip it.',
+                    'Verify before you install. After the upgrade, confirm the version on the device. If any check fails, stop and download again from the official page.',
+                ]],
+                ['heading' => 'What you need', 'list' => [
+                    'The release files from the official security status page, when a signed release is published.',
+                    'A SHA-256 tool on Windows, macOS or Linux.',
+                    'A PGP tool such as GnuPG or a desktop equivalent.',
+                    'The Dire Key release key fingerprint, published on this page when a release key exists.',
+                ]],
+                ['heading' => 'Step by step', 'steps' => [
+                    ['title' => 'Get the files from the official source', 'text' => 'No firmware files are published for download yet. When they are, get the manifest, detached signature and SHA256SUMS.txt only from the official link on the security status page. Do not use a random mirror or a file from a chat.'],
+                    ['title' => 'Compare the SHA-256 hash', 'text' => 'Run a SHA-256 tool on the manifest and compare the result with the value on the security status page. They must match exactly.'],
+                    ['title' => 'Verify the signature', 'text' => 'Import the Dire Key release key, confirm its fingerprint, then verify the detached signature against the manifest.'],
+                    ['title' => 'Install and confirm the version', 'text' => 'Install the verified release. After reboot, open the version screen and confirm the version matches the status page.'],
+                ]],
+                ['heading' => 'What each check proves', 'table' => [
+                    ['Check', 'What it proves', 'What it does not prove'],
+                    ['SHA-256 match', 'The file is the same one listed on the security status page.', 'That the security status page itself was not altered.'],
+                    ['Signature valid', 'The manifest was signed by the Dire Key release key.', 'That the signer’s computer was free of malware.'],
+                    ['Version on device', 'The device reports the expected release.', 'That the seed or backup is healthy.'],
+                ]],
+                ['heading' => 'Common failure reasons', 'list' => [
+                    'The file was changed by a browser, download manager or text editor.',
+                    'The wrong signature file or the wrong release key was used.',
+                    'The hash was copied with a line break or missing character.',
+                    'The device is on a different hardware revision or track.',
+                ]],
+                ['heading' => 'Release key', 'paragraphs' => [
+                    'No production release signing key fingerprint is published yet, and no firmware image, manifest or detached signature is available for download. When a signed release is ready, we will publish the key fingerprint, files, SHA-256 hashes and verification instructions on this page and the security status page. Do not install firmware from any other source. Never trust a fingerprint sent by a stranger.',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Current status', 'href' => '/security/status'],
+                ['label' => 'Security overview', 'href' => '/security'],
+                ['label' => 'Official links', 'href' => '/official-links'],
+            ],
+        ],
+        'migrate' => [
+            'title' => 'Migrate a seed',
+            'kicker' => 'Security · Migration',
+            'summary' => 'Updating firmware is not the same as moving to a new seed. Use this guide when a release note or advisory says a seed must be retired.',
+            'sections' => [
+                ['heading' => 'Does this apply to me?', 'table' => [
+                    ['Situation', 'What to do'],
+                    ['You created a seed on a release with a known random-source defect', 'Create a new seed on current firmware and move funds to the new wallet.'],
+                    ['You imported a seed from another wallet', 'Check the other wallet’s advisory. If its seed is affected, migrate.'],
+                    ['You use a passphrase wallet', 'Migrate the base seed, then recreate the passphrase wallet and test it.'],
+                    ['You use multisig', 'Replace each affected key. Do not reuse an affected seed as a co-signer.'],
+                    ['You use BIP-85 child seeds', 'Treat every child seed from an affected master as affected.'],
+                ]],
+                ['heading' => 'Prepare before you move funds', 'list' => [
+                    'Update both devices to the recommended release and verify the version.',
+                    'Create a new seed on the new device with fresh user entropy.',
+                    'Write the new seed, run the backup quiz and test recovery on a spare device.',
+                    'Have the old device and old backup available. Do not destroy them until the move is complete.',
+                    'Use a small test transaction first.',
+                ]],
+                ['heading' => 'Two-device path', 'steps' => [
+                    ['title' => 'Set up the new device', 'text' => 'Complete the first-run checklist on the new device. Confirm the new fingerprint and first address.'],
+                    ['title' => 'Move a small test amount', 'text' => 'Send a small amount from the old wallet to the new wallet. Confirm it arrives and that you can spend it.'],
+                    ['title' => 'Move the remaining balance', 'text' => 'Build a transaction from the old wallet to the new wallet. Review the destination and fee on the old signer.'],
+                    ['title' => 'Verify the new wallet', 'text' => 'Confirm the full balance on the new wallet and sign a small outgoing test transaction.'],
+                    ['title' => 'Retire the old seed', 'text' => 'After the move confirms, destroy the old seed backup and stop using the old wallet.'],
+                ]],
+                ['heading' => 'One-device path', 'paragraphs' => [
+                    'If you only have one device, create the new seed, back it up and verify it before you move funds. You may need to restore the old seed temporarily to sign the move. Keep both backups separate and label them clearly.',
+                    'Do not overwrite the old seed until the new seed has a tested backup and the move is confirmed. If you are unsure, contact support before you erase anything.',
+                ]],
+                ['heading' => 'Stop if anything does not match', 'paragraphs' => [
+                    'Stop if the fingerprint, first address or restored balance does not match. Do not send more funds until you understand the difference. Never share seed words, PINs or passphrases with support.',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Current status', 'href' => '/security/status'],
+                ['label' => 'Backup first', 'href' => '/start/backup-first'],
+                ['label' => 'Support', 'href' => '/support'],
+            ],
+        ],
+        'report' => [
+            'title' => 'Report a security issue',
+            'kicker' => 'Security · Disclosure',
+            'summary' => 'Send vulnerability details privately to support@direkey.world. Do not post secrets, exploit details or customer data in public.',
+            'sections' => [
+                ['heading' => 'In scope', 'list' => [
+                    'Hardware design, secure-element use and physical tamper controls.',
+                    'Firmware, signed boot, PIN handling and key derivation.',
+                    'Signing authorization, transaction parsing and policy enforcement.',
+                    'Website forms, download integrity and account-free support flows.',
+                ]],
+                ['heading' => 'Out of scope', 'list' => [
+                    'Spam, social engineering and denial-of-service without a security impact.',
+                    'Third-party wallets, nodes and websites.',
+                    'Scanner output or screenshots without a reproducible step-by-step proof.',
+                    'Reports that require a compromised phone, computer or seed backup as the only precondition.',
+                ]],
+                ['heading' => 'What to include', 'list' => [
+                    'Product, hardware revision and firmware version.',
+                    'Preconditions and a clear list of steps to reproduce.',
+                    'Proof of concept, logs or a short video. Do not include real seed words or private keys.',
+                    'Impact, affected users and any suggested fix.',
+                    'How you want to be credited, or a request to stay anonymous.',
+                ]],
+                ['heading' => 'How we handle reports', 'steps' => [
+                    ['title' => 'Acknowledge', 'text' => 'We aim to acknowledge a complete report within 1 business day.'],
+                    ['title' => 'Triage', 'text' => 'We confirm scope, severity and whether a fix or advisory is needed.'],
+                    ['title' => 'Coordinate', 'text' => 'We agree a disclosure date with you. We prefer coordinated disclosure after a fix is available.'],
+                    ['title' => 'Publish', 'text' => 'We publish a dated advisory and credit you if you agree.'],
+                ]],
+                ['heading' => 'Safe harbour and rewards', 'paragraphs' => [
+                    'We will not pursue legal action for good-faith research that follows this policy and avoids privacy harm, data destruction or service disruption. Rewards are discretionary and depend on impact, novelty and report quality. This policy does not promise a bounty.',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Responsible disclosure policy', 'href' => '/legal/responsible-disclosure'],
+                ['label' => 'Disclosure history', 'href' => '/security/disclosures'],
+                ['label' => 'security.txt', 'href' => '/.well-known/security.txt'],
+            ],
+        ],
+        'audits' => [
+            'title' => 'Audit status and release verification',
+            'kicker' => 'Security · Evidence',
+            'summary' => 'No independent audit has been published. This page states the current status and the release evidence we publish instead.',
+            'sections' => [
+                ['heading' => 'Current status', 'paragraphs' => [
+                    'No independent security audit or laboratory review of Dire Key products has been published.',
+                    'We publish a seed-generation remediation note, verification guidance, disclosure history and a dated status page. No public firmware download, release manifest, SHA-256 hash or signature file is published yet. This material is vendor-authored release documentation.',
+                ]],
+                ['heading' => 'Release evidence we publish', 'list' => [
+                    'A dated security status page that states no public firmware release is available yet.',
+                    'A seed-generation remediation note with scope, checks, file hash and limits.',
+                    'A verification guide for hashes, signatures and the on-device version check, ready for when a signed release is published.',
+                    'A disclosure history.',
+                ]],
+                ['heading' => 'Limits', 'list' => [
+                    'Release documentation is not an audit and not a guarantee that a product is free of defects.',
+                    'Accessories, older hardware revisions and features outside the stated scope are not covered.',
+                    'Release checks do not replace a tested backup, safe key handling or careful transaction review.',
+                ]],
+                ['heading' => 'What an audit card would show', 'list' => [
+                    'The reviewer and the date of the report.',
+                    'The exact hardware revision, firmware versions and source commit reviewed.',
+                    'The scope: what was tested and what was excluded.',
+                    'A findings summary with severity and remediation status.',
+                    'A link to the primary report and a plain-language note on limits.',
+                ]],
+                ['heading' => 'What we will not do', 'list' => [
+                    'We will not call a product “unhackable” or “100% secure”.',
+                    'We will not reuse another company’s audit conclusion.',
+                    'We will not call vendor release documentation an independent review.',
+                    'We will not hide a finding that affects user funds or seed generation.',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Seed-generation remediation note', 'href' => '/blog/seed-generation-audit-review'],
+                ['label' => 'Security overview', 'href' => '/security'],
+                ['label' => 'Current status', 'href' => '/security/status'],
+                ['label' => 'Disclosure history', 'href' => '/security/disclosures'],
+                ['label' => 'How to evaluate a signer', 'href' => '/security/how-to-evaluate'],
+            ],
+        ],
+        'disclosures' => [
+            'title' => 'Disclosure history',
+            'kicker' => 'Security · Disclosures',
+            'summary' => 'A dated list of Dire Key findings, fixes and credits. No open advisories as of 17 December 2026.',
+            'sections' => [
+                ['heading' => 'Open advisories', 'paragraphs' => [
+                    'None. D Key 7 and D Key 5 documentation release 1.0.0 has no open security advisory.',
+                ]],
+                ['heading' => 'Published findings', 'paragraphs' => [
+                    'No public Dire Key findings have been published yet. When a finding is disclosed, this page will list the date, affected versions, fixed version, impact and credit if the reporter agrees.',
+                ]],
+                ['heading' => 'How we publish', 'list' => [
+                    'We publish after a fix or mitigation is available, unless active exploitation requires earlier notice.',
+                    'We state affected versions and the minimum safe version.',
+                    'We separate “update” from “migrate”. A firmware update does not repair a weakened seed.',
+                    'We correct errors in public and keep a dated change log.',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Current status', 'href' => '/security/status'],
+                ['label' => 'Report an issue', 'href' => '/security/report'],
+            ],
+        ],
+        'how-to-evaluate' => [
+            'title' => 'How to evaluate a signing device',
+            'kicker' => 'Security · Vendor-neutral checklist',
+            'summary' => 'A checklist for judging any hardware wallet after a security incident. Ask for evidence, scope and limits, not slogans.',
+            'sections' => [
+                ['heading' => '1. Scope and versions', 'list' => [
+                    'Which hardware revisions and firmware versions are affected?',
+                    'Was the issue in seed generation, signing, PIN handling, supply chain or the device?',
+                    'Does the vendor state what was not reviewed?',
+                ]],
+                ['heading' => '2. Fix and migration', 'list' => [
+                    'Is there a fixed release, and can you verify its hash and signature?',
+                    'Does the fix require a new seed, or is a firmware update enough?',
+                    'Are passphrase wallets, multisig and child seeds covered by the advice?',
+                ]],
+                ['heading' => '3. Evidence', 'list' => [
+                    'Is there a dated report with a named lab or reviewer?',
+                    'Does the vendor link to the primary report, not only a summary?',
+                    'Are findings and remediation status listed plainly?',
+                ]],
+                ['heading' => '4. Limits and communication', 'list' => [
+                    'Does the vendor explain what the fix does not prove?',
+                    'Is there a clear timeline and a way to get updates?',
+                    'Can you contact support without sharing secrets?',
+                ]],
+                ['heading' => '5. Your own recovery plan', 'list' => [
+                    'Have you tested the backup and recovery path yourself?',
+                    'Do you know which seed, passphrase and multisig keys are affected?',
+                    'Have you moved a small test amount before moving the full balance?',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Security status', 'href' => '/security/status'],
+                ['label' => 'Migrate a seed', 'href' => '/security/migrate'],
+                ['label' => 'Start checklist', 'href' => '/start'],
+            ],
+        ],
+    ];
+}
+
+function download_pages(): array
+{
+    return [
+        'home' => [
+            'title' => 'Downloads',
+            'kicker' => 'Downloads · Firmware and recovery files',
+            'summary' => 'Safe, verifiable release files. No login, no email gate and no auto-install. Update before wallet setup.',
+        ],
+        'd-key-7' => [
+            'title' => 'D Key 7 downloads',
+            'kicker' => 'Downloads · D Key 7',
+            'summary' => 'Current Standard release for D Key 7, with manifest, signature, hash and install notes.',
+        ],
+        'd-key-5' => [
+            'title' => 'D Key 5 downloads',
+            'kicker' => 'Downloads · D Key 5',
+            'summary' => 'Current Standard release for D Key 5, with manifest, signature, hash and install notes.',
+        ],
+        'recovery' => [
+            'title' => 'Recovery files',
+            'kicker' => 'Downloads · Recovery',
+            'summary' => 'Printable worksheets for seed backup, passphrase backup, fingerprints and tamper-evident bag checks. These are helpers, not backups by themselves.',
+        ],
+        'legacy' => [
+            'title' => 'Legacy downloads',
+            'kicker' => 'Downloads · Legacy',
+            'summary' => 'Archive notice for legacy D Key 3 and D Key 1. New hardware does not repair an old seed.',
+        ],
+        'edge' => [
+            'title' => 'Edge firmware downloads',
+            'kicker' => 'Downloads · Edge track',
+            'summary' => 'Developer track notice for experimental builds. Edge tracks newer changes and is not the recommended custody release.',
+        ],
+        'all' => [
+            'title' => 'All files',
+            'kicker' => 'Downloads · Archive',
+            'summary' => 'Every published manifest, signature and recovery worksheet in one filterable table.',
+        ],
+    ];
+}
