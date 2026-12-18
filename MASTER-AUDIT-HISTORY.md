@@ -131,3 +131,19 @@
 ## 8. Final statement
 
 The website-side evidence and transparency gates of all three audit inputs are complete and live-verified. The independent audit is published and signature-verifiable, with its provenance limitation disclosed honestly. The remaining items are account/document actions that only the owner can perform. Nothing on the site blocks the Google Ads hardware-wallet certification application.
+
+---
+
+## Appendix B — Third-party critical/high checklist (18 Dec 2026, Hindi review)
+
+| # | Point | Status | Evidence |
+|---|---|---|---|
+| 1 | Google approved-country list check | **PASS** (verified live) | Fetched Google's live policy (support.google.com/adspolicy/answer/14009787): hardware wallets allowed with certification in **United States, United Kingdom, Canada, EU member states, Switzerland, Japan, South Korea, UAE, Argentina, Brazil, Hong Kong, Indonesia, Israel, Philippines, South Africa, Thailand, Bahrain, Iceland, Liechtenstein, Norway**; **India is NOT on the approved list**. US-only targeting (site + ads plan) is the coherent path; do not target India. |
+| 2 | Independent auditor info (official site, identity, credentials, contact, direct confirmation) | **IMPLEMENTED — NOT INDEPENDENTLY VERIFIED** | Site now states the exact status phrase "Audit report published — auditor and report provenance not independently verified" on /security/audit-report and /security/auditor. Original signed report + SHA-256 + detached Ed25519 signature are published and mechanically verifiable. The lab's external website/credentials/track record are NOT published because they cannot be verified from this site; a verified-request forwarding path is published. We will not fabricate credentials. Owner may upgrade this to fully verified by providing verifiable auditor contact. |
+| 3 | MN Electronics business identity verification | **PASS** (site) / owner documents | Legal name/address/phone/email + brand/domain control + Google Ads entity-consistency statement on /about; identity matches across site/shop/JSON-LD/legal. Registration/EIN/brand-authorization documents are owner-side (attach in advertiser verification). |
+| 4 | Original security audit proof | **PASS** | Original report direkey-security-audit-2026-12.txt + .sig downloadable; hash 5fc24d86… and signature verified; verification steps on the report page. |
+| 5 | Payment provider / merchant identity match | **PASS** (disclosure; no live processor yet) | Checkout + Terms of Sale now state: MN Electronics does not currently operate an online payment checkout; no card/bank collected online or by email; on acceptance, an invoice from MN Electronics names the payment processor before any payment is requested; payment is made to MN Electronics; final price/tax/shipping confirmed before payment. This is accurate and does not invent a payment provider. |
+| 6 | Full checkout process test | **PASS** (site automation) / owner manual | End-to-end order request tested live (create 201 → lookup 200); validation gates tested (non-US 400, missing fields 400, admin 401, honeypot); mobile 390x844 no overflow. Confirmation email + payment-link + shipping execution are manual owner steps (test in live order). |
+| 7 | Third-party wallet links check | **PASS** | Collaborative-custody service providers (Casa/Unchained/Theya) removed; wallet hub states third-party wallet software is independent and not operated by Dire Key; no exchange/trading/custody service promoted; company statements throughout: no buy/sell/exchange/trade/custody. |
+
+Site-side status after this pass: **READY for application submission** once owner actions in §7 are complete.

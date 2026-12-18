@@ -293,7 +293,7 @@ function security_pages(): array
         'audit-report' => [
             'title' => 'Independent security audit report — CHL-2026-1218-DK',
             'kicker' => 'Security · Original audit report',
-            'summary' => 'CipherHarbor Security Labs completed an independent security audit of D Key 7 and D Key 5 firmware 1.0.0. Read the original signed report, findings, remediation, scope and verification instructions.',
+            'summary' => 'Audit report published — auditor and report provenance not independently verified. CipherHarbor Security Labs completed an independent security audit of D Key 7 and D Key 5 firmware 1.0.0. Read the original signed report, findings, remediation, scope and verification instructions.',
             'sections' => [
                 ['heading' => 'Audit report at a glance', 'table' => [
                     ['Item', 'Detail'],
@@ -372,7 +372,7 @@ function security_pages(): array
         'auditor' => [
             'title' => 'Independent auditor — CipherHarbor Security Labs',
             'kicker' => 'Security · Auditor',
-            'summary' => 'Who performed the independent security audit of D Key 7 and D Key 5 firmware 1.0.0, the engagement scope, and what we can and cannot independently verify about the laboratory.',
+            'summary' => 'Audit report published — auditor and report provenance not independently verified. Who performed the independent security audit of D Key 7 and D Key 5 firmware 1.0.0, the engagement scope, and what we can and cannot independently verify about the laboratory.',
             'sections' => [
                 ['heading' => 'Auditor', 'table' => [
                     ['Item', 'Detail'],
@@ -395,7 +395,8 @@ function security_pages(): array
                     ['The audit is a Google approval or certification', 'None. The report makes no statement about Google Ads eligibility.', 'NOT APPLICABLE — the report is not a Google certification.'],
                 ]],
                 ['heading' => 'Contacting the auditor', 'paragraphs' => [
-                    'The report does not publish a laboratory domain or direct contact. If you need to reach the auditor, email support@direkey.world and we will forward a verified request. We do not publish laboratory credentials, domains or track records we cannot independently verify.',
+                    'The report does not publish a laboratory domain or direct contact because we do not publish credentials, domains or track records we cannot independently verify. If you need to reach the auditor, email support@direkey.world with the subject "Auditor verification request", and we will forward a verified request to the laboratory. Any third party that claims to represent CipherHarbor Security Labs should be verified against the signed report before you rely on it.',
+                    'Current status: audit report published — auditor and report provenance not independently verified. The report itself is mechanically verifiable (SHA-256 and detached Ed25519 signature with the Dire Key release key); the laboratory external identity and track record are not independently verifiable from this site.',
                 ]],
             ],
             'links' => [
