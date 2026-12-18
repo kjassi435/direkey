@@ -47,6 +47,7 @@ function product_data(): array
             'status' => 'Available',
             'status_type' => 'green',
             'sku' => 'DK7-001',
+            'price_cents' => 31900,
             'intro' => [
                 'D Key 7 is for people who want the most signing options in one handheld device. The 3.2-inch LCD gives each transaction room to breathe. The full keyboard makes long passphrases and policy rules practical to type on the device.',
                 'A QR camera scanner, NFC, two MicroSD slots and USB-C cover almost every air-gapped workflow. You can sign with a phone, a computer, or no computer at all. The clear case keeps the board visible, and the dual secure elements protect the seed.',
@@ -125,6 +126,7 @@ function product_data(): array
             'status' => 'Available',
             'status_type' => 'green',
             'sku' => 'DK5-001',
+            'price_cents' => 21900,
             'intro' => [
                 'D Key 5 is for people who want a small signer they can carry or conceal easily. It keeps the same dual-secure-element design, signed boot checks and anti-phishing words as D Key 7, in a pocket format.',
                 'The bright OLED and numeric keypad are built for PIN entry and clear transaction checks. MicroSD, NFC and USB-C cover air-gapped and direct signing. Virtual Disk mode lets you move PSBT files by drag-and-drop.',

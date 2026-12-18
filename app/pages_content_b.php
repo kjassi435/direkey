@@ -563,7 +563,7 @@ function page_careers(): array
     <?= breadcrumbs([['Home', '/'], ['Careers', null]]) ?>
     <p class="eyebrow">Careers</p>
     <h1>Join our team.</h1>
-    <p class="lead">We build Bitcoin hardware people trust. Pick a role, show us what you have shipped, and help us make the next thing. Remote, with Toronto business-hours overlap.</p>
+    <p class="lead">We build Bitcoin hardware people trust. Pick a role, show us what you have shipped, and help us make the next thing. Remote, with US Pacific time business-hours overlap.</p>
     <div class="product-cta-row"><a class="btn btn-red" href="mailto:support@direkey.world">Email support@direkey.world</a><a class="btn btn-outline" href="#open-roles">See open roles</a></div>
   </div>
 </section>

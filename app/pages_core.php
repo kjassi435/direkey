@@ -473,6 +473,15 @@ function page_product(string $slug): array
         'sku' => $p['sku'],
         'image' => 'https://direkey.world/assets/images/' . $p['image'] . '.webp',
         'category' => 'Bitcoin hardware wallet',
+        'offers' => [
+            '@type' => 'Offer',
+            'url' => 'https://shop.direkey.world/p/' . $slug,
+            'priceCurrency' => 'USD',
+            'price' => number_format($p['price_cents'] / 100, 2, '.', ''),
+            'availability' => 'https://schema.org/InStock',
+            'itemCondition' => 'https://schema.org/NewCondition',
+            'seller' => ['@type' => 'Organization', 'name' => 'MN Electronics'],
+        ],
     ];
     return [
         'title' => $p['name'] . ' — ' . $p['tagline'] . ' | Dire Key',
