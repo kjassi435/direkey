@@ -6,5 +6,6 @@ node_modules/
 # Sensitive local files: keep out of the public repository.
 .freebuff/shop_creds.json
 .freebuff/direkey-release-key.pem
+.freebuff/cloud.env.ps1
 .freebuff/backups/
 .freebuff/shots/checkout-admin.png
