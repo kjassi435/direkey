@@ -213,3 +213,27 @@ What changed on the site:
 - Forbidden-string gate: 0 hits after rebuild. Build verified: 174 pages.
 
 Owner-side (cannot be done from this repository): commission the assessment, produce and sign firmware releases, publish source. Until each artefact exists, the roadmap rows correctly read "Not commissioned yet" / "Not published yet".
+
+## 15. Third-party AI review cross-check and target-country verification (18 December 2026)
+
+An external AI-generated audit report (ChatGPT, 18 Dec 2026) scored the site against Google Ads hardware-wallet requirements. Results mapped against this register:
+
+| Report item | Report result | Register status |
+|---|---|---|
+| Hardware wallet classification | Pass | Matches Google's rule: device holds private keys and offers no buy/sell/exchange/trade services; D Stick unlisted |
+| Business identity | Good | F-01 complete: MN Electronics named site-wide |
+| Contact information | Good | F-03 complete: email routing live with MX/SPF/DKIM/DMARC; phone displayed |
+| Privacy policy | Present | F-07 complete |
+| Terms and refunds | Present | F-06 complete (30-day returns, 12-month warranty) |
+| Product information | Good | F-05/F-10 complete |
+| Independent security audit | Missing | F-16: truthful disclosure + public roadmap. Actual audit is an owner action; cannot be fabricated. Google does not require a licence or audit for hardware wallets — only certification and local-law compliance |
+| Public firmware verification | Missing | F-16: truthful disclosure + roadmap. Real signed firmware is an owner action |
+| US ads eligibility | Eligible category | Correct; US-only shop matches US targeting |
+| India ads eligibility | Not listed | Verified against Google's official policy page (support.google.com/adspolicy/answer/14009787): India is NOT in the list of locations where cryptocurrency-related ads may run. This is a platform policy limit, not a site deficiency. No site change can enable India targeting |
+| Actual Google certification | Unverified | Owner applies via Google Ads (Admin → Policy → Account → Apply for certification → Cryptocurrencies and related products → United States → Hardware wallets) as MN Electronics |
+
+Google official policy confirmation (fetched 18 Dec 2026, support.google.com/adspolicy/answer/14009787):
+- Hardware wallets may advertise when: designed to hold private keys of crypto assets; they do NOT offer purchasing, selling, exchanging or trading services; advertiser is Google-certified; local legal requirements are met. No specific licence is listed for hardware wallets in the United States (unlike exchanges, which need FinCEN MSB etc.).
+- Approved target locations include the United States, United Kingdom, all EU member states, Canada, Japan, South Korea, Hong Kong, UAE and others. India, Singapore, Australia, Brazil, Mexico, Turkey, Nigeria, Saudi Arabia and New Zealand are not in the list.
+
+Consequences for this project: the site-side compliance stack is complete and the US-only targeting strategy is correct. Remaining red items in the external report are (a) real-world owner actions (audit, signed firmware, certification application) and (b) a platform policy limit (India). Nothing further can be fixed from this repository without fabricating evidence, which would violate Google's misrepresentation policy and risk permanent account suspension.
