@@ -1,0 +1,1155 @@
+# DireKey.world --- Google Ads Hardware Wallet Certification Readiness
+
+## Website Remediation Product Requirements Document (PRD)
+
+**Document status:** Implementation-ready remediation specification\
+**Audit reference date:** 18 December 2026\
+**Primary objective:** Make DireKey.world and its associated storefront
+consistent, transparent, functional, and demonstrably eligible for
+Google Ads certification as a cryptocurrency hardware-wallet advertiser
+in the United States.\
+**Important:** This PRD is a remediation plan based on the public-facing
+findings recorded in the website audit. It is not a guarantee of Google
+approval. Legal facts, product capabilities, and business operations
+must be verified by the business owner before publication.
+
+------------------------------------------------------------------------
+
+# 1. Executive summary
+
+DireKey's public positioning is broadly consistent with a non-custodial
+Bitcoin hardware-wallet business. The website describes offline
+private-key storage and transaction signing, and distinguishes the
+hardware signer from compatible third-party wallet software.
+
+The principal readiness blockers are not the product-category wording.
+They are business-identity and customer-journey inconsistencies:
+
+1.  Different legal business names appear across the main website,
+    policies, storefront, cart, and checkout.
+2.  Different addresses and phone numbers appear in customer-facing
+    locations.
+3.  A legacy Pages.dev storefront URL appears alongside the intended
+    `shop.direkey.world` store.
+4.  The storefront, cart, checkout, and legal agreements do not
+    consistently identify the same seller.
+5.  Product availability, specifications, firmware evidence, and
+    storefront rendering need verification.
+6.  Third-party wallet integrations and accessories need clearer
+    separation from the hardware-wallet offer.
+7.  The actual advertiser, seller, brand owner, payment recipient, and
+    any related entities must be documented and accurately represented.
+
+**Release recommendation:** Do not submit the certification application
+until all Critical requirements in this PRD are complete, verified, and
+approved by the responsible business owner.
+
+# 2. Business goal and success criteria
+
+## 2.1 Main goal
+
+Prepare the website and business-facing customer journey so that a
+Google Ads reviewer can clearly establish:
+
+-   What DireKey sells.
+-   That the advertised products are genuine physical cryptocurrency
+    hardware signing devices.
+-   Which legal entity owns the brand, sells the products, advertises
+    the products, and receives customer payments.
+-   That the advertised offer is not an exchange, broker, trading
+    service, or custodial wallet.
+-   That product, seller, pricing, ordering, shipping, returns, privacy,
+    and support information are transparent and consistent.
+-   That every ad destination works and represents the same business and
+    offer.
+
+## 2.2 Success criteria
+
+The project is considered ready for certification submission only when:
+
+-   One verified seller identity is used consistently wherever the
+    seller is represented.
+-   Any separate brand owner, manufacturer, operator, fulfilment
+    provider, or related company is accurately explained.
+-   All public business contact details are verified and consistent or
+    clearly assigned to the correct entity and purpose.
+-   No legacy or staging storefront links remain in public navigation,
+    product links, checkout, or policy links.
+-   The product pages accurately describe the physical devices and their
+    confirmed capabilities.
+-   Third-party wallet software is clearly identified as independently
+    operated.
+-   No prohibited buying, selling, exchange, brokerage, trading, or
+    custodial service is offered as part of the advertised business.
+-   Product listings, cart, checkout, order confirmation, and
+    invoice/payment instructions work end to end.
+-   Legal and commercial policies match the actual operating process.
+-   Mobile and desktop journeys pass testing.
+-   All Critical and High priority requirements have passed QA.
+-   The business owner has approved the final application details and
+    evidence.
+
+**Google retains sole authority to approve or reject the certification
+application.** Passing this PRD's acceptance tests means the website is
+prepared for submission; it does not mean Google has certified the
+advertiser.
+
+# 3. Scope
+
+## 3.1 In scope
+
+-   Main website: `https://direkey.world`
+-   Official storefront target: `https://shop.direkey.world`
+-   Homepage and navigation
+-   About/company information
+-   Contact information
+-   Product category and product detail pages
+-   D Key 7 and D Key 5 product positioning
+-   Accessories categorisation
+-   Wallet compatibility/integration explanation
+-   Cart and checkout
+-   Order request and payment/invoice process
+-   Privacy policy
+-   Terms of use
+-   Terms of sale
+-   Shipping/delivery policy
+-   Return/refund policy
+-   Warranty policy
+-   Footer and legal disclosures
+-   Internal links, redirects, and ad landing-page destinations
+-   Mobile responsiveness and storefront rendering
+-   Certification evidence preparation
+-   Pre-submission QA and sign-off
+
+## 3.2 Out of scope
+
+Unless the business owner separately approves a scope change, this
+project does not include:
+
+-   Building a cryptocurrency exchange.
+-   Adding buy, sell, swap, trade, brokerage, investment, staking,
+    lending, or custody services.
+-   Building a new wallet or financial service.
+-   Making unsupported security, certification, or performance claims.
+-   Changing the actual legal ownership or registration of a company.
+-   Providing legal, tax, or regulatory opinions.
+-   Guaranteeing Google Ads approval.
+-   Releasing firmware or security materials that have not been approved
+    by the product/security team.
+
+# 4. Known audit findings and required disposition
+
+The following findings were recorded during the public website review.
+They must be rechecked against the live website before implementation
+because pages and business details may change.
+
+  -------------------------------------------------------------------------------------
+  ID               Finding                                 Severity Required
+                                                                    disposition
+  ---------------- -------------------------- --------------------- -------------------
+  AUD-01           Main site/About/store                   Critical Verify legal
+                   identify DIRE MONEY                              structure and
+                   TRANSMITTER LLC while                            establish accurate
+                   Contact and several                              seller/advertiser
+                   policies identify MN                             identity
+                   Electronics                                      
+
+  AUD-02           Different business                      Critical Verify each detail
+                   addresses and phone                              and assign it to
+                   numbers appear across                            the correct legal
+                   pages                                            entity and purpose
+
+  AUD-03           Store homepage, cart, and               Critical Align seller
+                   checkout show inconsistent                       disclosures and
+                   operator/seller names                            commercial
+                                                                    documents
+
+  AUD-04           Legacy                                      High Replace or
+                   `direkey-shop.pages.dev`                         permanently
+                   storefront links appear                          redirect legacy
+                   alongside the shop                               public links
+                   subdomain                                        
+
+  AUD-05           Third-party wallet                          High Add a clear
+                   software is listed, but                          third-party
+                   independence and                                 software disclosure
+                   responsibility boundaries                        
+                   need to be prominent                             
+
+  AUD-06           Hardware devices and                      Medium Separate product
+                   accessories are listed                           categories and
+                   together                                         explain accessory
+                                                                    functionality
+
+  AUD-07           Product pages mention                       High Publish only
+                   unavailable firmware                             verified
+                   downloads or unconfirmed                         specifications and
+                   specifications                                   accurately disclose
+                                                                    unavailable
+                                                                    resources
+
+  AUD-08           Store product listings may                  High Test rendering and
+                   show a loading placeholder                       ensure product
+                   when retrieved without                           information is
+                   full JavaScript execution                        accessible and
+                                                                    usable
+
+  AUD-09           Order request,                          Critical Test the real
+                   invoice/payment, and                             customer journey
+                   seller identity need                             and documents
+                   end-to-end consistency                           
+
+  AUD-10           Privacy, sale, delivery,                    High Review and approve
+                   refund, and warranty                             each policy against
+                   policies need                                    real processes
+                   reconciliation with actual                       
+                   operations                                       
+  -------------------------------------------------------------------------------------
+
+## 4.1 Legal identity decision --- mandatory before development changes
+
+Do not assume that MN Electronics or DIRE MONEY TRANSMITTER LLC is the
+correct seller based only on current website text.
+
+The owner must provide and approve:
+
+-   Full registered legal name of the advertiser.
+-   Full registered legal name of the seller.
+-   Brand owner, if different.
+-   Manufacturer, if different.
+-   Fulfilment/shipping entity, if different.
+-   Payment recipient and invoicing entity.
+-   Registered business address.
+-   Customer support address, phone, and email.
+-   Evidence of the relationship between entities where more than one is
+    involved.
+
+If two companies legitimately participate, the website must explain
+their respective roles accurately. Do not merge entities, remove a name,
+or replace addresses merely to make the website appear consistent.
+
+# 5. Priority definitions
+
+-   **P0 --- Critical:** Certification blocker, legal identity,
+    misleading representation, or broken purchase journey. Must be fixed
+    before application.
+-   **P1 --- High:** Significant trust, policy, destination, or
+    product-transparency issue. Must be fixed before application unless
+    the owner records a justified exception.
+-   **P2 --- Medium:** Important quality, usability, and
+    supporting-evidence improvement.
+-   **P3 --- Low:** Optional enhancement that does not affect core
+    readiness.
+
+# 6. Functional and content requirements
+
+## 6.1 Business identity and ownership
+
+**Priority:** P0
+
+### Requirements
+
+1.  Create one approved source of truth for all business identity
+    information.
+2.  Define the role of each entity:
+    -   Brand owner.
+    -   Legal advertiser.
+    -   Product seller/merchant of record.
+    -   Manufacturer.
+    -   Store operator.
+    -   Fulfilment provider.
+    -   Payment recipient.
+    -   Customer support provider.
+3.  Use the correct legal seller name in the footer, store, cart,
+    checkout, terms of sale, order confirmation, invoice, and refund
+    communication.
+4.  Where the advertiser differs from the seller, explain the
+    relationship clearly and truthfully.
+5.  Use verified addresses and phone numbers. Do not display an address
+    as a registered office unless it is genuinely the registered office.
+6.  Use a monitored business email on the website.
+7.  Keep business details consistent in Google Ads advertiser
+    verification and certification submissions.
+
+### Acceptance criteria
+
+-   The business owner signs off on the identity matrix.
+-   Every page and transaction surface has been checked against that
+    matrix.
+-   No unexplained company-name or address mismatch remains.
+-   A test order produces documents with the correct seller and payment
+    recipient.
+
+## 6.2 Homepage
+
+**Priority:** P1
+
+### Requirements
+
+The homepage must communicate, without ambiguity:
+
+-   DireKey's business identity and what it sells.
+-   That the advertised offer is physical hardware signing devices.
+-   The supported cryptocurrency/assets, accurately limited to confirmed
+    product capabilities.
+-   The non-custodial nature of the product, if technically accurate.
+-   That users retain control of their keys, if technically accurate.
+-   A clear route to D Key 7 and D Key 5 product pages.
+-   A clear route to Contact, About, Shipping, Returns, Warranty,
+    Privacy, and Terms.
+-   The official storefront domain.
+-   The verified seller identity in the footer.
+
+### Suggested positioning copy
+
+Use only if confirmed by product and legal owners:
+
+> Dire Key offers physical, non-custodial Bitcoin hardware signing
+> devices designed to generate, protect, and use private keys offline.
+> Compatible third-party wallet software can be used to prepare and
+> broadcast transactions. Customers retain control of their own keys and
+> assets.
+
+Do not use this copy if the actual device or business operations do not
+support every statement.
+
+### Acceptance criteria
+
+-   A first-time visitor can identify the product and seller without
+    navigating multiple pages.
+-   Homepage claims match product pages and actual product
+    functionality.
+-   All homepage calls to action lead to the official domain.
+-   Footer identity is correct.
+
+## 6.3 About and company page
+
+**Priority:** P1
+
+### Requirements
+
+Include:
+
+-   Verified legal business name(s) and relationship to the DireKey
+    brand.
+-   Business/brand background.
+-   What the company manufactures, distributes, or sells.
+-   Accurate description of the product's role.
+-   Clear statement of services the company does not provide, where
+    true.
+-   Verified contact route.
+-   No unsupported claims about regulatory approval, security
+    certification, manufacturing, or company history.
+
+### Acceptance criteria
+
+-   About page does not contradict Contact, Terms, or checkout.
+-   Any manufacturer or seller claims can be supported by evidence.
+-   No unverified corporate registration claims are published.
+
+## 6.4 Contact page
+
+**Priority:** P0
+
+### Requirements
+
+Show:
+
+-   Correct legal seller or clearly identified customer-facing business.
+-   Verified customer support email.
+-   Verified support phone, if offered.
+-   Correct business/customer correspondence address.
+-   Support hours and expected response time, if the business can honour
+    them.
+-   A working contact form with a clear privacy notice.
+-   A clear route for order, refund, warranty, and product questions.
+
+If different addresses are used for registered office, returns, and
+customer support, label each one accurately.
+
+### Acceptance criteria
+
+-   Contact details match the approved identity matrix.
+-   Email and form submissions reach a monitored inbox.
+-   No obsolete contact details remain in page content, schema,
+    metadata, or footer.
+
+## 6.5 Product categories and product pages
+
+**Priority:** P1
+
+### Product structure
+
+Create separate categories:
+
+1.  Hardware Wallets / Hardware Signing Devices
+    -   D Key 7
+    -   D Key 5
+2.  Accessories
+    -   D Plate
+    -   D Power
+    -   D Card
+    -   D Display
+    -   D Tag
+    -   D Stick
+
+The final category names must reflect actual functionality. Do not
+describe a product as a wallet if it is only an accessory.
+
+### Each hardware product page must include
+
+-   Product name and clear product type.
+-   Accurate product photographs.
+-   Current price and currency.
+-   Availability/stock status.
+-   What is included in the box.
+-   Confirmed technical specifications.
+-   Supported assets and protocols.
+-   Supported wallet software and compatibility requirements.
+-   Setup requirements.
+-   Key generation and storage explanation, if confirmed.
+-   Transaction signing explanation.
+-   Connectivity and power requirements.
+-   Firmware status and update process.
+-   Security limitations and user responsibilities.
+-   Warranty and return links.
+-   Shipping details.
+-   Support contact.
+-   Clear purchase/order action.
+
+### D Key 7 and D Key 5
+
+The product owner must verify every model-specific statement. Do not
+copy specifications from one model to the other.
+
+Create a product verification sheet with:
+
+  Field                                  D Key 7   D Key 5
+  -------------------------------------- --------- ---------
+  Hardware model and revision            Confirm   Confirm
+  Supported assets                       Confirm   Confirm
+  Secure element/security architecture   Confirm   Confirm
+  Connectivity                           Confirm   Confirm
+  Display/input method                   Confirm   Confirm
+  Firmware availability                  Confirm   Confirm
+  Firmware signature verification        Confirm   Confirm
+  Compatible software                    Confirm   Confirm
+  Package contents                       Confirm   Confirm
+  Warranty                               Confirm   Confirm
+  Current price/availability             Confirm   Confirm
+
+### Firmware and security evidence
+
+If firmware is not publicly available:
+
+-   Do not imply that it can be downloaded.
+-   State the current availability accurately.
+-   Explain the actual update method, if one exists.
+-   Do not claim independently verifiable firmware signatures unless the
+    user can access and verify them.
+-   Do not publish security audit or certification badges without
+    genuine supporting evidence.
+
+### Acceptance criteria
+
+-   Every public specification is approved by the product owner.
+-   No placeholder, "TBD," unconfirmed, or contradictory specification
+    remains in a live product claim.
+-   Purchase actions work.
+-   Stock and pricing are accurate.
+-   Product pages render on desktop and mobile.
+
+## 6.6 Third-party wallet software and integrations
+
+**Priority:** P1
+
+### Requirements
+
+Where compatible third-party wallets are listed, identify them as
+independently operated third-party products.
+
+The page must explain, where technically accurate:
+
+-   DireKey supplies the physical signing device.
+-   Third-party software may prepare or broadcast transactions.
+-   The third-party provider is responsible for its own software,
+    accounts, services, and policies.
+-   DireKey does not own or operate those services unless it actually
+    does.
+-   Users should review the relevant third-party provider's terms and
+    privacy policy.
+
+Do not imply endorsement, partnership, or official integration unless a
+real relationship exists and the relevant party permits the claim.
+
+### Acceptance criteria
+
+-   Each integration description is accurate and current.
+-   Links go to genuine provider destinations.
+-   Third-party status is visible before users rely on the integration.
+-   No third-party service is presented as a DireKey-operated exchange
+    or custody service.
+
+## 6.7 Cryptocurrency service boundary
+
+**Priority:** P0
+
+### Requirements
+
+The advertised business and landing pages must accurately distinguish
+hardware-device sales from financial services.
+
+Verify that the advertised offer does not include:
+
+-   Buying cryptocurrency for customers.
+-   Selling cryptocurrency to customers.
+-   Crypto-to-crypto swaps or exchange.
+-   Brokerage or trade execution.
+-   Investment recommendations or managed portfolios.
+-   Custody or management of customer private keys/assets.
+-   Staking, lending, yield, or deposit services.
+
+If any such service is actually provided by the business or an
+affiliate, stop and obtain a separate policy/legal review. Do not
+conceal a real service by changing the website wording.
+
+### Acceptance criteria
+
+-   Product, service, checkout, and support journeys do not offer
+    prohibited or undisclosed financial services as part of the
+    hardware-wallet offer.
+-   Business owner signs a written declaration of actual services.
+-   Website claims match the real operating model.
+
+## 6.8 Storefront, cart, and checkout
+
+**Priority:** P0
+
+### Requirements
+
+Use `shop.direkey.world` as the single official storefront if this is
+approved by the owner.
+
+The following surfaces must identify the correct seller consistently:
+
+-   Store homepage.
+-   Category pages.
+-   Product pages.
+-   Cart.
+-   Checkout.
+-   Order request.
+-   Order confirmation.
+-   Invoice.
+-   Payment instructions.
+-   Refund/return communication.
+
+If orders are submitted as requests and payment is collected later:
+
+-   Explain this before the customer submits the request.
+-   State whether the request is an order, quote, or non-binding
+    enquiry.
+-   Explain when the order becomes accepted.
+-   Explain when and how payment is due.
+-   Identify the payment recipient.
+-   State the accepted payment methods.
+-   Explain cancellation and refund handling.
+-   Do not imply that an order is confirmed before it is accepted.
+
+### Acceptance criteria
+
+-   A test customer can complete the full order-request journey.
+-   The seller name is identical or properly explained at each step.
+-   Payment recipient and invoice issuer are disclosed.
+-   No broken buttons, dead ends, or unexpected redirects occur.
+-   Customer receives a clear confirmation and support route.
+
+## 6.9 Domain and redirect management
+
+**Priority:** P1
+
+### Requirements
+
+-   Make `direkey.world` the canonical main website.
+-   Make `shop.direkey.world` the official store, if confirmed.
+-   Remove public links to `direkey-shop.pages.dev`.
+-   Redirect legacy URLs to the exact corresponding current page where
+    possible.
+-   Avoid redirect chains and redirect loops.
+-   Ensure HTTPS works on all public pages.
+-   Ensure canonical tags point to the intended URL.
+-   Ensure ad final URLs do not lead to staging or development domains.
+-   Update sitemap and navigation links.
+
+### Acceptance criteria
+
+-   Crawl the website and confirm no public internal link points to the
+    legacy Pages.dev domain.
+-   All old URLs either redirect appropriately or return a deliberate
+    unavailable response.
+-   All ad destinations resolve successfully.
+
+## 6.10 Legal and policy pages
+
+**Priority:** P1
+
+Review each policy against the real legal entity and operating process.
+
+Required pages:
+
+-   Privacy Policy.
+-   Terms of Use.
+-   Terms of Sale.
+-   Shipping/Delivery Policy.
+-   Returns and Refunds Policy.
+-   Warranty Policy.
+-   Cookie notice/policy where applicable.
+
+### Privacy Policy
+
+Verify:
+
+-   Data controller/business identity.
+-   Data collected.
+-   Purpose and legal basis where applicable.
+-   Cookies and analytics.
+-   Contact form data.
+-   Order and shipping data.
+-   Payment provider data flows.
+-   Third-party service providers.
+-   Data retention.
+-   User rights and contact method.
+-   Effective date and change process.
+
+### Terms of Sale
+
+Verify:
+
+-   Seller identity.
+-   Product descriptions.
+-   Pricing and taxes.
+-   Order request versus accepted order.
+-   Payment timing and payment recipient.
+-   Order cancellation.
+-   Shipping and delivery.
+-   Returns and refunds.
+-   Warranty.
+-   Customer support.
+-   Applicable governing law and dispute provisions, reviewed by
+    qualified counsel.
+
+### Shipping and delivery
+
+Verify:
+
+-   Countries/regions served.
+-   Shipping charges.
+-   Dispatch estimates.
+-   Delivery estimates.
+-   Tracking.
+-   Lost, damaged, or delayed shipment procedure.
+-   Customs/tax responsibility where applicable.
+
+### Returns and refunds
+
+Verify:
+
+-   Eligibility.
+-   Time window.
+-   Product condition.
+-   Return authorisation procedure.
+-   Return shipping responsibility.
+-   Refund method and timing.
+-   Exceptions required by applicable law.
+
+### Warranty
+
+Verify:
+
+-   Warranty period.
+-   Covered defects.
+-   Exclusions.
+-   Claim procedure.
+-   Remedy.
+-   Shipping responsibility.
+-   Relationship between statutory rights and commercial warranty.
+
+### Acceptance criteria
+
+-   Every policy uses the correct legal and seller identity.
+-   No contradictory address, phone, email, refund period, warranty
+    period, or shipping promise remains.
+-   Policies match the actual customer journey.
+-   Legal owner/counsel approves jurisdiction-sensitive terms.
+
+# 7. Design, UX, and technical requirements
+
+## 7.1 Navigation
+
+Recommended top-level navigation:
+
+-   Home
+-   Hardware Wallets
+-   Accessories
+-   How It Works
+-   Compatibility
+-   About
+-   Support / Contact
+
+Footer:
+
+-   Legal business/seller identity
+-   Contact
+-   Privacy Policy
+-   Terms of Use
+-   Terms of Sale
+-   Shipping
+-   Returns & Refunds
+-   Warranty
+
+Do not add unnecessary cryptocurrency service categories.
+
+## 7.2 Mobile and desktop
+
+Test at minimum:
+
+-   Mobile width: 360 px.
+-   Mobile width: 390 px.
+-   Tablet width: 768 px.
+-   Desktop width: 1366 px.
+-   Large desktop width: 1920 px.
+
+Requirements:
+
+-   No horizontal overflow.
+-   No clipped product information.
+-   Buttons are usable by touch.
+-   Cart and checkout forms are usable on mobile.
+-   Policy text is readable.
+-   Contact details are clickable where appropriate.
+-   Product images do not block content or actions.
+
+## 7.3 Performance and rendering
+
+Requirements:
+
+-   Product names, prices, descriptions, and purchase actions must
+    render reliably.
+-   Avoid an indefinite loading placeholder.
+-   Handle JavaScript failures with a useful error/fallback.
+-   Optimise images.
+-   Avoid broken assets and console errors.
+-   Keep navigation and essential product information accessible.
+-   Use valid page titles, meta descriptions, canonical URLs, and
+    sitemap entries.
+-   Ensure robots settings do not accidentally block important landing
+    pages.
+
+## 7.4 Security and privacy basics
+
+-   Enforce HTTPS.
+-   Keep checkout and form submissions secure.
+-   Do not expose customer information in URLs or public pages.
+-   Restrict administrative access.
+-   Use secure payment providers if payment is accepted online.
+-   Ensure privacy notices accurately describe analytics, cookies, and
+    third-party tools.
+-   Do not collect unnecessary sensitive information.
+
+# 8. Google Ads and certification preparation
+
+## 8.1 Policy classification
+
+The business must apply under the correct Google Ads cryptocurrency
+hardware-wallet category and target the United States only if that is
+the intended market.
+
+The owner must re-check the live Google Ads policy and application
+interface at submission time because policies, country eligibility, and
+application flows can change.
+
+## 8.2 Account and advertiser identity
+
+Before application:
+
+-   Confirm the Google Ads account belongs to or is legitimately managed
+    for the advertiser.
+-   Confirm advertiser verification is complete where required.
+-   Ensure legal name and address match supporting documents.
+-   Ensure the advertised domain and business relationship can be
+    substantiated.
+-   Ensure the certification application describes the real product and
+    services.
+-   Do not claim to be certified before approval.
+
+## 8.3 Landing-page destination audit
+
+Check every planned ad final URL:
+
+-   Homepage.
+-   D Key 7 page.
+-   D Key 5 page.
+-   Hardware-wallet category.
+-   Official store/product page.
+
+Each destination must:
+
+-   Load securely.
+-   Work on mobile.
+-   Show the advertised product.
+-   Identify the business/seller.
+-   Display accurate pricing/availability or a clear order-request
+    process.
+-   Provide access to relevant policies and support.
+-   Avoid broken links, misleading redirects, and unavailable content.
+
+## 8.4 Application evidence pack
+
+Prepare a secure internal folder containing:
+
+1.  Legal registration evidence for the advertiser and seller.
+2.  Evidence of the relationship between brand owner, advertiser,
+    seller, and manufacturer where different.
+3.  Verified business address evidence.
+4.  Product photographs.
+5.  Product specifications approved by the product owner.
+6.  Product packaging and included-items evidence.
+7.  Firmware/update documentation that is genuinely available.
+8.  Supplier/manufacturer evidence, if applicable.
+9.  Main website and store URLs.
+10. Screenshots of product pages and checkout.
+11. Privacy, sale, shipping, returns, and warranty policies.
+12. A written description of the actual business model and confirmation
+    of whether any financial services are offered.
+
+Only submit documents requested by Google or appropriate to the
+application. Do not upload unnecessary confidential customer data.
+
+# 9. Content rules --- prohibited implementation shortcuts
+
+The following shortcuts are not acceptable:
+
+-   Do not invent a legal entity, registration number, address, phone,
+    or support email.
+-   Do not copy one company's details onto another company's pages
+    without verifying the relationship.
+-   Do not hide a real cryptocurrency service by removing references to
+    it.
+-   Do not state that DireKey never handles or controls keys unless the
+    technical architecture confirms it.
+-   Do not claim a product is audited, certified, open-source,
+    tamper-proof, unhackable, or regulator-approved without evidence.
+-   Do not claim firmware verification is available if users cannot
+    perform it.
+-   Do not claim a third-party wallet is an official partner without
+    authorisation.
+-   Do not use fake reviews, fake stock indicators, false urgency, or
+    misleading prices.
+-   Do not publish placeholder text or broken product pages.
+-   Do not submit the application while seller identity remains
+    unresolved.
+
+# 10. Implementation plan and work breakdown
+
+## Phase 0 --- Owner decisions and evidence
+
+**Priority:** P0\
+**Dependency:** Business owner
+
+Tasks:
+
+1.  Confirm advertiser legal entity.
+2.  Confirm seller/merchant of record.
+3.  Confirm brand owner.
+4.  Confirm manufacturer and fulfilment roles.
+5.  Confirm payment recipient and invoice issuer.
+6.  Confirm registered and customer-facing addresses.
+7.  Confirm official support contact details.
+8.  Confirm actual services provided.
+9.  Approve D Key 7 and D Key 5 product specifications.
+
+**Exit gate:** Signed business identity and product fact sheet.
+
+## Phase 1 --- Legal identity remediation
+
+**Priority:** P0
+
+Tasks:
+
+1.  Build a single business identity source of truth.
+2.  Update main website footer.
+3.  Update About page.
+4.  Update Contact page.
+5.  Update storefront identity.
+6.  Update cart and checkout.
+7.  Update terms and policies.
+8.  Update order confirmation and invoice templates.
+9.  Test the customer journey.
+
+**Exit gate:** No unexplained legal identity mismatch remains.
+
+## Phase 2 --- Domain and storefront cleanup
+
+**Priority:** P1
+
+Tasks:
+
+1.  Confirm canonical main domain.
+2.  Confirm official store subdomain.
+3.  Replace legacy Pages.dev links.
+4.  Add appropriate redirects.
+5.  Update canonical tags and sitemap.
+6.  Check all navigation and product links.
+7.  Test final ad URLs.
+
+**Exit gate:** All public links resolve to approved domains.
+
+## Phase 3 --- Product and service clarity
+
+**Priority:** P1
+
+Tasks:
+
+1.  Separate hardware wallets from accessories.
+2.  Verify D Key 7 facts.
+3.  Verify D Key 5 facts.
+4.  Remove unconfirmed specifications.
+5.  Correct firmware availability wording.
+6.  Add clear third-party wallet disclosures.
+7.  Confirm no prohibited financial service is included.
+8.  Improve product page purchase and support information.
+
+**Exit gate:** Product owner approves every material product claim.
+
+## Phase 4 --- Policy and checkout validation
+
+**Priority:** P0/P1
+
+Tasks:
+
+1.  Reconcile Privacy Policy.
+2.  Reconcile Terms of Use.
+3.  Reconcile Terms of Sale.
+4.  Reconcile Shipping Policy.
+5.  Reconcile Returns and Refunds Policy.
+6.  Reconcile Warranty Policy.
+7.  Test order request.
+8.  Test payment/invoice communication.
+9.  Verify seller and payment recipient disclosures.
+
+**Exit gate:** Legal/business owner approves all policies and test
+transaction.
+
+## Phase 5 --- QA and certification readiness
+
+**Priority:** P0/P1
+
+Tasks:
+
+1.  Run full desktop and mobile tests.
+2.  Test every navigation link.
+3.  Test every product page.
+4.  Test cart and checkout.
+5.  Test contact form.
+6.  Test all policy links.
+7.  Check HTTPS and redirects.
+8.  Check rendering without JavaScript where feasible.
+9.  Review page claims against approved fact sheet.
+10. Capture evidence screenshots.
+11. Complete final sign-off.
+
+**Exit gate:** All Critical and High items pass.
+
+## Phase 6 --- Google Ads application
+
+Tasks:
+
+1.  Open the relevant Google Ads account.
+2.  Review current cryptocurrency hardware-wallet certification
+    instructions.
+3.  Select the correct certification category and target country.
+4.  Submit the verified advertiser and business details.
+5.  Provide requested evidence.
+6.  Record the application date and reference.
+7.  Monitor Google's response.
+8.  If rejected, record the exact rejection reason and remediate that
+    reason before resubmitting.
+
+**Exit gate:** Google issues an approval. Only then may the advertiser
+treat the account as certified.
+
+# 11. QA test cases
+
+  --------------------------------------------------------------------------
+  Test ID                 Test                       Expected result
+  ----------------------- -------------------------- -----------------------
+  QA-01                   Compare legal name on      Consistent or
+                          homepage, About, Contact,  relationship clearly
+                          store, cart, checkout,     disclosed
+                          policies                   
+
+  QA-02                   Compare addresses and      Verified and correctly
+                          phone numbers              labelled
+
+  QA-03                   Open every store link      Official store only
+
+  QA-04                   Open legacy Pages.dev URL  Redirects appropriately
+                                                     or is retired
+
+  QA-05                   Open D Key 7 page          Accurate, complete
+                                                     product information
+
+  QA-06                   Open D Key 5 page          Accurate, complete
+                                                     product information
+
+  QA-07                   Open accessory category    Accessories clearly
+                                                     distinguished
+
+  QA-08                   Review wallet              Third-party status
+                          compatibility page         clear
+
+  QA-09                   Search site for            No contradictory or
+                          exchange/trading/custody   misleading service
+                          claims                     claims
+
+  QA-10                   Add product to cart        Correct product, price,
+                                                     and seller
+
+  QA-11                   Submit test order request  Clear confirmation and
+                                                     next steps
+
+  QA-12                   Review invoice/payment     Correct seller and
+                          instructions               recipient
+
+  QA-13                   Open every legal policy    Correct identity and
+                                                     consistent terms
+
+  QA-14                   Submit contact form        Message reaches support
+
+  QA-15                   Test mobile pages          No broken layout or
+                                                     unusable controls
+
+  QA-16                   Test product rendering     No indefinite loading
+                                                     placeholder
+
+  QA-17                   Open planned Google Ads    Secure, relevant,
+                          final URLs                 working destination
+
+  QA-18                   Review claims against      Every material claim
+                          product evidence           substantiated
+  --------------------------------------------------------------------------
+
+# 12. Final sign-off checklist
+
+The business owner and implementation team must sign off on all of the
+following:
+
+-   [ ] Legal advertiser confirmed.
+-   [ ] Legal seller confirmed.
+-   [ ] Brand ownership and entity relationships documented.
+-   [ ] Registered and customer-facing addresses verified.
+-   [ ] Contact details verified.
+-   [ ] Homepage and About page corrected.
+-   [ ] Store, cart, and checkout corrected.
+-   [ ] Invoice and payment recipient verified.
+-   [ ] Legacy storefront links removed.
+-   [ ] D Key 7 product facts approved.
+-   [ ] D Key 5 product facts approved.
+-   [ ] Accessories separated.
+-   [ ] Third-party wallet disclosures published.
+-   [ ] Actual business services reviewed.
+-   [ ] All legal policies reconciled.
+-   [ ] Shipping, returns, and warranty tested.
+-   [ ] Mobile and desktop QA passed.
+-   [ ] All ad destination URLs tested.
+-   [ ] Evidence pack prepared.
+-   [ ] Google Ads application details checked against business
+    documents.
+-   [ ] Final business-owner approval received.
+
+# 13. Required owner inputs --- do not guess
+
+Implementation cannot safely finish without these facts:
+
+  -----------------------------------------------------------------------
+  Required input                      Owner response
+  ----------------------------------- -----------------------------------
+  Actual legal advertiser name        Pending
+
+  Actual legal seller name            Pending
+
+  Brand owner                         Pending
+
+  Manufacturer                        Pending
+
+  Merchant of record                  Pending
+
+  Payment recipient                   Pending
+
+  Registered address                  Pending
+
+  Customer support address            Pending
+
+  Official phone and email            Pending
+
+  Official main domain                Pending confirmation
+
+  Official store domain               Pending confirmation
+
+  Countries where products are sold   Pending
+
+  Whether any crypto services are     Pending written confirmation
+  offered                             
+
+  D Key 7 verified specifications     Pending
+
+  D Key 5 verified specifications     Pending
+
+  Firmware availability and           Pending
+  verification process                
+
+  Final product prices and            Pending
+  availability                        
+  -----------------------------------------------------------------------
+
+# 14. Definition of done
+
+The remediation project is complete when:
+
+1.  Every P0 requirement passes.
+2.  Every P1 requirement passes or has a documented, owner-approved
+    reason for deferral that does not create a policy or
+    misrepresentation risk.
+3.  The website, store, checkout, policies, and transaction documents
+    consistently represent the real business.
+4.  All product and service claims are factually verified.
+5.  The full QA suite passes.
+6.  The evidence pack is ready.
+7.  The business owner approves the certification application.
+
+**Final status after implementation:** Ready to submit for Google review
+--- not "Google approved."
+
+# 15. Official policy references
+
+The implementation team must re-open and verify the current versions
+immediately before submission:
+
+-   Google Ads --- Cryptocurrency and related products policy:\
+    https://support.google.com/adspolicy/answer/14009787
+-   Google Ads --- Certification and application guidance:\
+    https://support.google.com/adspolicy/
+-   Google Ads --- Advertiser verification:\
+    https://support.google.com/adspolicy/answer/9703665
+
+If a policy page or application flow has moved, use the current Google
+Ads Help Center and the instructions displayed inside the advertiser's
+own account.
+
+------------------------------------------------------------------------
+
+**Document owner:** DireKey business owner\
+**Implementation owner:** Website development team\
+**Approval authority:** Legal/business owner and Google Ads
+certification reviewer\
+**Document purpose:** Website and business remediation for
+hardware-wallet certification readiness
