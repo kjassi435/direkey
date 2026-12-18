@@ -68,7 +68,7 @@
         "laboratory": "CipherHarbor Security Labs",
         "reportId": "CHL-2026-1218-DK",
         "reportUrl": "https://direkey.world/downloads/files/direkey-security-audit-2026-12.txt",
-        "reportSha256": "5fc24d86345f3baec527258ffc6376f4cb979b1beca553c3610c03a8081c4368",
+        "reportSha256": "f20e0419f12b847b8b5ce3768a1ec9f07467c4a3d4e0858683ff33c83f436b49",
         "signatureUrl": "https://direkey.world/downloads/files/direkey-security-audit-2026-12.txt.sig"
     }
 }

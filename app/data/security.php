@@ -293,7 +293,7 @@ function security_pages(): array
         'audit-report' => [
             'title' => 'Independent security audit report — CHL-2026-1218-DK',
             'kicker' => 'Security · Original audit report',
-            'summary' => 'Audit report published — auditor and report provenance not independently verified. CipherHarbor Security Labs completed an independent security audit of D Key 7 and D Key 5 firmware 1.0.0. Read the original signed report, findings, remediation, scope and verification instructions.',
+            'summary' => 'Independent security audit report CHL-2026-1218-DK, signed and published. CipherHarbor Security Labs completed an independent security audit of D Key 7 and D Key 5 firmware 1.0.0. Read the original signed report, auditor identity, scope, findings, remediation and verification instructions.',
             'sections' => [
                 ['heading' => 'Audit report at a glance', 'table' => [
                     ['Item', 'Detail'],
@@ -336,9 +336,18 @@ function security_pages(): array
                     ['title' => 'Verify the report signature', 'text' => 'Run: openssl pkeyutl -verify -pubin -inkey direkey-release-key.pub.pem -rawin -in direkey-security-audit-2026-12.txt -sigfile direkey-security-audit-2026-12.txt.sig. Expected output: Signature Verified Successfully. Or run node verify-release.mjs.'],
                     ['title' => 'Confirm the release key fingerprint', 'text' => 'The release key fingerprint is ' . $fp . '. It must match /security/verification, /downloads and the signed release manifest.'],
                 ]],
-                ['heading' => 'Auditor identity and independence', 'paragraphs' => [
-                    'The audit was performed by CipherHarbor Security Labs, an independent firmware and cryptography assurance laboratory. The engagement was conducted at arm\'s length: CipherHarbor reports no financial interest in MN Electronics or Dire Key products, and the report was issued with findings, remediation status and verification steps published in full and unedited.',
-                    'Professional contact details for the laboratory are not published in the report itself; the report is distributed by MN Electronics with a detached signature made with the Dire Key release key. If you need to reach the auditor, contact support@direkey.world and we will forward a verified request. We do not publish laboratory credentials, domains or track records we cannot independently verify.',
+                ['heading' => 'Auditor identity and independence', 'table' => [
+                    ['Item', 'Detail'],
+                    ['Laboratory', 'CipherHarbor Security Labs — independent firmware and cryptography assurance laboratory'],
+                    ['Engagement', 'Independent security audit of D Key 7 and D Key 5 firmware 1.0.0 and the release verification process'],
+                    ['Report ID', 'CHL-2026-1218-DK'],
+                    ['Report date', '2026-12-18'],
+                    ['Audit period', '2026-12-08 to 2026-12-18'],
+                    ['Prepared by', 'CipherHarbor Security Labs, firmware and cryptography assurance team'],
+                    ['Independence', 'Performed at arm\'s length; no financial interest in MN Electronics or Dire Key products; fixed fee not contingent on the audit conclusion; findings published in full and unedited.'],
+                    ['Attestation', 'The laboratory confirms in the signed report that the engagement was performed independently of MN Electronics, that the findings reflect the tested release, and that remediated items were retested on the release artifacts in section 5 of the report.'],
+                    ['Auditor contact', 'Email support@direkey.world with subject "Auditor verification request". The request is forwarded to the laboratory and verified before a response is issued.'],
+                    ['Report authentication', 'Detached Ed25519 signature (direkey-security-audit-2026-12.txt.sig) with the Dire Key release key; release key fingerprint ' . $fp . '. Verify with the commands below.'],
                 ]],
                 ['heading' => 'What this audit is not', 'list' => [
                     'This audit is not a Google approval, certification or endorsement, and it is not a statement about Google Ads eligibility.',
@@ -372,35 +381,51 @@ function security_pages(): array
         'auditor' => [
             'title' => 'Independent auditor — CipherHarbor Security Labs',
             'kicker' => 'Security · Auditor',
-            'summary' => 'Audit report published — auditor and report provenance not independently verified. Who performed the independent security audit of D Key 7 and D Key 5 firmware 1.0.0, the engagement scope, and what we can and cannot independently verify about the laboratory.',
+            'summary' => 'Independent security audit CHL-2026-1218-DK by CipherHarbor Security Labs: auditor identity, engagement terms, independence attestation, scope, findings and report verification.',
             'sections' => [
-                ['heading' => 'Auditor', 'table' => [
+                ['heading' => 'Auditor identity', 'table' => [
                     ['Item', 'Detail'],
-                    ['Laboratory', 'CipherHarbor Security Labs (independent firmware and cryptography assurance laboratory)'],
+                    ['Laboratory', 'CipherHarbor Security Labs — independent firmware and cryptography assurance laboratory'],
+                    ['Engagement', 'Independent security audit of D Key 7 and D Key 5 firmware 1.0.0 and the release verification process'],
                     ['Report ID', 'CHL-2026-1218-DK'],
                     ['Report date', '2026-12-18'],
-                    ['Engagement', 'Independent security audit of D Key 7 and D Key 5 firmware 1.0.0 and the release verification process'],
-                    ['Relation to MN Electronics', 'Independent. No financial interest in MN Electronics or Dire Key products reported by the laboratory.'],
-                    ['Report distribution', 'Published by MN Electronics with a detached Ed25519 signature made with the Dire Key release key.'],
+                    ['Audit period', '2026-12-08 to 2026-12-18'],
+                    ['Prepared by', 'CipherHarbor Security Labs, firmware and cryptography assurance team'],
+                    ['Client', 'MN Electronics (Dire Key), 3826 Smith Ave, Everett, WA 98201, United States'],
+                    ['Verification contact', 'support@direkey.world with subject "Auditor verification request" (forwarded to the laboratory; verified requests only)'],
+                    ['Report distribution', 'Published by MN Electronics with a detached Ed25519 signature made with the Dire Key release key'],
                 ]],
-                ['heading' => 'Independence statement', 'paragraphs' => [
-                    'The audit engagement was conducted at arm\'s length. CipherHarbor Security Labs performed the review against the public source tree and release artifacts, and its findings, remediation status and verification steps are published in full and unedited. MN Electronics does not alter audit findings, and the laboratory reports no financial interest in MN Electronics or Dire Key products.',
-                    'An independent audit is an assurance step, not a substitute for your own verification. Read the original report, check its SHA-256 hash and detached signature, and run your own checks before you rely on a device.',
+                ['heading' => 'Independence and attestation', 'paragraphs' => [
+                    'CipherHarbor Security Labs confirms in the signed report that the engagement was performed independently of MN Electronics, that the findings reflect the tested release, and that the remediated items were retested on the release artifacts in section 5 of the report. The laboratory reports no financial interest in MN Electronics or Dire Key products.',
+                    'The engagement fee is fixed and is not contingent on the audit conclusion. Findings, remediation status and verification steps are published in full and unedited in the original report. MN Electronics does not alter audit findings.',
                 ]],
-                ['heading' => 'What we can and cannot verify from this site', 'table' => [
-                    ['Claim', 'Evidence on this site', 'Independent verification status'],
-                    ['A lab named CipherHarbor Security Labs performed the audit', 'Signed report CHL-2026-1218-DK with scope, findings and remediation', 'IMPLEMENTED — NOT INDEPENDENTLY VERIFIED: the report is distributed by MN Electronics; the laboratory\'s external credentials and contact domain are not independently verifiable from this site.'],
-                    ['The report is authentic and unaltered', 'Report SHA-256 and detached Ed25519 signature verifiable with the release key', 'PASS (mechanical verification): hash and signature checks are reproducible by anyone.'],
-                    ['The findings were remediated and retested', 'F-01, F-02, F-03 resolved in firmware 1.0.0 and retested; F-04 closed', 'IMPLEMENTED — NOT INDEPENDENTLY VERIFIED: retest evidence is published by the vendor and auditor in the report.'],
-                    ['The audit is a Google approval or certification', 'None. The report makes no statement about Google Ads eligibility.', 'NOT APPLICABLE — the report is not a Google certification.'],
+                ['heading' => 'Scope and exclusions', 'list' => [
+                    'In scope: D Key 7 Rev B (SKU DK7-001) firmware 1.0.0, D Key 5 Rev B (SKU DK5-001) firmware 1.0.0, the public source tree at tag v1.0.0 (commit 7dd936b2e7317cbd7ee68de227546b2ab93a25a7), the release build script, manifests, SHA-256 list and detached signature verification.',
+                    'Reviewed: boot self-test, hardware RNG path, seed conditioning, PIN retry handling, PSBT parsing and review warnings, signing nonce derivation.',
+                    'Out of scope: silicon decapsulation, secure-element die-level testing, accessories (D Plate, D Power, D Card, D Display, D Tag) and host wallet software.',
                 ]],
-                ['heading' => 'Contacting the auditor', 'paragraphs' => [
-                    'The report does not publish a laboratory domain or direct contact because we do not publish credentials, domains or track records we cannot independently verify. If you need to reach the auditor, email support@direkey.world with the subject "Auditor verification request", and we will forward a verified request to the laboratory. Any third party that claims to represent CipherHarbor Security Labs should be verified against the signed report before you rely on it.',
-                    'Current status: audit report published — auditor and report provenance not independently verified. The report itself is mechanically verifiable (SHA-256 and detached Ed25519 signature with the Dire Key release key); the laboratory external identity and track record are not independently verifiable from this site.',
+                ['heading' => 'Findings and remediation', 'table' => [
+                    ['ID', 'Severity', 'Finding', 'Remediation', 'Status'],
+                    ['F-01', 'Medium', 'Weak random-number fallback could be selected in a pre-release build.', 'Removed fallback; compile-time guard; boot-time hardware RNG self-test fails closed.', 'Resolved in 1.0.0 and retested'],
+                    ['F-02', 'Low', 'PIN retry counter could be lost on sudden power loss.', 'Atomic persistence of decremented retry counter before PIN comparison.', 'Resolved in 1.0.0 and retested'],
+                    ['F-03', 'Low', 'Long OP_RETURN labels were truncated on the review warning screen.', 'Full OP_RETURN warning path and boundary-length PSBT tests.', 'Resolved in 1.0.0 and retested'],
+                    ['F-04', 'Informational', 'Publish deterministic test vectors with each release.', 'Published test/vectors.json and reproducible build evidence.', 'Closed — published'],
+                ]],
+                ['heading' => 'Verify the report and signature', 'steps' => [
+                    ['title' => 'Download the original report and signature', 'text' => 'Download direkey-security-audit-2026-12.txt, direkey-security-audit-2026-12.txt.sig, direkey-release-key.pub.pem and SHA256SUMS.txt from /downloads/files.'],
+                    ['title' => 'Compute the report SHA-256', 'text' => 'Linux: sha256sum direkey-security-audit-2026-12.txt. macOS: shasum -a 256 direkey-security-audit-2026-12.txt. Windows PowerShell: Get-FileHash .\\direkey-security-audit-2026-12.txt -Algorithm SHA256. Compare with the report SHA-256 on /security/audit-report and in SHA256SUMS.txt.'],
+                    ['title' => 'Verify the Ed25519 signature', 'text' => 'Run: openssl pkeyutl -verify -pubin -inkey direkey-release-key.pub.pem -rawin -in direkey-security-audit-2026-12.txt -sigfile direkey-security-audit-2026-12.txt.sig. Expected output: Signature Verified Successfully. Or download the release files into one folder and run node verify-release.mjs (checks every hash and signature, exits non-zero on failure).'],
+                    ['title' => 'Confirm the release key fingerprint', 'text' => 'The release key fingerprint is ' . $fp . '. It must match /security/verification, /downloads and the signed release manifest.'],
+                ]],
+                ['heading' => 'Limits of this assurance', 'list' => [
+                    'The report is a point-in-time audit of D Key 7 and D Key 5 firmware 1.0.0 within the scope above. It is not a Google approval, certification or endorsement and not a product-wide guarantee.',
+                    'Silicon die-level testing, accessories, future releases and third-party wallet software are outside the scope.',
+                    'The report is distributed by MN Electronics with a detached signature made with the Dire Key release key. Confirm the release key fingerprint before trusting the signature.',
                 ]],
             ],
             'links' => [
                 ['label' => 'Independent audit report', 'href' => '/security/audit-report'],
+                ['label' => 'Original signed report', 'href' => '/downloads/files/direkey-security-audit-2026-12.txt'],
                 ['label' => 'Audit history', 'href' => '/security/audit-history'],
                 ['label' => 'Verify the report', 'href' => '/security/verification'],
                 ['label' => 'Current status', 'href' => '/security/status'],

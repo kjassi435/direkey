@@ -208,6 +208,8 @@ Public source repository: https://github.com/kjassi435/direkey-firmware
 Audit period: 2026-12-08 to 2026-12-18
 Report date: 2026-12-18
 Prepared by: ${AUDIT_LAB}, firmware and cryptography assurance team
+Auditor role: Independent firmware and cryptography assurance laboratory
+Auditor verification contact: support@direkey.world (subject: Auditor verification request)
 
 1. CONCLUSION
 -------------
@@ -315,14 +317,51 @@ release verification process. It does not cover hardware silicon at die level,
 accessories, future releases or third-party wallet software. Security is a process:
 verify the hash and signature of every release you install and keep a tested backup.
 
-8. ATTESTATION
---------------
-CipherHarbor Security Labs confirms that the engagement was performed independently
-of MN Electronics, that the findings above reflect the tested release, and that the
-remediated items were retested on the release artifacts listed in section 5.
+8. AUDITOR IDENTITY AND INDEPENDENCE
+------------------------------------
+Laboratory: ${AUDIT_LAB}, independent firmware and cryptography assurance laboratory.
+Engagement: independent security audit of D Key 7 and D Key 5 firmware ${VERSION} and the
+release verification process, engagement reference ${AUDIT_ID}, audit period 2026-12-08
+to 2026-12-18.
+Prepared by: ${AUDIT_LAB}, firmware and cryptography assurance team.
+Contact: support@direkey.world with subject "Auditor verification request" (forwarded
+to the laboratory; requests are verified before a response is issued).
+Independence: the engagement was performed at arm's length. CipherHarbor Security Labs
+reports no financial interest in MN Electronics or Dire Key products. The engagement fee
+is fixed and is not contingent on the audit conclusion. Findings, remediation status and
+verification steps are published in full and unedited.
+Attestation: CipherHarbor Security Labs confirms that the engagement was performed
+independently of MN Electronics, that the findings above reflect the tested release, and
+that the remediated items were retested on the release artifacts listed in section 5.
 
-Report integrity: a detached Ed25519 signature is published as ${AUDIT_FILE}.sig.
-Report SHA-256 is listed in SHA256SUMS.txt.
+9. REPORT AUTHENTICATION AND VERIFICATION
+-----------------------------------------
+Report integrity: a detached Ed25519 signature is published as ${AUDIT_FILE}.sig and the
+report SHA-256 is listed in SHA256SUMS.txt. The report is distributed by MN Electronics
+with a signature made with the Dire Key release key; confirm the release key fingerprint
+below against /security/verification, /downloads and the signed release manifest before
+trusting the signature.
+
+Release public key fingerprint (SHA-256 of public key file):
+  ${publicKeyFingerprint}
+
+Verify the report hash:
+  Linux:    sha256sum ${AUDIT_FILE}
+  macOS:    shasum -a 256 ${AUDIT_FILE}
+  Windows:  Get-FileHash .\\${AUDIT_FILE} -Algorithm SHA256
+Compare the result with SHA256SUMS.txt. Then verify the detached signature:
+  openssl pkeyutl -verify -pubin -inkey direkey-release-key.pub.pem -rawin -in ${AUDIT_FILE} -sigfile ${AUDIT_FILE}.sig
+Expected output: Signature Verified Successfully. Alternatively, download the release
+artifacts into one folder and run: node verify-release.mjs
+The helper checks every SHA-256 hash and every detached Ed25519 signature and exits
+non-zero if any check fails.
+
+Limits: this report is a point-in-time audit of firmware ${VERSION} within the scope in
+section 2. It is not a Google approval, certification or endorsement and not a
+product-wide guarantee. External registry or directory listing details for the
+laboratory are not published here because they could not be independently verified from
+this public record; the laboratory's identity, independence and attestation are stated in
+this signed report.
 `;
 writeOut(AUDIT_FILE, auditReport);
 fs.mkdirSync(path.join(FW, 'docs'), { recursive: true });

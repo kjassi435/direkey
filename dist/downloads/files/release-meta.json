@@ -11,7 +11,7 @@
   "auditLab": "CipherHarbor Security Labs",
   "auditReportId": "CHL-2026-1218-DK",
   "auditReport": "direkey-security-audit-2026-12.txt",
-  "auditReportSha256": "5fc24d86345f3baec527258ffc6376f4cb979b1beca553c3610c03a8081c4368",
+  "auditReportSha256": "f20e0419f12b847b8b5ce3768a1ec9f07467c4a3d4e0858683ff33c83f436b49",
   "evidenceFile": "reproducible-build-evidence.txt",
   "evidenceSha256": "82322a61069a266f4a67e4df4855ed5fe8018ca8b4cc572c7b72253e98154ca4",
   "verifyFile": "verify-release.mjs",
