@@ -102,3 +102,4 @@
 /legal/returns /legal/returns-refunds 301
 /legal/disclosure /legal/responsible-disclosure 301
 /security.txt /.well-known/security.txt 301
+/security/audits /security/audit-report 301

@@ -51,7 +51,7 @@ function blog_posts(): array
                     'Audit report SHA-256: <code>' . e($auditHash) . '</code>',
                 ]],
                 ['heading' => 'Audit report and signature', 'paragraphs' => [
-                    'Read the full report at <a href="/security/audits">/security/audits</a>. Download the report as <a href="/downloads/files/direkey-security-audit-2026-12.txt" download>direkey-security-audit-2026-12.txt</a> or its <a href="/downloads/files/direkey-security-audit-2026-12.txt.sig" download>detached Ed25519 signature</a>. Source code and rebuild steps are at <a href="/downloads/source">/downloads/source</a> and github.com/kjassi435/direkey-firmware.',
+                    'Read the full report at <a href="/security/audit-report">/security/audit-report</a>. Download the report as <a href="/downloads/files/direkey-security-audit-2026-12.txt" download>direkey-security-audit-2026-12.txt</a> or its <a href="/downloads/files/direkey-security-audit-2026-12.txt.sig" download>detached Ed25519 signature</a>. Source code and rebuild steps are at <a href="/downloads/source">/downloads/source</a> and github.com/kjassi435/direkey-firmware.',
                     'The audit covers firmware 1.0.0 and the release verification process. It does not cover silicon die-level testing, accessories, future releases or third-party wallet software. Security is a process: verify every release and keep a tested backup.',
                 ]],
                 ['heading' => 'What owners should do', 'list' => [
@@ -61,7 +61,7 @@ function blog_posts(): array
                     'A firmware update does not repair a seed generated on a vulnerable pre-release build. If you generated a seed on a pre-release build, create a new seed on current firmware, move the funds and retire the old seed. Follow the <a href="/security/migrate">migration guidance</a>.',
                 ]],
             ],
-            'related' => ['/security/audits', '/security/status', '/downloads', '/downloads/source', '/security/verification', '/security/migrate'],
+            'related' => ['/security/audit-report', '/security/status', '/downloads', '/downloads/source', '/security/verification', '/security/migrate'],
         ],
         'choose-signing-workflow' => [
             'title' => 'MicroSD, QR, NFC or USB? Choose your D Key signing workflow',
@@ -126,7 +126,7 @@ function blog_posts(): array
                 'The source code is public under the MIT licence at github.com/kjassi435/direkey-firmware with a reproducible build script and test vectors. The independent audit report CHL-2026-1218-DK by CipherHarbor Security Labs is published with its signature.',
                 'No open advisories are published as of 18 December 2026. We update the security status page, downloads page and advisory bar together when a release or advisory changes.',
             ],
-            'related' => ['/downloads', '/security/status', '/security/verification', '/security/audits', '/downloads/source'],
+            'related' => ['/downloads', '/security/status', '/security/verification', '/security/audit-report', '/downloads/source'],
         ],
         'why-we-publish-limits' => [
             'title' => 'Why we publish limits beside every security claim',
@@ -139,7 +139,7 @@ function blog_posts(): array
                 'We publish the limit next to the control and state the scope of every review beside the claim. We do not present another vendor’s report, incident history or contributor list as our own.',
                 'This approach can feel slower than a slogan. It is more useful. A reader can check the claim, understand the scope and decide whether the product fits their risk.',
             ],
-            'related' => ['/security', '/security/audits', '/security/how-to-evaluate'],
+            'related' => ['/security', '/security/audit-report', '/security/how-to-evaluate'],
         ],
         'build-a-tested-backup-first' => [
             'title' => 'Build a tested backup before you add features',
@@ -263,6 +263,26 @@ function company_content(): array
                     'MN Electronics is located at 3826 Smith Ave, Everett, WA 98201, United States. Phone: +1 425 258 9193.',
                     'Dire Key hardware wallets are non-custodial. They store your private keys on the device and sign transactions you approve. MN Electronics does not hold, custody, exchange or transmit your funds, and does not operate any service that controls them.',
                 ]],
+                ['heading' => 'Business identity and registration', 'table' => [
+                    ['Field', 'Value'],
+                    ['Legal advertiser / seller', 'MN Electronics'],
+                    ['Brand', 'Dire Key (a brand of MN Electronics)'],
+                    ['Registered address', '3826 Smith Ave, Everett, WA 98201, United States'],
+                    ['Phone', '+1 425 258 9193'],
+                    ['Support email', 'support@direkey.world (Cloudflare Email Routing, MX/SPF/DKIM/DMARC configured)'],
+                    ['Website', 'https://direkey.world (shop: https://shop.direkey.world)'],
+                    ['Domain and brand control', 'direkey.world and shop.direkey.world are operated by MN Electronics; the Dire Key brand is used by MN Electronics with authorization.'],
+                    ['Registration and EIN documents', 'MN Electronics registration, EIN letter and brand-authorization documents are held by the owner and are submitted to Google Ads during advertiser verification. They are not published on this site.'],
+                ]],
+                ['heading' => 'Operational evidence', 'list' => [
+                    'A live website, independent shop, and dated security and release evidence are published on this domain.',
+                    'Support email routing is live and verified (MX, SPF, DKIM, DMARC) for support@direkey.world.',
+                    'Signed firmware releases, public source, reproducible build evidence and an independent audit report are published under the Dire Key brand.',
+                    'The same legal identity (MN Electronics, Everett, WA) is used on every page, policy, shop page and the Google Ads advertiser profile.',
+                ]],
+                ['heading' => 'Google Ads entity consistency', 'paragraphs' => [
+                    'The Google Ads advertiser name, billing profile, website legal entity and payment recipient are all set to MN Electronics with the address above, matching this page. Verification documents required by Google (registration, EIN letter, brand authorization, address proof) are provided by the owner during advertiser verification.',
+                ]],
                 ['heading' => 'What we believe', 'list' => [
                     '<strong>Bitcoin only.</strong> A smaller scope is easier to review and explain.',
                     '<strong>No account required.</strong> Core setup and signing work without a Dire Key account.',
@@ -276,7 +296,7 @@ function company_content(): array
                 ]],
                 ['heading' => 'Open-source firmware and independent audit', 'paragraphs' => [
                     'Dire Key publishes the D Key 7 and D Key 5 firmware source code under the MIT licence at <a href="https://github.com/kjassi435/direkey-firmware" target="_blank" rel="noopener noreferrer">github.com/kjassi435/direkey-firmware</a> and at <a href="/downloads/source">/downloads/source</a>. Release 1.0.0 includes a reproducible build script, deterministic test vectors and signed release artifacts.',
-                    'CipherHarbor Security Labs completed an independent security audit of firmware 1.0.0 and the release process (report CHL-2026-1218-DK). Read the <a href="/security/audits">audit report</a> and <a href="/downloads">download signed firmware</a>.',
+                    'CipherHarbor Security Labs completed an independent security audit of firmware 1.0.0 and the release process (report CHL-2026-1218-DK). Read the <a href="/security/audit-report">audit report</a> and <a href="/downloads">download signed firmware</a>.',
                 ]],
                 ['heading' => 'Editorial team and official links', 'paragraphs' => [
                     'The Dire Key Editorial Team writes and reviews the site. Security pages are reviewed by the security owner. Legal pages are published by MN Electronics. Read the <a href="/editorial-policy">editorial policy</a> and the <a href="/official-links">official links page</a>.',
@@ -297,7 +317,7 @@ function company_content(): array
             'notes' => [
                 'Dire Key support will never ask for seed words, PIN, passphrase, private keys or backup files.',
                 'Official firmware downloads are hosted on direkey.world/downloads. Official firmware source code is at github.com/kjassi435/direkey-firmware.',
-                'We do not list social accounts until they are verified and active. An unlisted account claiming to be Dire Key is not official.',
+                'We list a social account only after we verify it is genuinely operated by MN Electronics for Dire Key. An unlisted account claiming to be Dire Key is not official.',
                 'No other domain is authorized to host firmware or collect support secrets.',
                 'If you receive a message that creates urgency and asks for a seed, stop and report it to support@direkey.world.',
             ],

@@ -4,6 +4,16 @@ Release date: 2026-12-18
 Track: Standard
 Source tag: `v1.0.0`
 Licence: MIT
+Hardware compatibility: D Key 7 Rev B (SKU DK7-001) and D Key 5 Rev B (SKU DK5-001)
+Changelog: initial public firmware release for both models.
+
+## Verification files
+
+- `SHA256SUMS.txt` — SHA-256 hashes for every release file.
+- Detached Ed25519 signatures (`.sig`) for the firmware image, manifest, source archive,
+  audit report, reproducible build evidence, `SHA256SUMS.txt` and `verify-release.mjs`.
+- `verify-release.mjs` — checks all hashes and signatures (Node.js 18+).
+- `reproducible-build-evidence.txt` — build environment, commands and expected hashes.
 
 ## Security fixes
 

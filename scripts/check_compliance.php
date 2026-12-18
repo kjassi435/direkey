@@ -25,6 +25,12 @@ $banned = [
     '@direkey.com',
     'data-local-form',
     'DK-RELEASE-2026-PREVIEW',
+    'In stock',
+    'No social accounts',
+    'is not included',
+    'are not included',
+    'Not available on D Key 5',
+    '259bb2b2',
 ];
 
 $dirs = ['app', 'shop/public', 'public', 'dist'];

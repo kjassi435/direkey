@@ -31,7 +31,7 @@
   <url><loc>https://direkey.world/security/verification</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/security/migrate</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/security/report</loc><lastmod>2026-12-18</lastmod></url>
-  <url><loc>https://direkey.world/security/audits</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://direkey.world/security/audit-report</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/security/disclosures</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/security/how-to-evaluate</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/docs</loc><lastmod>2026-12-18</lastmod></url>
@@ -66,6 +66,8 @@
   <url><loc>https://direkey.world/start/choose-model</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/start/backup-first</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/start/firmware-update</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://direkey.world/security/auditor</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://direkey.world/security/audit-history</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/docs/quick</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/docs/d-key-7-quick</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://direkey.world/docs/beginner</loc><lastmod>2026-12-18</lastmod></url>

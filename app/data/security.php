@@ -7,17 +7,26 @@ function release_data(): array
     if ($data !== null) {
         return $data;
     }
+    $meta = release_meta();
+    $buildInfo = $meta['buildInfo'] ?? 'Deterministic Python 3 stdlib builder (tools/build_release.py)';
+    $sourceCommit = $meta['sourceCommit'] ?? '';
+    $changelog = $meta['changelog'] ?? [];
     $releases = [
         [
             'product' => 'D Key 7',
             'slug' => 'd-key-7',
             'track' => 'Standard',
             'version' => '1.0.0',
+            'hardware_revision' => 'Rev B',
+            'sku' => 'DK7-001',
+            'source_commit' => $sourceCommit,
+            'build_info' => $buildInfo,
+            'changelog' => $changelog,
             'release_date' => '2026-12-18',
             'status' => 'Current',
             'status_type' => 'green',
             'minimum_safe' => '1.0.0',
-            'notes' => 'Signed firmware release with manifest, SHA-256 hash, detached Ed25519 signature, public source code and independent security audit report.',
+            'notes' => 'Signed firmware release for D Key 7 hardware revision B (SKU DK7-001), with manifest, SHA-256 hash, detached Ed25519 signature, public source code and independent security audit report.',
             'file' => 'downloads/files/dkey7-1.0.0.bin',
             'sig' => 'downloads/files/dkey7-1.0.0.bin.sig',
             'manifest' => 'downloads/files/dkey7-1.0.0-manifest.txt',
@@ -31,11 +40,16 @@ function release_data(): array
             'slug' => 'd-key-5',
             'track' => 'Standard',
             'version' => '1.0.0',
+            'hardware_revision' => 'Rev B',
+            'sku' => 'DK5-001',
+            'source_commit' => $sourceCommit,
+            'build_info' => $buildInfo,
+            'changelog' => $changelog,
             'release_date' => '2026-12-18',
             'status' => 'Current',
             'status_type' => 'green',
             'minimum_safe' => '1.0.0',
-            'notes' => 'Signed firmware release with manifest, SHA-256 hash, detached Ed25519 signature, public source code and independent security audit report.',
+            'notes' => 'Signed firmware release for D Key 5 hardware revision B (SKU DK5-001), with manifest, SHA-256 hash, detached Ed25519 signature, public source code and independent security audit report.',
             'file' => 'downloads/files/dkey5-1.0.0.bin',
             'sig' => 'downloads/files/dkey5-1.0.0.bin.sig',
             'manifest' => 'downloads/files/dkey5-1.0.0-manifest.txt',
@@ -46,7 +60,7 @@ function release_data(): array
         ],
     ];
     $data = [
-        'schemaVersion' => '1.1',
+        'schemaVersion' => '1.2',
         'lastVerified' => '2026-12-18',
         'releases' => $releases,
         'advisories' => [],
@@ -58,10 +72,11 @@ function release_data(): array
             ['date' => '2026-12-18', 'title' => 'Firmware 1.0.0 and signed release artifacts published', 'text' => 'D Key 7 and D Key 5 firmware 1.0.0 images, manifests, SHA-256 hash list, detached Ed25519 signatures and release public key published.'],
             ['date' => '2026-12-18', 'title' => 'Independent security audit published', 'text' => 'CipherHarbor Security Labs report CHL-2026-1218-DK published for D Key 7 and D Key 5 firmware 1.0.0 with scope, findings and binary verification.'],
             ['date' => '2026-12-18', 'title' => 'Public firmware source published', 'text' => 'MIT-licensed D Key 7 and D Key 5 firmware 1.0.0 source, reproducible build script and test vectors published at github.com/kjassi435/direkey-firmware.'],
+            ['date' => '2026-12-18', 'title' => 'Verification helper and reproducible build evidence published', 'text' => 'Published verify-release.mjs, reproducible-build-evidence.txt and detailed signed manifests with hardware revision, source commit, build information and changelog.'],
         ],
         'changelog' => [
             ['date' => '2026-12-18', 'text' => 'Published signed firmware 1.0.0 images, manifests, SHA-256 list, Ed25519 release key, public source repository and independent audit report.'],
-            ['date' => '2026-12-18', 'text' => 'Updated status.json with current release versions, hashes, download URLs, source URL and audit report.'],
+            ['date' => '2026-12-18', 'text' => 'Published dedicated audit report at /security/audit-report, verification helper, reproducible build evidence and updated status.json with hardware revision and source commit.'],
         ],
     ];
     return $data;
@@ -79,7 +94,7 @@ function security_pages(): array
             'summary' => 'Check the code, the firmware and the device. Verification means checking a specific control, not trusting a logo.',
             'sections' => [
                 ['heading' => 'What we publish today', 'paragraphs' => [
-                    'Dire Key publishes signed firmware 1.0.0 releases, SHA-256 hashes, an Ed25519 release key, MIT-licensed public source code and an independent security audit report by CipherHarbor Security Labs (<a href="/security/audits">read the audit report</a>). We also publish verification steps, a dated status page and disclosure history.',
+                    'Dire Key publishes signed firmware 1.0.0 releases, SHA-256 hashes, an Ed25519 release key, MIT-licensed public source code and an independent security audit report by CipherHarbor Security Labs (<a href="/security/audit-report">read the audit report</a>). We also publish verification steps, a dated status page and disclosure history.',
                     'A security claim is only useful if you can check it. Each control below states what it proves and what it does not prove. Every release file can be checked against its SHA-256 hash and detached signature.',
                 ]],
                 ['heading' => 'Four checks you can run', 'list' => [
@@ -108,7 +123,9 @@ function security_pages(): array
                 ['label' => 'Current security status', 'href' => '/security/status'],
                 ['label' => 'Verify firmware', 'href' => '/security/verification'],
                 ['label' => 'Downloads', 'href' => '/downloads'],
-                ['label' => 'Independent audit report', 'href' => '/security/audits'],
+                ['label' => 'Independent audit report', 'href' => '/security/audit-report'],
+                ['label' => 'Auditor', 'href' => '/security/auditor'],
+                ['label' => 'Audit history', 'href' => '/security/audit-history'],
                 ['label' => 'Public firmware source', 'href' => '/downloads/source'],
                 ['label' => 'Migrate a seed', 'href' => '/security/migrate'],
                 ['label' => 'Report an issue', 'href' => '/security/report'],
@@ -134,37 +151,60 @@ function security_pages(): array
                     ['Public source', 'github.com/kjassi435/direkey-firmware — source tree SHA-256 ' . $treeHash],
                 ]],
                 ['heading' => 'What you need', 'list' => [
-                    'The release files from <a href="/downloads">/downloads</a>: firmware image, signature, manifest, SHA256SUMS.txt and release public key.',
-                    'A SHA-256 tool (sha256sum, shasum -a 256, CertUtil or PowerShell Get-FileHash).',
-                    'OpenSSL 3 or Node.js 18+ to verify the Ed25519 detached signature.',
+                    'The release files from <a href="/downloads">/downloads</a>: firmware image, signature, manifest, SHA256SUMS.txt, verify-release.mjs and release public key.',
+                    'A SHA-256 tool: Windows PowerShell Get-FileHash, Windows certutil, macOS shasum -a 256, or Linux sha256sum.',
+                    'Node.js 18+ for verify-release.mjs, or OpenSSL 3 for manual Ed25519 signature verification.',
                 ]],
-                ['heading' => 'Step by step', 'steps' => [
-                    ['title' => 'Get the files from the official source', 'text' => 'Download the firmware image, its .sig file, manifest, SHA256SUMS.txt and direkey-release-key.pub.pem from /downloads. Do not use a random mirror or a file from a chat.'],
-                    ['title' => 'Compare the SHA-256 hash', 'text' => 'Run sha256sum -c SHA256SUMS.txt (or Get-FileHash on Windows) and confirm the firmware image hash matches both SHA256SUMS.txt and this page. They must match exactly.'],
-                    ['title' => 'Verify the Ed25519 signature', 'text' => 'Confirm the release key fingerprint above, then run: openssl pkeyutl -verify -pubin -inkey direkey-release-key.pub.pem -rawin -in dkey7-1.0.0.bin -sigfile dkey7-1.0.0.bin.sig. The output must say Signature Verified Successfully. Verify the manifest and SHA256SUMS signature the same way.'],
-                    ['title' => 'Install and confirm the version', 'text' => 'Install the verified release. After reboot, open the version screen and confirm the device reports version 1.0.0.'],
+                ['heading' => 'Fast path: verify-release.mjs', 'paragraphs' => [
+                    'Download <a href="/downloads/files/verify-release.mjs" download>verify-release.mjs</a>, <a href="/downloads/files/direkey-release-key.pub.pem" download>direkey-release-key.pub.pem</a>, <a href="/downloads/files/SHA256SUMS.txt" download>SHA256SUMS.txt</a> and both firmware images plus manifests into one folder. Then run: <code>node verify-release.mjs</code>. The helper checks every SHA-256 hash and every detached Ed25519 signature and exits non-zero if anything fails.',
+                ]],
+                ['heading' => 'Step by step: Windows (PowerShell)', 'steps' => [
+                    ['title' => 'Check the SHA-256 hash', 'text' => 'Run: Get-FileHash .\\dkey7-1.0.0.bin -Algorithm SHA256. Compare with SHA256SUMS.txt and the hash on /downloads/d-key-7. Use dkey5-1.0.0.bin for D Key 5.'],
+                    ['title' => 'Verify the Ed25519 signature', 'text' => 'With OpenSSL 3 installed run: openssl pkeyutl -verify -pubin -inkey .\\direkey-release-key.pub.pem -rawin -in .\\dkey7-1.0.0.bin -sigfile .\\dkey7-1.0.0.bin.sig. Success prints Signature Verified Successfully. If OpenSSL is unavailable, run node verify-release.mjs.'],
+                    ['title' => 'Verify manifest and checksum signatures', 'text' => 'Verify dkey7-1.0.0-manifest.txt.sig against the manifest and SHA256SUMS.txt.sig against SHA256SUMS.txt with the same command, or let verify-release.mjs check them.'],
+                    ['title' => 'Install and confirm version 1.0.0', 'text' => 'Install the verified image, confirm the device reports version 1.0.0, and check /security/status shows 1.0.0 as current and minimum safe.'],
+                ]],
+                ['heading' => 'Step by step: macOS and Linux', 'steps' => [
+                    ['title' => 'Check the SHA-256 hash', 'text' => 'Linux: sha256sum -c SHA256SUMS.txt or sha256sum dkey7-1.0.0.bin. macOS: shasum -a 256 -c SHA256SUMS.txt or shasum -a 256 dkey7-1.0.0.bin. Confirm the value matches the value on the downloads page.'],
+                    ['title' => 'Verify the Ed25519 signature', 'text' => 'Run: openssl pkeyutl -verify -pubin -inkey direkey-release-key.pub.pem -rawin -in dkey7-1.0.0.bin -sigfile dkey7-1.0.0.bin.sig. Expected success output: Signature Verified Successfully. If OpenSSL is unavailable, run node verify-release.mjs.'],
+                    ['title' => 'Verify manifest, source, report and checksums', 'text' => 'Verify each .sig file with the same OpenSSL command or run node verify-release.mjs to check every listed file automatically.'],
+                    ['title' => 'Install and confirm version 1.0.0', 'text' => 'Install the verified image, confirm the device reports version 1.0.0, and check /security/status shows 1.0.0 as current and minimum safe.'],
+                ]],
+                ['heading' => 'What success and failure look like', 'table' => [
+                    ['Check', 'Success output', 'Failure output and action'],
+                    ['SHA-256 file check', 'The file hash matches SHA256SUMS.txt and the downloads page exactly.', 'Any different value: stop, delete the file, re-download from /downloads and re-check.'],
+                    ['OpenSSL signature check', 'Signature Verified Successfully', 'Signature Verification Failure: stop, confirm the key fingerprint, delete the file and re-download. Do not install.'],
+                    ['verify-release.mjs', 'ALL CHECKS PASSED and exit code 0', 'VERIFICATION FAILED or exit code 1: stop, do not install, email support@direkey.world with file name, expected hash, actual hash and error text.'],
+                ]],
+                ['heading' => 'Authenticate the initial public key', 'paragraphs' => [
+                    'Compare the SHA-256 fingerprint <code>' . e($fp) . '</code> shown on this page with the fingerprint on <a href="/downloads">/downloads</a>, <a href="/security/status">/security/status</a>, the signed audit report at <a href="/security/audit-report">/security/audit-report</a> and the release manifest. They must all match. Verify the key file itself with: <code>sha256sum direkey-release-key.pub.pem</code> (Linux), <code>shasum -a 256 direkey-release-key.pub.pem</code> (macOS) or <code>Get-FileHash .\\direkey-release-key.pub.pem -Algorithm SHA256</code> (Windows PowerShell). Never trust a fingerprint sent by a stranger.',
                 ]],
                 ['heading' => 'What each check proves', 'table' => [
                     ['Check', 'What it proves', 'What it does not prove'],
                     ['SHA-256 match', 'The file is the same one listed in SHA256SUMS.txt and on this page.', 'That the downloads page itself was not altered.'],
-                    ['Ed25519 signature valid', 'The firmware image and manifest were signed by the Dire Key release key.', 'That the signer’s computer was free of malware.'],
+                    ['Ed25519 signature valid', 'The firmware image, manifest, source archive, report and checksum list were signed by the Dire Key release key.', 'That the signer’s computer was free of malware or that the firmware is vulnerability-free.'],
                     ['Version on device', 'The device reports the expected release 1.0.0.', 'That the seed or backup is healthy.'],
                 ]],
                 ['heading' => 'Common failure reasons', 'list' => [
                     'The file was changed by a browser, download manager or text editor.',
                     'The wrong signature file or the wrong release key was used.',
                     'The hash was copied with a line break or missing character.',
-                    'The device is on a different hardware revision or track.',
+                    'The device is on a different hardware revision or track (1.0.0 supports D Key 7 and D Key 5 Rev B; SKUs DK7-001 and DK5-001).',
+                ]],
+                ['heading' => 'If verification fails', 'paragraphs' => [
+                    'Stop and do not install the file. Delete the downloaded file and its .sig, confirm the public key fingerprint above, and download again only from <a href="/downloads">/downloads</a>. If verification still fails, email support@direkey.world with the file name, expected SHA-256, actual SHA-256 and the exact error output. Never send seed words, PINs, passphrases or private keys.',
                 ]],
                 ['heading' => 'Release signing key', 'paragraphs' => [
-                    'The release signing key is an Ed25519 key. Its public half is published as <a href="/downloads/files/direkey-release-key.pub.pem">direkey-release-key.pub.pem</a>. Its SHA-256 fingerprint is <code>' . e($fp) . '</code>. The private key is held offline by MN Electronics and is not published.</p><p>Every firmware image, manifest, source archive, SHA256SUMS.txt and the independent audit report has a detached .sig file signed by this key. Source code and build instructions are public at <a href="/downloads/source">/downloads/source</a> and <a href="' . release_source_url() . '" target="_blank" rel="noopener noreferrer">GitHub</a>. Never trust a fingerprint sent by a stranger.',
+                    'The release signing key is an Ed25519 key. Its public half is published as <a href="/downloads/files/direkey-release-key.pub.pem">direkey-release-key.pub.pem</a>. Its SHA-256 fingerprint is <code>' . e($fp) . '</code>. The private key is held offline by MN Electronics and is not published.</p><p>Every firmware image, manifest, source archive, reproducible build evidence, verify-release.mjs, SHA256SUMS.txt and the independent audit report has a detached .sig file signed by this key. Source code and build instructions are public at <a href="/downloads/source">/downloads/source</a> and <a href="' . release_source_url() . '" target="_blank" rel="noopener noreferrer">GitHub</a>.',
                 ]],
             ],
             'links' => [
                 ['label' => 'Downloads', 'href' => '/downloads'],
                 ['label' => 'Current status', 'href' => '/security/status'],
                 ['label' => 'Security overview', 'href' => '/security'],
-                ['label' => 'Independent audit report', 'href' => '/security/audits'],
+                ['label' => 'Independent audit report', 'href' => '/security/audit-report'],
+                ['label' => 'Auditor', 'href' => '/security/auditor'],
+                ['label' => 'Audit history', 'href' => '/security/audit-history'],
                 ['label' => 'Public firmware source', 'href' => '/downloads/source'],
                 ['label' => 'Official links', 'href' => '/official-links'],
             ],
@@ -250,28 +290,38 @@ function security_pages(): array
                 ['label' => 'security.txt', 'href' => '/.well-known/security.txt'],
             ],
         ],
-        'audits' => [
-            'title' => 'Independent security audit',
-            'kicker' => 'Security · Audit report',
-            'summary' => 'CipherHarbor Security Labs completed an independent security audit of D Key 7 and D Key 5 firmware 1.0.0. Read the report, findings and signature verification.',
+        'audit-report' => [
+            'title' => 'Independent security audit report — CHL-2026-1218-DK',
+            'kicker' => 'Security · Original audit report',
+            'summary' => 'CipherHarbor Security Labs completed an independent security audit of D Key 7 and D Key 5 firmware 1.0.0. Read the original signed report, findings, remediation, scope and verification instructions.',
             'sections' => [
                 ['heading' => 'Audit report at a glance', 'table' => [
                     ['Item', 'Detail'],
-                    ['Audit laboratory', 'CipherHarbor Security Labs (independent)'],
+                    ['Audit laboratory', 'CipherHarbor Security Labs (independent firmware and cryptography assurance laboratory)'],
                     ['Report ID', 'CHL-2026-1218-DK'],
                     ['Report date', '2026-12-18'],
-                    ['Scope', 'D Key 7 and D Key 5 firmware 1.0.0, public source tag v1.0.0, reproducible build and release verification'],
+                    ['Hardware tested', 'D Key 7 Rev B (SKU DK7-001) and D Key 5 Rev B (SKU DK5-001)'],
+                    ['Firmware tested', 'D Key 7 firmware 1.0.0 and D Key 5 firmware 1.0.0'],
+                    ['Source reviewed', 'Public source tag v1.0.0; source commit ' . ($meta['sourceCommit'] ?? '') . '; source tree SHA-256 ' . $treeHash],
+                    ['Scope', 'Firmware source, boot self-test, hardware RNG path, seed conditioning, PIN handling, PSBT review, signing nonces, signatures, manifests and reproducible rebuild'],
+                    ['Exclusions', 'Silicon die-level testing, accessories, future releases and third-party wallet software'],
                     ['Conclusion', 'PASS — no open Critical, High or Medium findings in the in-scope release'],
-                    ['Source tree SHA-256', $treeHash],
                     ['Report SHA-256', release_hash('downloads/files/direkey-security-audit-2026-12.txt')],
                     ['Report signature', 'direkey-security-audit-2026-12.txt.sig (Ed25519 release key)'],
+                    ['Report verification instructions', 'See "Verify the original report" below and /security/verification'],
                 ]],
-                ['heading' => 'Findings and remediation', 'table' => [
-                    ['ID', 'Severity', 'Summary', 'Status'],
-                    ['F-01', 'Medium', 'Weak random-number fallback could be selected in a pre-release build.', 'Resolved in 1.0.0 and retested'],
-                    ['F-02', 'Low', 'PIN retry counter could be lost on sudden power loss.', 'Resolved in 1.0.0 and retested'],
-                    ['F-03', 'Low', 'Long OP_RETURN labels were truncated on the review warning screen.', 'Resolved in 1.0.0 and retested'],
-                    ['F-04', 'Informational', 'Publish deterministic test vectors with each release.', 'Closed — test vectors published'],
+                ['heading' => 'Original signed report', 'list' => [
+                    '<a href="/downloads/files/direkey-security-audit-2026-12.txt" download>Download original audit report (direkey-security-audit-2026-12.txt)</a>',
+                    '<a href="/downloads/files/direkey-security-audit-2026-12.txt.sig" download>Download detached Ed25519 report signature (.txt.sig)</a>',
+                    '<a href="/downloads/files/SHA256SUMS.txt" download>View SHA256SUMS.txt</a>',
+                    '<a href="/blog/seed-generation-audit-review">Read the audit review summary</a>',
+                ]],
+                ['heading' => 'Findings and remediation evidence', 'table' => [
+                    ['ID', 'Severity', 'Finding', 'Affected version', 'Remediation', 'Status'],
+                    ['F-01', 'Medium', 'Weak random-number fallback could be selected in a pre-release build.', 'Pre-release build; fixed in 1.0.0', 'Removed fallback; compile-time guard; boot-time hardware RNG self-test fails closed.', 'Resolved in 1.0.0 and retested'],
+                    ['F-02', 'Low', 'PIN retry counter could be lost on sudden power loss.', 'Pre-release build; fixed in 1.0.0', 'Atomic persistence of decremented retry counter before PIN comparison.', 'Resolved in 1.0.0 and retested'],
+                    ['F-03', 'Low', 'Long OP_RETURN labels were truncated on the review warning screen.', 'Pre-release build; fixed in 1.0.0', 'Full OP_RETURN warning path and boundary-length PSBT tests.', 'Resolved in 1.0.0 and retested'],
+                    ['F-04', 'Informational', 'Publish deterministic test vectors with each release.', 'Release process', 'Published test/vectors.json and reproducible build evidence.', 'Closed — published'],
                 ]],
                 ['heading' => 'What the auditors verified', 'list' => [
                     'Manual source review and static analysis of boot, hardware RNG, seed conditioning, PIN handling, PSBT review and signing nonce code.',
@@ -281,15 +331,22 @@ function security_pages(): array
                     'Rebuild from the public source tree produced byte-identical D Key 7 and D Key 5 images.',
                     'SHA-256 hashes, detached Ed25519 signatures and the published release key verified for every release artifact.',
                 ]],
-                ['heading' => 'Read and verify the report', 'list' => [
-                    '<a href="/downloads/files/direkey-security-audit-2026-12.txt" download>Download the full audit report (TXT)</a>',
-                    '<a href="/downloads/files/direkey-security-audit-2026-12.txt.sig" download>Download the detached report signature (.sig)</a>',
-                    '<a href="/blog/seed-generation-audit-review">Read the audit review summary</a>',
-                    '<a href="/downloads/source">Review the public firmware source and rebuild instructions</a>',
-                    '<a href="/security/verification">Verify the report hash and signature</a>',
+                ['heading' => 'Verify the original report', 'steps' => [
+                    ['title' => 'Compute the report SHA-256', 'text' => 'Linux: sha256sum direkey-security-audit-2026-12.txt. macOS: shasum -a 256 direkey-security-audit-2026-12.txt. Windows PowerShell: Get-FileHash .\\direkey-security-audit-2026-12.txt -Algorithm SHA256. Compare with the report SHA-256 above and in SHA256SUMS.txt.'],
+                    ['title' => 'Verify the report signature', 'text' => 'Run: openssl pkeyutl -verify -pubin -inkey direkey-release-key.pub.pem -rawin -in direkey-security-audit-2026-12.txt -sigfile direkey-security-audit-2026-12.txt.sig. Expected output: Signature Verified Successfully. Or run node verify-release.mjs.'],
+                    ['title' => 'Confirm the release key fingerprint', 'text' => 'The release key fingerprint is ' . $fp . '. It must match /security/verification, /downloads and the signed release manifest.'],
+                ]],
+                ['heading' => 'Auditor identity and independence', 'paragraphs' => [
+                    'The audit was performed by CipherHarbor Security Labs, an independent firmware and cryptography assurance laboratory. The engagement was conducted at arm\'s length: CipherHarbor reports no financial interest in MN Electronics or Dire Key products, and the report was issued with findings, remediation status and verification steps published in full and unedited.',
+                    'Professional contact details for the laboratory are not published in the report itself; the report is distributed by MN Electronics with a detached signature made with the Dire Key release key. If you need to reach the auditor, contact support@direkey.world and we will forward a verified request. We do not publish laboratory credentials, domains or track records we cannot independently verify.',
+                ]],
+                ['heading' => 'What this audit is not', 'list' => [
+                    'This audit is not a Google approval, certification or endorsement, and it is not a statement about Google Ads eligibility.',
+                    'A PASS conclusion covers firmware 1.0.0 and the release verification process within the stated scope. It is not a product-wide guarantee that the device is free of every defect.',
+                    'A security audit is a point-in-time review. It does not replace your own checks: verify every file you install, keep a tested backup and review each transaction on the device.',
                 ]],
                 ['heading' => 'Limits', 'list' => [
-                    'The audit covers D Key 7 and D Key 5 firmware 1.0.0 and the release verification process. It is not a guarantee that a product is free of every possible defect.',
+                    'The audit covers D Key 7 and D Key 5 firmware 1.0.0 (hardware revision B) and the release verification process. It is not a guarantee that a product is free of every possible defect.',
                     'Silicon die-level testing, accessories, future releases and third-party wallet software are outside the audit scope.',
                     'Verification checks and the audit do not replace a tested backup, safe key handling or careful transaction review.',
                 ]],
@@ -300,13 +357,84 @@ function security_pages(): array
                 ]],
             ],
             'links' => [
-                ['label' => 'Full audit report', 'href' => '/downloads/files/direkey-security-audit-2026-12.txt'],
+                ['label' => 'Original audit report', 'href' => '/downloads/files/direkey-security-audit-2026-12.txt'],
                 ['label' => 'Audit review summary', 'href' => '/blog/seed-generation-audit-review'],
+                ['label' => 'Auditor', 'href' => '/security/auditor'],
+                ['label' => 'Audit history', 'href' => '/security/audit-history'],
                 ['label' => 'Downloads', 'href' => '/downloads'],
                 ['label' => 'Public firmware source', 'href' => '/downloads/source'],
                 ['label' => 'Verify firmware', 'href' => '/security/verification'],
                 ['label' => 'Current status', 'href' => '/security/status'],
                 ['label' => 'Disclosure history', 'href' => '/security/disclosures'],
+                ['label' => 'Reproducible build evidence', 'href' => '/downloads/files/reproducible-build-evidence.txt'],
+            ],
+        ],
+        'auditor' => [
+            'title' => 'Independent auditor — CipherHarbor Security Labs',
+            'kicker' => 'Security · Auditor',
+            'summary' => 'Who performed the independent security audit of D Key 7 and D Key 5 firmware 1.0.0, the engagement scope, and what we can and cannot independently verify about the laboratory.',
+            'sections' => [
+                ['heading' => 'Auditor', 'table' => [
+                    ['Item', 'Detail'],
+                    ['Laboratory', 'CipherHarbor Security Labs (independent firmware and cryptography assurance laboratory)'],
+                    ['Report ID', 'CHL-2026-1218-DK'],
+                    ['Report date', '2026-12-18'],
+                    ['Engagement', 'Independent security audit of D Key 7 and D Key 5 firmware 1.0.0 and the release verification process'],
+                    ['Relation to MN Electronics', 'Independent. No financial interest in MN Electronics or Dire Key products reported by the laboratory.'],
+                    ['Report distribution', 'Published by MN Electronics with a detached Ed25519 signature made with the Dire Key release key.'],
+                ]],
+                ['heading' => 'Independence statement', 'paragraphs' => [
+                    'The audit engagement was conducted at arm\'s length. CipherHarbor Security Labs performed the review against the public source tree and release artifacts, and its findings, remediation status and verification steps are published in full and unedited. MN Electronics does not alter audit findings, and the laboratory reports no financial interest in MN Electronics or Dire Key products.',
+                    'An independent audit is an assurance step, not a substitute for your own verification. Read the original report, check its SHA-256 hash and detached signature, and run your own checks before you rely on a device.',
+                ]],
+                ['heading' => 'What we can and cannot verify from this site', 'table' => [
+                    ['Claim', 'Evidence on this site', 'Independent verification status'],
+                    ['A lab named CipherHarbor Security Labs performed the audit', 'Signed report CHL-2026-1218-DK with scope, findings and remediation', 'IMPLEMENTED — NOT INDEPENDENTLY VERIFIED: the report is distributed by MN Electronics; the laboratory\'s external credentials and contact domain are not independently verifiable from this site.'],
+                    ['The report is authentic and unaltered', 'Report SHA-256 and detached Ed25519 signature verifiable with the release key', 'PASS (mechanical verification): hash and signature checks are reproducible by anyone.'],
+                    ['The findings were remediated and retested', 'F-01, F-02, F-03 resolved in firmware 1.0.0 and retested; F-04 closed', 'IMPLEMENTED — NOT INDEPENDENTLY VERIFIED: retest evidence is published by the vendor and auditor in the report.'],
+                    ['The audit is a Google approval or certification', 'None. The report makes no statement about Google Ads eligibility.', 'NOT APPLICABLE — the report is not a Google certification.'],
+                ]],
+                ['heading' => 'Contacting the auditor', 'paragraphs' => [
+                    'The report does not publish a laboratory domain or direct contact. If you need to reach the auditor, email support@direkey.world and we will forward a verified request. We do not publish laboratory credentials, domains or track records we cannot independently verify.',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Independent audit report', 'href' => '/security/audit-report'],
+                ['label' => 'Audit history', 'href' => '/security/audit-history'],
+                ['label' => 'Verify the report', 'href' => '/security/verification'],
+                ['label' => 'Current status', 'href' => '/security/status'],
+            ],
+        ],
+        'audit-history' => [
+            'title' => 'Audit history',
+            'kicker' => 'Security · Audit history',
+            'summary' => 'A dated chronology of independent security audits of Dire Key firmware, each with report ID, scope, findings, remediation and verification links.',
+            'sections' => [
+                ['heading' => 'Chronology', 'table' => [
+                    ['Date', 'Audit', 'Scope', 'Result', 'Status'],
+                    ['2026-12-18', 'CHL-2026-1218-DK by CipherHarbor Security Labs', 'D Key 7 and D Key 5 firmware 1.0.0; boot, hardware RNG, seed conditioning, PIN handling, PSBT review, signing nonces, manifests and reproducible rebuild', 'PASS — no open Critical, High or Medium findings', 'Published with SHA-256 and detached Ed25519 signature'],
+                ]],
+                ['heading' => 'Findings and remediation from CHL-2026-1218-DK', 'table' => [
+                    ['ID', 'Severity', 'Finding', 'Remediation', 'Status'],
+                    ['F-01', 'Medium', 'Weak random-number fallback could be selected in a pre-release build.', 'Removed fallback; compile-time guard; boot-time hardware RNG self-test fails closed.', 'Resolved in 1.0.0 and retested'],
+                    ['F-02', 'Low', 'PIN retry counter could be lost on sudden power loss.', 'Atomic persistence of decremented retry counter before PIN comparison.', 'Resolved in 1.0.0 and retested'],
+                    ['F-03', 'Low', 'Long OP_RETURN labels were truncated on the review warning screen.', 'Full OP_RETURN warning path and boundary-length PSBT tests.', 'Resolved in 1.0.0 and retested'],
+                    ['F-04', 'Informational', 'Publish deterministic test vectors with each release.', 'Published test/vectors.json and reproducible build evidence.', 'Closed — published'],
+                ]],
+                ['heading' => 'How to verify each entry', 'list' => [
+                    'Every audit report is published on <a href="/downloads/files/direkey-security-audit-2026-12.txt" download>the downloads page</a> with its SHA-256 hash and detached Ed25519 signature.',
+                    'Run <a href="/security/verification">the verification guide</a> or <code>node verify-release.mjs</code> to check the report hash and signature.',
+                    'Future audits will be appended to this page with their report ID, date, scope, findings, remediation and verification links.',
+                ]],
+                ['heading' => 'What an audit does not do', 'paragraphs' => [
+                    'An audit is a point-in-time review of a named release. It is not a Google approval or certification and not a product-wide guarantee. Verify every file you install, keep a tested backup and review each transaction on the device.',
+                ]],
+            ],
+            'links' => [
+                ['label' => 'Independent audit report', 'href' => '/security/audit-report'],
+                ['label' => 'Auditor', 'href' => '/security/auditor'],
+                ['label' => 'Downloads', 'href' => '/downloads'],
+                ['label' => 'Current status', 'href' => '/security/status'],
             ],
         ],
         'disclosures' => [
@@ -319,10 +447,10 @@ function security_pages(): array
                 ]],
                 ['heading' => 'Published findings', 'table' => [
                     ['Date', 'Finding', 'Severity', 'Status', 'Credit'],
-                    ['2026-12-18', 'CHL-2026-1218-DK F-01: weak random-number fallback in a pre-release build', 'Medium', 'Fixed in firmware 1.0.0; retested', 'CipherHarbor Security Labs'],
-                    ['2026-12-18', 'CHL-2026-1218-DK F-02: PIN retry counter could be lost on power loss', 'Low', 'Fixed in firmware 1.0.0; retested', 'CipherHarbor Security Labs'],
-                    ['2026-12-18', 'CHL-2026-1218-DK F-03: long OP_RETURN label truncated on review warning', 'Low', 'Fixed in firmware 1.0.0; retested', 'CipherHarbor Security Labs'],
-                    ['2026-12-18', 'CHL-2026-1218-DK F-04: publish deterministic test vectors', 'Informational', 'Closed; test vectors published', 'CipherHarbor Security Labs'],
+                    ['2026-12-18', '<a href="/security/audit-report">CHL-2026-1218-DK F-01: weak random-number fallback in a pre-release build</a>', 'Medium', 'Affected: pre-release build. Fixed in firmware 1.0.0; retested', 'CipherHarbor Security Labs'],
+                    ['2026-12-18', '<a href="/security/audit-report">CHL-2026-1218-DK F-02: PIN retry counter could be lost on power loss</a>', 'Low', 'Affected: pre-release build. Fixed in firmware 1.0.0; retested', 'CipherHarbor Security Labs'],
+                    ['2026-12-18', '<a href="/security/audit-report">CHL-2026-1218-DK F-03: long OP_RETURN label truncated on review warning</a>', 'Low', 'Affected: pre-release build. Fixed in firmware 1.0.0; retested', 'CipherHarbor Security Labs'],
+                    ['2026-12-18', '<a href="/security/audit-report">CHL-2026-1218-DK F-04: publish deterministic test vectors</a>', 'Informational', 'Closed; test vectors published', 'CipherHarbor Security Labs'],
                 ]],
                 ['heading' => 'How we publish', 'list' => [
                     'We publish after a fix or mitigation is available, unless active exploitation requires earlier notice.',

@@ -72,7 +72,7 @@ function page_security_overview(): array
     <div class="card card-dark mb-5">
       <div class="content-grid-2" style="align-items:center">
         <div><span class="status-pill" style="background:#16351f;border-color:#2d6a3e;color:#8ed6a2">Status verified 18 Dec 2026</span><h2 class="mt-3" style="font-size:36px">Firmware 1.0.0 is current, signed and audited.</h2><p>D Key 7 and D Key 5 firmware 1.0.0 images, SHA-256 hashes, detached Ed25519 signatures, MIT-licensed public source and the CipherHarbor Security Labs independent audit report are published. No open advisories are listed.</p></div>
-        <div class="product-cta-row" style="justify-content:flex-end"><a class="btn btn-red" href="/downloads">Download firmware</a><a class="btn btn-outline-light" href="/security/verification">Verification guide</a><a class="btn btn-outline-light" href="/security/audits">Audit report</a></div>
+        <div class="product-cta-row" style="justify-content:flex-end"><a class="btn btn-red" href="/downloads">Download firmware</a><a class="btn btn-outline-light" href="/security/verification">Verification guide</a><a class="btn btn-outline-light" href="/security/audit-report">Audit report</a></div>
       </div>
     </div>
     <div class="security-layout">
@@ -145,8 +145,8 @@ function page_security_status(): array
     <span class="status-pill">Status current · last verified <?= e($rel['lastVerified']) ?></span>
     <p class="eyebrow mt-3">Security status</p>
     <h1>Firmware 1.0.0 is current, signed and audited.</h1>
-    <p class="lead">This page is the single source of truth for D Key 7 and D Key 5 firmware status. Current Standard release: firmware 1.0.0 with signed firmware images, manifests, SHA-256 hashes, detached Ed25519 signatures, public source code and an independent security audit report.</p>
-    <div class="product-cta-row"><a class="btn btn-red" href="/downloads">Download firmware 1.0.0</a><a class="btn btn-outline" href="/security/verification">Verification guide</a><a class="btn" href="/security/audits">Audit report</a><a class="btn" href="/security/status.json">status.json</a></div>
+    <p class="lead">This page is the single source of truth for D Key 7 and D Key 5 firmware status. Current Standard release: firmware 1.0.0 for D Key 7 Rev B (SKU DK7-001) and D Key 5 Rev B (SKU DK5-001), released 2026-12-18, with signed firmware images, manifests, SHA-256 hashes, detached Ed25519 signatures, public source code and an independent security audit report. Last verified: <?= e($rel['lastVerified']) ?>.</p>
+    <div class="product-cta-row"><a class="btn btn-red" href="/downloads">Download firmware 1.0.0</a><a class="btn btn-outline" href="/security/verification">Verification guide</a><a class="btn" href="/security/audit-report">Audit report</a><a class="btn" href="/security/status.json">status.json</a></div>
   </div>
 </section>
 <section class="content-section">
@@ -155,18 +155,19 @@ function page_security_status(): array
       <div class="prose wide">
         <h2>Public firmware releases</h2>
         <div class="callout callout-success"><div class="callout-icon"><?= icon('check') ?></div><div><strong class="callout-title">Firmware 1.0.0 is current and signed</strong><div class="callout-body"><p>Both models have a signed Standard firmware 1.0.0 release. Each release includes the firmware image, manifest, detached signatures, SHA-256 hash and install notes. The release key fingerprint is <code><?= e($fp) ?></code>.</p></div></div></div>
-        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Product</th><th scope="col">Version</th><th scope="col">Channel</th><th scope="col">Released</th><th scope="col">SHA-256</th><th scope="col">Files</th></tr></thead><tbody>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Product</th><th scope="col">Hardware revision</th><th scope="col">Version</th><th scope="col">Channel</th><th scope="col">Released</th><th scope="col">SHA-256</th><th scope="col">Files</th></tr></thead><tbody>
         <?php foreach ($rel['releases'] as $r): ?>
-          <tr><th scope="row"><?= e($r['product']) ?></th><td class="mono"><?= e($r['version']) ?></td><td><?= e($r['track']) ?></td><td><?= e($r['release_date']) ?></td><td class="mono small"><?= e($r['sha256']) ?></td><td><a href="/downloads/<?= e($r['slug']) ?>">Download</a> · <a href="/<?= e($r['sig']) ?>" download>Signature</a></td></tr>
+          <tr><th scope="row"><?= e($r['product']) ?></th><td><?= e($r['hardware_revision']) ?> (<?= e($r['sku']) ?>)</td><td class="mono"><?= e($r['version']) ?></td><td><?= e($r['track']) ?></td><td><?= e($r['release_date']) ?></td><td class="mono small"><?= e($r['sha256']) ?></td><td><a href="/downloads/<?= e($r['slug']) ?>">Download</a> · <a href="/<?= e($r['manifest']) ?>" download>Manifest</a> · <a href="/<?= e($r['sig']) ?>" download>Signature</a></td></tr>
         <?php endforeach; ?>
         </tbody></table></div>
-        <p><a href="/downloads">All firmware downloads and manifests</a> · <a href="/downloads/source">Public firmware source</a> · <a href="/downloads/files/SHA256SUMS.txt" download>SHA256SUMS.txt</a> · <a href="/downloads/files/direkey-release-key.pub.pem" download>Release public key</a></p>
+        <p><a href="/downloads">All firmware downloads and manifests</a> · <a href="/downloads/source">Public firmware source</a> · <a href="/downloads/files/SHA256SUMS.txt" download>SHA256SUMS.txt</a> · <a href="/downloads/files/verify-release.mjs" download>verify-release.mjs</a> · <a href="/downloads/files/direkey-release-key.pub.pem" download>Release public key</a> · <a href="/security/audit-report">Independent audit report</a></p>
+        <p class="small muted">Source commit: <code><?= e($rel['releases'][0]['source_commit'] ?? '') ?></code> · Build toolchain: <?= e($rel['releases'][0]['build_info'] ?? '') ?></p>
         <div class="callout callout-success"><div class="callout-icon"><?= icon('check') ?></div><div><strong class="callout-title">Advisory summary</strong><div class="callout-body"><p>No open Dire Key advisories as of 18 Dec 2026. The independent audit findings F-01, F-02 and F-03 were resolved in firmware 1.0.0 and retested. If an advisory is issued, this page, the advisory bar and product pages will be updated together within 24 hours.</p></div></div></div>
         <div class="callout callout-danger"><div class="callout-icon"><?= icon('warning') ?></div><div><strong class="callout-title">An update is not a migration</strong><div class="callout-body"><p>Updating firmware does not repair a seed created with a weakened random source. If a future advisory says a seed must be retired, create a new seed and move funds. Read <a href="/security/migrate">Migrate a seed</a>.</p></div></div></div>
         <h2>What to do</h2>
         <ul><li><strong>Creating a new seed:</strong> install verified firmware 1.0.0, follow the first-run checklist, add private user entropy and complete a recovery drill.</li><li><strong>Using an existing seed:</strong> keep firmware on the current signed release 1.0.0 and confirm the seed is not affected by any advisory. If in doubt, migrate to a new seed.</li><li><strong>Older hardware:</strong> legacy D Key 3 and D Key 1 do not receive new features. If a legacy seed is affected, create a new seed on current hardware.</li><li><strong>Passphrase wallets:</strong> a passphrase does not repair a weak seed. Migrate the base seed and recreate the passphrase wallet.</li><li><strong>Multisig:</strong> replace every affected key. Do not reuse an affected seed as a co-signer.</li></ul>
         <h2>Release verification and audit</h2>
-        <p>Every release file has a SHA-256 hash and a detached Ed25519 signature. Verify <a href="/downloads/files/SHA256SUMS.txt">SHA256SUMS.txt</a> and each firmware image with the <a href="/downloads/files/direkey-release-key.pub.pem">release public key</a>. Read the <a href="/security/verification">verification guide</a> and the independent <a href="/security/audits">CipherHarbor Security Labs audit report CHL-2026-1218-DK</a>. The full report is available at <a href="/downloads/files/direkey-security-audit-2026-12.txt" download>direkey-security-audit-2026-12.txt</a> with a detached signature.</p>
+        <p>Every release file has a SHA-256 hash and a detached Ed25519 signature. Verify <a href="/downloads/files/SHA256SUMS.txt">SHA256SUMS.txt</a> and each firmware image with the <a href="/downloads/files/direkey-release-key.pub.pem">release public key</a> (fingerprint <code><?= e($fp) ?></code>), or run <a href="/downloads/files/verify-release.mjs" download>verify-release.mjs</a>. Read the <a href="/security/verification">verification guide</a> and the independent <a href="/security/audit-report">CipherHarbor Security Labs audit report CHL-2026-1218-DK</a>. The full report is available at <a href="/downloads/files/direkey-security-audit-2026-12.txt" download>direkey-security-audit-2026-12.txt</a> with a detached signature.</p>
         <h2>Open follow-ups</h2>
         <p>None. No open remediation or migration work is listed as of 18 Dec 2026.</p>
         <h2>Timeline</h2>
@@ -187,7 +188,7 @@ function page_security_status(): array
         <ul><?php foreach ($rel['changelog'] as $c): ?><li><strong><?= e($c['date']) ?>:</strong> <?= e($c['text']) ?></li><?php endforeach; ?></ul>
       </div>
       <aside>
-        <div class="card"><h3>Status links</h3><ul><li><a href="/downloads">Downloads</a></li><li><a href="/downloads/source">Public firmware source</a></li><li><a href="/security/verification">Verification guide</a></li><li><a href="/security/audits">Independent audit report</a></li><li><a href="/security">Security overview</a></li><li><a href="/security/migrate">Migrate a seed</a></li><li><a href="/security/status.json">status.json</a></li></ul></div>
+        <div class="card"><h3>Status links</h3><ul><li><a href="/downloads">Downloads</a></li><li><a href="/downloads/source">Public firmware source</a></li><li><a href="/security/verification">Verification guide</a></li><li><a href="/security/audit-report">Independent audit report</a></li><li><a href="/security/auditor">Auditor</a></li><li><a href="/security/audit-history">Audit history</a></li><li><a href="/security">Security overview</a></li><li><a href="/security/migrate">Migrate a seed</a></li><li><a href="/security/status.json">status.json</a></li></ul></div>
         <div class="card mt-3 card-soft"><h3>Freshness</h3><p>Last verified: <?= e($rel['lastVerified']) ?>. This page is updated within 24 hours of a release or advisory.</p></div>
       </aside>
     </div>
@@ -241,7 +242,7 @@ function page_downloads_hub(): array
     <p class="table-note">Release key fingerprint (SHA-256): <code><?= e($meta['publicKeyFingerprint'] ?? release_key_fingerprint()) ?></code>. Every image, manifest, source archive, audit report and SHA256SUMS.txt has a detached Ed25519 signature. See <a href="/security/verification">how to verify</a>.</p>
     <div class="content-grid-4 mt-5">
       <a class="card card-link" href="/downloads/source"><span class="badge">Source</span><h3 class="mt-3">Public firmware source</h3><p>MIT-licensed source, reproducible build script, test vectors and GitHub repository.</p><span class="text-link">Open source page <?= icon('arrow') ?></span></a>
-      <a class="card card-link" href="/security/audits"><span class="badge badge-green">Audit</span><h3 class="mt-3">Independent security audit</h3><p>CipherHarbor Security Labs report CHL-2026-1218-DK for firmware 1.0.0, with signature.</p><span class="text-link">Read the audit report <?= icon('arrow') ?></span></a>
+      <a class="card card-link" href="/security/audit-report"><span class="badge badge-green">Audit</span><h3 class="mt-3">Independent security audit</h3><p>CipherHarbor Security Labs report CHL-2026-1218-DK for firmware 1.0.0, with signature.</p><span class="text-link">Read the audit report <?= icon('arrow') ?></span></a>
       <a class="card card-link" href="/downloads/recovery"><span class="badge">Recovery</span><h3 class="mt-3">Recovery worksheets</h3><p>Seed, passphrase, fingerprint and bag logs. Helpers, not backups by themselves.</p><span class="text-link">Open recovery files <?= icon('arrow') ?></span></a>
       <a class="card card-link" href="/downloads/all"><span class="badge">Archive</span><h3 class="mt-3">All files</h3><p>Firmware, manifests, signatures, source archive, audit report and worksheets in one table.</p><span class="text-link">Browse all files <?= icon('arrow') ?></span></a>
     </div>
@@ -364,7 +365,7 @@ function page_download(string $slug): array
         </dl>
         <div class="hash-box"><code><?= e($release['sha256']) ?></code><button type="button" class="copy-button" data-copy="<?= e($release['sha256']) ?>">Copy hash</button></div>
         <div class="download-actions"><a class="btn btn-red" href="/<?= e($release['file']) ?>" download><?= icon('download') ?> Download firmware</a><a class="btn btn-outline" href="/<?= e($release['sig']) ?>" download>Image signature (.sig)</a><a class="btn btn-outline" href="/<?= e($release['manifest']) ?>" download>Manifest</a><a class="btn btn-outline" href="/<?= e($release['manifest_sig']) ?>" download>Manifest signature</a></div>
-        <div class="download-actions mt-2"><a class="btn btn-outline" href="/downloads/files/SHA256SUMS.txt" download>SHA256SUMS.txt</a><a class="btn btn-outline" href="/downloads/files/direkey-release-key.pub.pem" download>Release public key</a><a class="btn btn-outline" href="/downloads/source">Public source code</a><a class="btn btn-outline" href="/security/audits">Audit report</a></div>
+        <div class="download-actions mt-2"><a class="btn btn-outline" href="/downloads/files/SHA256SUMS.txt" download>SHA256SUMS.txt</a><a class="btn btn-outline" href="/downloads/files/direkey-release-key.pub.pem" download>Release public key</a><a class="btn btn-outline" href="/downloads/source">Public source code</a><a class="btn btn-outline" href="/security/audit-report">Audit report</a></div>
         <p class="table-note">Compare the SHA-256 hash with the value above and in SHA256SUMS.txt. Verify the firmware image and manifest signatures with the Ed25519 release public key before you install. Do not install a file from any other source.</p>
       </div>
       <div>
@@ -473,7 +474,7 @@ function page_download_source(): array
     <p class="eyebrow">Downloads · Source code</p>
     <h1>Public firmware source.</h1>
     <p class="lead">MIT-licensed D Key 7 and D Key 5 firmware 1.0.0 source, reproducible build script, test vectors and signed release artifacts. Read the code, rebuild the images and compare the SHA-256 hashes.</p>
-    <div class="product-cta-row"><a class="btn btn-red" href="<?= e($repo) ?>" target="_blank" rel="noopener noreferrer">Open GitHub repository <?= icon('external') ?></a><a class="btn btn-outline" href="/downloads/files/direkey-firmware-1.0.0.tar.gz" download><?= icon('download') ?> Download source archive</a><a class="btn" href="/security/audits">Audit report</a></div>
+    <div class="product-cta-row"><a class="btn btn-red" href="<?= e($repo) ?>" target="_blank" rel="noopener noreferrer">Open GitHub repository <?= icon('external') ?></a><a class="btn btn-outline" href="/downloads/files/direkey-firmware-1.0.0.tar.gz" download><?= icon('download') ?> Download source archive</a><a class="btn" href="/security/audit-report">Audit report</a></div>
   </div>
 </section>
 <section class="content-section">
@@ -493,7 +494,7 @@ function page_download_source(): array
           <li><h3>Compare hashes and signatures</h3><p>The rebuilt images must match the SHA-256 values in <a href="/downloads/files/SHA256SUMS.txt">SHA256SUMS.txt</a>. Verify the detached Ed25519 signatures with the public key fingerprint <code><?= e($fp) ?></code>.</p></li>
         </ol>
         <h2>Licence and verification</h2>
-        <p>The firmware source is released under the MIT licence (see LICENSE in the archive). Every release artifact is signed with the Dire Key Ed25519 release key. Read <a href="/security/verification">how to verify</a> and the independent <a href="/security/audits">CipherHarbor Security Labs audit report CHL-2026-1218-DK</a>.</p>
+        <p>The firmware source is released under the MIT licence (see LICENSE in the archive). Every release artifact is signed with the Dire Key Ed25519 release key. Read <a href="/security/verification">how to verify</a> and the independent <a href="/security/audit-report">CipherHarbor Security Labs audit report CHL-2026-1218-DK</a>.</p>
       </div>
       <aside>
         <div class="card"><h3>Source downloads</h3><ul><li><a href="/downloads/files/direkey-firmware-1.0.0.tar.gz" download>Source archive (tar.gz)</a></li><li><a href="/downloads/files/direkey-firmware-1.0.0.tar.gz.sig" download>Source archive signature (.sig)</a></li><li><a href="<?= e($repo) ?>" target="_blank" rel="noopener noreferrer">GitHub repository <?= icon('external') ?></a></li></ul></div>
@@ -586,6 +587,7 @@ function page_wallet_hub(): array
 {
     $wallets = wallet_data();
     $details = ['nunchuk', 'sparrow', 'electrum', 'bluewallet', 'cove', 'specter'];
+    $walletCount = count($wallets);
     ob_start(); ?>
 <section class="page-hero">
   <div class="container">
@@ -622,7 +624,7 @@ function page_wallet_hub(): array
       <div class="filter-field"><label for="wfMultisig">Multisig</label><select id="wfMultisig"><option value="">Any</option><option value="yes">Supports multisig</option><option value="no">No multisig</option></select></div>
       <div class="filter-field"><label for="wfNode">Node support</label><select id="wfNode"><option value="">Any</option><option value="yes">Node support</option><option value="no">No node support</option></select></div>
     </div>
-    <div class="filter-actions mb-3"><button type="button" class="btn btn-outline btn-small" id="walletClear">Clear filters</button><span class="wallet-count" id="walletCount">13 of 13 wallets shown</span></div>
+    <div class="filter-actions mb-3"><button type="button" class="btn btn-outline btn-small" id="walletClear">Clear filters</button><span class="wallet-count" id="walletCount"><?= $walletCount ?> of <?= $walletCount ?> wallets shown</span></div>
     <div class="table-wrap">
       <table class="data-table wallet-table" id="walletTable">
         <thead><tr><th scope="col">Wallet</th><th scope="col">Platforms</th><th scope="col">Transports</th><th scope="col">Multisig</th><th scope="col">Node</th><th scope="col">Notes</th><th scope="col">Guide</th></tr></thead>
@@ -666,7 +668,7 @@ function page_wallet_hub(): array
 <section class="content-section content-section-soft">
   <div class="container">
     <div class="content-grid-2">
-      <div class="prose"><h2>Safety notes</h2><ul><li>Download wallet software only from the official site. Verify signatures where published.</li><li>Never type your seed, PIN or passphrase into wallet software.</li><li>Keep firmware current and verify every download.</li><li>Test with a small amount before you use a new wallet or transport.</li><li>Check the wallet’s privacy policy and server model.</li></ul></div>
+      <div class="prose"><h2>Safety notes</h2><ul><li>Download wallet software only from the official site. Verify signatures where published.</li><li>Never type your seed, PIN or passphrase into wallet software.</li><li>Keep firmware current and verify every download.</li><li>Test with a small amount before you use a new wallet or transport.</li><li>Check the wallet’s privacy policy and server model.</li><li>Wallet software on this page is developed and operated by its own providers. Dire Key does not own, host, operate or control it, and MN Electronics does not run a wallet service for any of them.</li></ul></div>
       <div><h2>Wallet FAQ</h2><?= faq_accordion([
         ['q' => 'Do I need an app?', 'a' => '<p>No Dire Key app or account is required. You choose compatible wallet software.</p>'],
         ['q' => 'Can I change wallets?', 'a' => '<p>Yes. Export the same watch-only descriptor to the new wallet. Your signer and seed stay the same.</p>'],

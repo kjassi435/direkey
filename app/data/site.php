@@ -102,7 +102,7 @@ function product_data(): array
             ],
             'box' => [
                 'in' => ['One D Key 7 device in a numbered tamper-evident bag', 'Quick-start card with the first-run checklist', 'Recovery worksheet and tamper-evident bag log', 'One AAA battery'],
-                'not' => ['MicroSD cards are not included', 'USB-C cable is not included', 'A metal backup plate is not included'],
+                'not' => ['MicroSD cards are sold separately', 'USB-C cable is sold separately', 'A metal backup plate is sold separately'],
             ],
             'faqs' => [
                 ['q' => 'Is D Key 7 battery powered?', 'a' => '<p>Yes. D Key 7 runs from one AAA battery or USB-C power. You can use it fully air-gapped with a battery and a MicroSD card.</p>'],
@@ -111,7 +111,7 @@ function product_data(): array
                 ['q' => 'Can I use D Key 7 with a phone?', 'a' => '<p>Yes, with a compatible wallet and QR or NFC. The keys stay on D Key 7.</p>'],
                 ['q' => 'Does D Key 7 support multisig?', 'a' => '<p>Yes. You can create and sign multisig wallets, export registration files and use co-signing policies. Test the recovery plan before you rely on it.</p>'],
                 ['q' => 'What is the difference between D Key 7 and D Key 5?', 'a' => '<p>D Key 7 adds a larger LCD, full keyboard, QR camera, dual MicroSD slots and AAA power. D Key 5 is smaller, with an OLED, numeric keypad, MicroSD, NFC and USB-C. Both use the same dual-secure-element foundation.</p>'],
-                ['q' => 'Are Secure Notes and Key Teleport available on D Key 5?', 'a' => '<p>No. Those two features are available on D Key 7 only. D Key 5 keeps the core signing, backup and seed tools.</p>'],
+                ['q' => 'Are Secure Notes and Key Teleport available on D Key 5?', 'a' => '<p>Those two features are part of D Key 7. D Key 5 focuses on the core signing, backup and seed tools.</p>'],
                 ['q' => 'How do I check that my device is genuine?', 'a' => '<p>Inspect the tamper-evident bag, match its number with the screen on first power-up, check the Genuine status before PIN entry, and verify the firmware version. Read the <a href="/security/verification">verification guide</a>.</p>'],
             ],
             'related' => ['d-plate', 'd-card', 'd-power'],
@@ -154,7 +154,6 @@ function product_data(): array
                 ['path' => 'NFC', 'best' => 'Short-range transfer with a compatible phone', 'limit' => 'NFC does not make the signer internet-connected. Confirm the amount and address on screen.'],
                 ['path' => 'USB-C', 'best' => 'Power and direct data transfer with a computer', 'limit' => 'Use a power-only cable or adapter when you do not want a data path.'],
                 ['path' => 'Virtual Disk', 'best' => 'Drag-and-drop PSBT files over USB', 'limit' => 'Treat mounted files as untrusted input. Verify before signing.'],
-                ['path' => 'QR', 'best' => 'Not available on D Key 5', 'limit' => 'Use D Key 7 if you need camera-based QR signing.'],
             ],
             'advanced' => [
                 ['name' => 'Trick PINs', 'text' => 'Duress PIN, Countdown to Brick, Brick Me PIN and Login Countdown add optional coercion responses.', 'models' => 'D Key 7 and D Key 5'],
@@ -162,8 +161,8 @@ function product_data(): array
                 ['name' => 'Multisig and co-signing', 'text' => 'Build multisig wallets and policy-enforced co-signing rules with spending limits and destination controls.', 'models' => 'D Key 7 and D Key 5'],
                 ['name' => 'Seed XOR and BIP-85', 'text' => 'Split a seed into shares or derive child seeds for separate wallets from one master backup.', 'models' => 'D Key 7 and D Key 5'],
                 ['name' => 'Seed Vault and Temporary Seed', 'text' => 'Recall multiple saved secrets without keeping them on a phone or daily computer.', 'models' => 'D Key 7 and D Key 5'],
-                ['name' => 'Secure Notes and Passwords', 'text' => 'Not available on D Key 5. Use D Key 7 for encrypted notes and passwords.', 'models' => 'D Key 7 only'],
-                ['name' => 'Key Teleport', 'text' => 'Not available on D Key 5. Use D Key 7 for QR and NFC device-to-device transfer.', 'models' => 'D Key 7 only'],
+                ['name' => 'Secure Notes and Passwords', 'text' => 'Encrypted notes and passwords in device settings, protected by the master seed key. A D Key 7 feature.', 'models' => 'D Key 7 only'],
+                ['name' => 'Key Teleport', 'text' => 'Device-to-device transfer of seeds and multisig files with QR and NFC. A D Key 7 feature.', 'models' => 'D Key 7 only'],
             ],
             'specs' => [
                 ['Display', 'High-contrast OLED'],
@@ -180,7 +179,7 @@ function product_data(): array
             ],
             'box' => [
                 'in' => ['One D Key 5 device in a numbered tamper-evident bag', 'Quick-start card with the first-run checklist', 'Recovery worksheet and tamper-evident bag log'],
-                'not' => ['MicroSD card is not included', 'USB-C cable is not included', 'A metal backup plate is not included'],
+                'not' => ['MicroSD card is sold separately', 'USB-C cable is sold separately', 'A metal backup plate is sold separately'],
             ],
             'faqs' => [
                 ['q' => 'Is D Key 5 powered by USB-C?', 'a' => '<p>Yes. D Key 5 runs from USB-C power. Use a power-only cable or adapter when you want an air-gapped setup.</p>'],
@@ -189,7 +188,7 @@ function product_data(): array
                 ['q' => 'Does D Key 5 support multisig?', 'a' => '<p>Yes. You can create and sign multisig wallets and use co-signing policies. Test the recovery plan before you rely on it.</p>'],
                 ['q' => 'What is Virtual Disk mode?', 'a' => '<p>D Key 5 can appear as a USB disk. You can drag PSBT files to and from it directly.</p>'],
                 ['q' => 'What is the difference between D Key 5 and D Key 7?', 'a' => '<p>D Key 5 is smaller and uses an OLED and numeric keypad. D Key 7 adds a 3.2-inch LCD, full keyboard, QR camera, dual MicroSD slots and AAA power.</p>'],
-                ['q' => 'Are Secure Notes and Key Teleport available on D Key 5?', 'a' => '<p>No. Those features are available on D Key 7 only. D Key 5 keeps the core signing, backup and seed tools.</p>'],
+                ['q' => 'Are Secure Notes and Key Teleport available on D Key 5?', 'a' => '<p>Those features are part of D Key 7. D Key 5 focuses on the core signing, backup and seed tools.</p>'],
                 ['q' => 'How do I check that my device is genuine?', 'a' => '<p>Inspect the tamper-evident bag, match its number with the screen on first power-up, check the Genuine status before PIN entry, and verify the firmware version. Read the <a href="/security/verification">verification guide</a>.</p>'],
             ],
             'related' => ['d-plate', 'd-card', 'd-power'],
@@ -370,39 +369,6 @@ function accessory_data(): array
                 ['q' => 'Can I back up D Tag?', 'a' => '<p>Yes. D Tag uses a 24-word BIP-39 seed that you write down yourself. Store it separately from the card and test recovery.</p>'],
             ],
             'related' => ['d-key-5', 'd-key-7', 'd-plate'],
-        ],
-        'd-stick' => [
-            'name' => 'D Stick',
-            'slug' => 'd-stick',
-            'image' => 'd-stick',
-            'kicker' => 'USB key device',
-            'tagline' => 'A USB key device with a clear seal.',
-            'summary' => 'A USB device that holds a Bitcoin key for offline storage and person-to-person transfer. Check the balance on any USB port. Breaking the seal changes control.',
-            'status' => 'Available',
-            'status_type' => 'green',
-            'shop_url' => shop_url('/p/d-stick'),
-            'use_case' => 'Use D Stick only for physical transfers where the holder controls the device. Load bitcoin, seal the cap and pass the device to the recipient. Once the seal is broken, anyone who handles the device may be able to move the funds.',
-            'compatibility' => 'Requires a USB port and a compatible setup to check the balance and unseal. Test the full handover flow with a small amount first. Keep long-term keys on D Key 7 or D Key 5.',
-            'specs' => [
-                ['Type', 'USB key device'],
-                ['Form', 'USB-A stick with clear cap and seal'],
-                ['Use', 'Offline key storage and person-to-person transfer'],
-                ['Balance check', 'Any USB port'],
-                ['Risk', 'Possession and unsealing change control'],
-                ['Status', 'Order requests at shop.direkey.world (United States)'],
-            ],
-            'box' => ['One D Stick USB key device with sealed cap', 'Quick-start card'],
-            'steps' => [
-                ['title' => 'Load a small amount', 'text' => 'Create a new wallet for D Stick and load only what you plan to hand over.'],
-                ['title' => 'Seal and hand over', 'text' => 'Close the clear cap and seal it. Hand the device to the receiver like cash.'],
-                ['title' => 'Check the balance', 'text' => 'The receiver can plug D Stick into any USB port to check the balance.'],
-                ['title' => 'Unseal to spend', 'text' => 'Breaking the seal changes control. After that, anyone who handles the device may be able to move the funds.'],
-            ],
-            'faqs' => [
-                ['q' => 'What happens when I unseal D Stick?', 'a' => '<p>Unsealing changes control. Once the seal is broken, anyone who handles the device may be able to move the funds. Treat a loaded device like cash.</p>'],
-                ['q' => 'Is D Stick a hardware wallet?', 'a' => '<p>It is a USB key device for offline storage and physical transfers, not a general-purpose signing device. Use D Key 7 or D Key 5 for long-term custody.</p>'],
-            ],
-            'related' => ['d-key-5', 'd-key-7', 'd-tag'],
         ],
     ];
     return $items;

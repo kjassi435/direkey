@@ -75,16 +75,16 @@
       "badge": "Flagship",
       "image": "assets/images/d-key-7.webp",
       "image_alt": "D Key 7 Bitcoin signing device",
-      "notes": "USB cable is not included. Ships in a numbered tamper-evident bag.",
+      "notes": "USB cable is sold separately. Ships in a numbered tamper-evident bag.",
       "includes": [
         "One D Key 7 device in a numbered tamper-evident bag",
         "Quick-start card with the first-run checklist",
         "Recovery worksheet and tamper-evident bag log"
       ],
       "not_included": [
-        "USB-C cable is not included",
-        "MicroSD card is not included",
-        "A metal backup plate is not included"
+        "USB-C cable is sold separately",
+        "MicroSD card is sold separately",
+        "A metal backup plate is sold separately"
       ]
     },
     {
@@ -159,16 +159,16 @@
       "badge": "Pocket",
       "image": "assets/images/d-key-5.webp",
       "image_alt": "D Key 5 Bitcoin signing device",
-      "notes": "USB cable is not included. Ships in a numbered tamper-evident bag.",
+      "notes": "USB cable is sold separately. Ships in a numbered tamper-evident bag.",
       "includes": [
         "One D Key 5 device in a numbered tamper-evident bag",
         "Quick-start card with the first-run checklist",
         "Recovery worksheet and tamper-evident bag log"
       ],
       "not_included": [
-        "MicroSD card is not included",
-        "USB-C cable is not included",
-        "A metal backup plate is not included"
+        "MicroSD card is sold separately",
+        "USB-C cable is sold separately",
+        "A metal backup plate is sold separately"
       ]
     },
     {
@@ -228,7 +228,7 @@
         "Recovery verification card"
       ],
       "not_included": [
-        "Punch or etching tools are not included"
+        "Punch or etching tools are sold separately"
       ]
     },
     {
@@ -277,13 +277,13 @@
       "badge": "Power",
       "image": "assets/images/d-power.webp",
       "image_alt": "D Power 9-volt battery to USB power adapter",
-      "notes": "A 9-volt battery is not included.",
+      "notes": "A 9-volt battery is sold separately.",
       "includes": [
         "One D Power adapter",
         "Quick-start card"
       ],
       "not_included": [
-        "9-volt battery is not included"
+        "9-volt battery is sold separately"
       ]
     },
     {
@@ -394,7 +394,7 @@
         "Quick-start card"
       ],
       "not_included": [
-        "USB power adapter is not included"
+        "USB power adapter is sold separately"
       ]
     },
     {
@@ -457,7 +457,7 @@
         "Recovery card and quick-start guide"
       ],
       "not_included": [
-        "A phone is not included"
+        "A phone is sold separately"
       ]
     }
   ]

@@ -47,7 +47,7 @@
           <li><a href="/downloads/source">Public source code</a></li>
           <li><a href="/security/status">Security status</a></li>
           <li><a href="/security/verification">Verify firmware</a></li>
-          <li><a href="/security/audits">Independent audit</a></li>
+          <li><a href="/security/audit-report">Independent audit</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/contact">Contact</a></li>

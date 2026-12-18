@@ -34,7 +34,7 @@ function search_records(): array
     $add('Page', 'Current security status', '/security/status', 'Current and minimum safe firmware releases.', 'status release 1.0.0 advisory migration firmware signed hash signature');
     $add('Page', 'Downloads', '/downloads', 'Signed firmware 1.0.0 images, manifests, SHA-256 hashes, signatures and source.', 'downloads firmware 1.0.0 sha256 sha-256 signature ed25519 manifest source audit');
     $add('Page', 'Public firmware source', '/downloads/source', 'MIT-licensed D Key 7 and D Key 5 firmware source, reproducible builds and test vectors.', 'source code github mit reproducible build firmware 1.0.0');
-    $add('Page', 'Independent security audit', '/security/audits', 'CipherHarbor Security Labs audit report CHL-2026-1218-DK for firmware 1.0.0.', 'independent audit cipherharbor security review report findings');
+    $add('Page', 'Independent security audit', '/security/audit-report', 'CipherHarbor Security Labs audit report CHL-2026-1218-DK for firmware 1.0.0.', 'independent audit cipherharbor security review report findings');
     $add('Page', 'Docs', '/docs', 'The complete Dire Key product manual.', 'documentation manual quickstart pin seed backups signing passphrase multisig seedxor bip85 hsm');
     $add('Page', 'Learn', '/learn', 'Hardware wallet, seed and transaction security articles.', 'learn hardware wallet self custody seed phrases transaction security');
     $add('Page', 'Guides', '/guides', 'Step-by-step setup, signing and recovery guides.', 'guides setup signing multisig qr nfc microsd recovery');
@@ -354,7 +354,7 @@ function page_official_links(): array
         <h2>Anti-phishing rules</h2>
         <ul><?php foreach ($c['notes'] as $n): ?><li><?= e($n) ?></li><?php endforeach; ?></ul>
         <?= callout('danger', 'If a link is not here, verify first', '<p>Do not trust a domain, social account or email that is not listed on this page. Report impersonation to <a href="mailto:support@direkey.world">support@direkey.world</a>.</p>') ?>
-        <div class="card card-soft mt-3"><h3>No social accounts listed yet</h3><p>We list a social account only when it is verified and active. An unlisted account claiming to be Dire Key is not official.</p></div>
+        <div class="card card-soft mt-3"><h3>Social media</h3><p>We list a social account only when we have verified it is genuinely operated by MN Electronics for Dire Key. An unlisted account claiming to be Dire Key is not official.</p></div>
       </div>
     </div>
     <div class="mt-5"><?= page_feedback() ?></div>
@@ -708,7 +708,7 @@ function page_opresearch(): array
         ['title' => 'Seed mix verifier', 'href' => '/docs/verifying-dice-roll-math', 'text' => 'An open method to check dice and coin mixing math before you rely on a seed. Verify the tool and the inputs yourself.'],
         ['title' => 'Release verification guide', 'href' => '/security/verification', 'text' => 'A repeatable process to compare hashes, check signatures and confirm the installed version on your signer.'],
         ['title' => 'Dated security status', 'href' => '/security/status', 'text' => 'A machine-readable status page with current releases, minimum safe versions and advisories.'],
-        ['title' => 'Independent security audit', 'href' => '/security/audits', 'text' => 'CipherHarbor Security Labs report CHL-2026-1218-DK for D Key 7 and D Key 5 firmware 1.0.0, with findings and binary verification.'],
+        ['title' => 'Independent security audit', 'href' => '/security/audit-report', 'text' => 'CipherHarbor Security Labs report CHL-2026-1218-DK for D Key 7 and D Key 5 firmware 1.0.0, with findings and binary verification.'],
         ['title' => 'Public firmware source', 'href' => '/downloads/source', 'text' => 'MIT-licensed firmware source, reproducible build script, test vectors and signed release artifacts.'],
         ['title' => 'Disclosure history', 'href' => '/security/disclosures', 'text' => 'A dated record of findings, fixes and credits. We publish after a fix or mitigation is available.'],
         ['title' => 'Open documentation', 'href' => '/docs', 'text' => 'Public product docs with clear limits, failure modes and steps you can test.'],
@@ -730,7 +730,7 @@ function page_opresearch(): array
         <p>The Bitcoin community faces unusual security problems. Useful public services can be corrupted. Bad data can cause real losses. Trojan binaries and malware are always a concern. Open methods and dated evidence help the good guys check the work.</p>
         <p>We publish what we can verify and state the scope and limits. We do not present another company’s project, report or data as our own.</p>
       </div>
-      <div class="card card-soft"><h3>Current audit report</h3><p>Read the independent audit of D Key 7 and D Key 5 firmware 1.0.0, including scope, findings, binary verification, file hash and owner actions.</p><a class="text-link mt-3" href="/security/audits">Read the audit report <?= icon('arrow') ?></a></div>
+      <div class="card card-soft"><h3>Current audit report</h3><p>Read the independent audit of D Key 7 and D Key 5 firmware 1.0.0, including scope, findings, binary verification, file hash and owner actions.</p><a class="text-link mt-3" href="/security/audit-report">Read the audit report <?= icon('arrow') ?></a></div>
     </div>
     <h2 class="mt-6">Active projects</h2>
     <div class="content-grid-3">
@@ -894,7 +894,7 @@ function send_status_json(): void
             'manifestUrl' => 'https://direkey.world/' . $r['manifest'],
             'manifestSignatureUrl' => 'https://direkey.world/' . $r['manifest_sig'],
             'sourceUrl' => 'https://direkey.world/downloads/source',
-            'auditUrl' => 'https://direkey.world/security/audits',
+            'auditUrl' => 'https://direkey.world/security/audit-report',
             'advisoryUrl' => null,
         ];
     }
@@ -921,7 +921,7 @@ function send_robots(): void
 
 function sitemap_urls(): array
 {
-    $urls = ['/', '/about', '/careers', '/media-kit', '/opresearch', '/contact', '/official-links', '/editorial-policy', '/accessibility', '/resources', '/availability', '/blog', '/accessories', '/features', '/compare', '/compare/d-key-7-vs-d-key-5', '/compare/why-dire-key-goes-beyond-signing', '/start', '/downloads', '/downloads/d-key-7', '/downloads/d-key-5', '/downloads/source', '/downloads/recovery', '/downloads/legacy', '/downloads/edge', '/downloads/all', '/security', '/security/status', '/security/verification', '/security/migrate', '/security/report', '/security/audits', '/security/disclosures', '/security/how-to-evaluate', '/docs', '/learn', '/guides', '/support', '/faq', '/legal', '/search'];
+    $urls = ['/', '/about', '/careers', '/media-kit', '/opresearch', '/contact', '/official-links', '/editorial-policy', '/accessibility', '/resources', '/availability', '/blog', '/accessories', '/features', '/compare', '/compare/d-key-7-vs-d-key-5', '/compare/why-dire-key-goes-beyond-signing', '/start', '/downloads', '/downloads/d-key-7', '/downloads/d-key-5', '/downloads/source', '/downloads/recovery', '/downloads/legacy', '/downloads/edge', '/downloads/all', '/security', '/security/status', '/security/verification', '/security/migrate', '/security/report', '/security/audit-report', '/security/disclosures', '/security/how-to-evaluate', '/docs', '/learn', '/guides', '/support', '/faq', '/legal', '/search'];
     foreach (array_keys(careers_data()['open']) as $slug) $urls[] = '/careers/' . $slug;
     foreach (array_keys(product_data()) as $slug) $urls[] = '/' . $slug;
     foreach (array_keys(accessory_data()) as $slug) { if ($slug !== 'd-stick') $urls[] = '/accessories/' . $slug; }

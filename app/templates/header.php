@@ -2,7 +2,7 @@
 $site = site_config();
 $path = current_path();
 ?>
-<a class="advisory-bar audit-bar" href="/security/audits">
+<a class="advisory-bar audit-bar" href="/security/audit-report">
   <svg class="advisory-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"></path><path d="m8.5 11.5 2.2 2.2 4.8-5"></path></svg>
   <strong>Independent Security Audit</strong>
   <span class="advisory-detail">Independent source and binary review of D Key 7 and D Key 5 firmware 1.0.0 — report CHL-2026-1218-DK.</span>
@@ -57,7 +57,7 @@ $path = current_path();
               </div>
               <div>
                 <p class="mega-label">Evidence</p>
-                <a class="mega-link" href="/security/audits"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
+                <a class="mega-link" href="/security/audit-report"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
                 <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
                 <a class="mega-link" href="/security/disclosures"><strong>Disclosures</strong><span>Dated findings and fixes</span></a>
                 <a class="mega-link" href="/security/how-to-evaluate"><strong>Evaluate a signer</strong><span>Vendor-neutral checklist</span></a>
@@ -114,7 +114,7 @@ $path = current_path();
     <a href="/downloads/source">Public source code</a>
     <a href="/security">Security</a>
     <a href="/security/status">Security status</a>
-    <a href="/security/audits">Independent audit</a>
+    <a href="/security/audit-report">Independent audit</a>
     <p class="mobile-group-label">Learn and help</p>
     <a href="/start">Start here</a>
     <a href="/docs">Docs</a>

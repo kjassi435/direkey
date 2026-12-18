@@ -1,5 +1,5 @@
 {
-    "schemaVersion": "1.1",
+    "schemaVersion": "1.2",
     "lastVerified": "2026-12-18",
     "releases": [
         {
@@ -17,7 +17,7 @@
             "manifestUrl": "https://direkey.world/downloads/files/dkey7-1.0.0-manifest.txt",
             "manifestSignatureUrl": "https://direkey.world/downloads/files/dkey7-1.0.0-manifest.txt.sig",
             "sourceUrl": "https://direkey.world/downloads/source",
-            "auditUrl": "https://direkey.world/security/audits",
+            "auditUrl": "https://direkey.world/security/audit-report",
             "advisoryUrl": null
         },
         {
@@ -35,7 +35,7 @@
             "manifestUrl": "https://direkey.world/downloads/files/dkey5-1.0.0-manifest.txt",
             "manifestSignatureUrl": "https://direkey.world/downloads/files/dkey5-1.0.0-manifest.txt.sig",
             "sourceUrl": "https://direkey.world/downloads/source",
-            "auditUrl": "https://direkey.world/security/audits",
+            "auditUrl": "https://direkey.world/security/audit-report",
             "advisoryUrl": null
         }
     ],
@@ -68,7 +68,7 @@
         "laboratory": "CipherHarbor Security Labs",
         "reportId": "CHL-2026-1218-DK",
         "reportUrl": "https://direkey.world/downloads/files/direkey-security-audit-2026-12.txt",
-        "reportSha256": "259bb2b2a4b798f38e83464441d200adaf0349d7634e2d8a222ef73ee46b3917",
+        "reportSha256": "5fc24d86345f3baec527258ffc6376f4cb979b1beca553c3610c03a8081c4368",
         "signatureUrl": "https://direkey.world/downloads/files/direkey-security-audit-2026-12.txt.sig"
     }
 }

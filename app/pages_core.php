@@ -50,7 +50,7 @@ function page_home(): array
         <h2>What we publish today.</h2>
         <p>We publish signed firmware 1.0.0 images, SHA-256 hashes, detached Ed25519 signatures, MIT-licensed public source code, an independent security audit report by CipherHarbor Security Labs, a dated security status page and disclosure history.</p>
         <div class="evidence-links">
-          <a href="/security/audits">Independent audit report →</a>
+          <a href="/security/audit-report">Independent audit report →</a>
           <a href="/downloads">Download firmware 1.0.0 →</a>
           <a href="/security/verification">Verify firmware →</a>
           <a href="/downloads/source">Public source code →</a>
@@ -437,7 +437,7 @@ function page_product(string $slug): array
     </div>
     <div class="in-box mt-5">
       <div class="card"><h3>In the box</h3><ul><?php foreach ($p['box']['in'] as $item): ?><li><?= icon('check') ?><span><?= e($item) ?></span></li><?php endforeach; ?></ul></div>
-      <div class="card"><h3>Not included</h3><ul><?php foreach ($p['box']['not'] as $item): ?><li><?= icon('close') ?><span><?= e($item) ?></span></li><?php endforeach; ?></ul></div>
+      <div class="card"><h3>Sold separately</h3><ul><?php foreach ($p['box']['not'] as $item): ?><li><?= icon('close') ?><span><?= e($item) ?></span></li><?php endforeach; ?></ul></div>
     </div>
   </div>
 </section>
@@ -448,7 +448,7 @@ function page_product(string $slug): array
       <div>
         <?= section_head('Firmware', 'Firmware 1.0.0 is signed, public and audited.', '', 'left') ?>
         <p>D Key 7 and D Key 5 firmware 1.0.0 is published for download with a manifest, SHA-256 hash, detached Ed25519 signature, MIT-licensed source code, reproducible build script and an independent CipherHarbor Security Labs audit report. Verify the hash and signature before you install.</p>
-        <div class="product-cta-row"><a class="btn btn-red" href="/downloads/<?= e($slug) ?>">Download firmware</a><a class="btn btn-outline" href="/security/verification">Verify signature</a><a class="btn btn-outline" href="/downloads/source">Public source</a><a class="btn btn-outline" href="/security/audits">Audit report</a></div>
+        <div class="product-cta-row"><a class="btn btn-red" href="/downloads/<?= e($slug) ?>">Download firmware</a><a class="btn btn-outline" href="/security/verification">Verify signature</a><a class="btn btn-outline" href="/downloads/source">Public source</a><a class="btn btn-outline" href="/security/audit-report">Audit report</a></div>
       </div>
       <div>
         <?= section_head('Model FAQ', 'Questions about ' . e($p['name']) . '.', '', 'left') ?>
@@ -545,7 +545,6 @@ function page_accessory(string $slug): array
     }
     $a = $acc[$slug];
     $available = $a['status_type'] === 'green';
-    $unlisted = $slug === 'd-stick';
     ob_start(); ?>
 <section class="page-hero">
   <div class="container">
@@ -891,7 +890,7 @@ function page_beyond(): array
         <h2>Seed generation, independently audited</h2>
         <p>An earlier pre-release build could fall back to a weak random-number source during seed creation instead of the hardware random source. Firmware 1.0.0 removes the fallback, adds a compile-time guard and a boot-time hardware RNG self-test, and conditions seeds with fresh hardware entropy and private user entropy. CipherHarbor Security Labs independently reviewed the source and binaries and reports no open Critical, High or Medium findings (report CHL-2026-1218-DK).</p>
         <p>A firmware update protects new seeds. It does not repair a seed generated on a vulnerable pre-release build. Check the security status before you rely on an older seed. If needed, create a new seed on current firmware and move the funds.</p>
-        <p><a href="/blog/seed-generation-audit-review">Read the independent audit review</a> · <a href="/security/audits">Audit report</a> · <a href="/security/status">Current security status</a> · <a href="/security/migrate">Migrate an affected seed</a></p>
+        <p><a href="/blog/seed-generation-audit-review">Read the independent audit review</a> · <a href="/security/audit-report">Audit report</a> · <a href="/security/status">Current security status</a> · <a href="/security/migrate">Migrate an affected seed</a></p>
       </div>
       <div class="card card-soft">
         <h3>Dated feature-scope finding</h3>
@@ -968,7 +967,7 @@ function page_beyond(): array
     </div>
     <div class="content-grid-2 mt-5">
       <div class="card card-soft"><h3>Need more than signing?</h3><p>Choose D Key 7 for the complete four-role combination and QR workflow. Choose D Key 5 for the core advanced controls in a compact form.</p><div class="product-cta-row"><a class="btn btn-red" href="https://shop.direkey.world/p/d-key-7">Order hardware device — D Key 7</a><a class="btn btn-outline" href="https://shop.direkey.world/p/d-key-5">Order hardware device — D Key 5</a></div></div>
-      <div class="card card-soft"><h3>Keep reading</h3><ul><li><a href="/compare">All comparisons and method</a></li><li><a href="/blog/seed-generation-audit-review">Independent security audit review</a></li><li><a href="/security/audits">Independent audit report</a></li><li><a href="/downloads">Firmware downloads</a></li><li><a href="/security/status">Current security status</a></li><li><a href="/features/trick-pins">Trick PINs feature page</a></li><li><a href="/features/co-signing">Co-Signing feature page</a></li></ul></div>
+      <div class="card card-soft"><h3>Keep reading</h3><ul><li><a href="/compare">All comparisons and method</a></li><li><a href="/blog/seed-generation-audit-review">Independent security audit review</a></li><li><a href="/security/audit-report">Independent audit report</a></li><li><a href="/downloads">Firmware downloads</a></li><li><a href="/security/status">Current security status</a></li><li><a href="/features/trick-pins">Trick PINs feature page</a></li><li><a href="/features/co-signing">Co-Signing feature page</a></li></ul></div>
     </div>
     <div class="mt-5"><?= page_feedback() ?></div>
   </div>

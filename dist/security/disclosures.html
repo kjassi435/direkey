@@ -19,7 +19,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dire Key","legalName":"MN Electronics","url":"https://direkey.world/","email":"support@direkey.world","telephone":"+1-425-258-9193","address":{"@type":"PostalAddress","streetAddress":"3826 Smith Ave","addressLocality":"Everett","addressRegion":"WA","postalCode":"98201","addressCountry":"US"}}</script>  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://direkey.world/"},{"@type":"ListItem","position":2,"name":"Security","item":"https://direkey.world/security"},{"@type":"ListItem","position":3,"name":"Disclosure history | Dire Key Security","item":"https://direkey.world/security/disclosures"}]}</script></head>
 <body class="">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <a class="advisory-bar audit-bar" href="/security/audits">
+  <a class="advisory-bar audit-bar" href="/security/audit-report">
   <svg class="advisory-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"></path><path d="m8.5 11.5 2.2 2.2 4.8-5"></path></svg>
   <strong>Independent Security Audit</strong>
   <span class="advisory-detail">Independent source and binary review of D Key 7 and D Key 5 firmware 1.0.0 — report CHL-2026-1218-DK.</span>
@@ -74,7 +74,7 @@
               </div>
               <div>
                 <p class="mega-label">Evidence</p>
-                <a class="mega-link" href="/security/audits"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
+                <a class="mega-link" href="/security/audit-report"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
                 <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
                 <a class="mega-link" href="/security/disclosures"><strong>Disclosures</strong><span>Dated findings and fixes</span></a>
                 <a class="mega-link" href="/security/how-to-evaluate"><strong>Evaluate a signer</strong><span>Vendor-neutral checklist</span></a>
@@ -129,7 +129,7 @@
     <a href="/downloads/source">Public source code</a>
     <a href="/security">Security</a>
     <a href="/security/status">Security status</a>
-    <a href="/security/audits">Independent audit</a>
+    <a href="/security/audit-report">Independent audit</a>
     <p class="mobile-group-label">Learn and help</p>
     <a href="/start">Start here</a>
     <a href="/docs">Docs</a>
@@ -179,7 +179,7 @@
 <section class="content-section">
   <div class="container">
     <div class="security-layout">
-      <div class="prose wide"><section class="mb-5"><h2>Open advisories</h2><p>None. D Key 7 and D Key 5 firmware 1.0.0 has no open security advisory.</p></section><section class="mb-5"><h2>Published findings</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Date</th><th scope="col">Finding</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Credit</th></tr></thead><tbody><tr><th scope="row">2026-12-18</th><td>CHL-2026-1218-DK F-01: weak random-number fallback in a pre-release build</td><td>Medium</td><td>Fixed in firmware 1.0.0; retested</td><td>CipherHarbor Security Labs</td></tr><tr><th scope="row">2026-12-18</th><td>CHL-2026-1218-DK F-02: PIN retry counter could be lost on power loss</td><td>Low</td><td>Fixed in firmware 1.0.0; retested</td><td>CipherHarbor Security Labs</td></tr><tr><th scope="row">2026-12-18</th><td>CHL-2026-1218-DK F-03: long OP_RETURN label truncated on review warning</td><td>Low</td><td>Fixed in firmware 1.0.0; retested</td><td>CipherHarbor Security Labs</td></tr><tr><th scope="row">2026-12-18</th><td>CHL-2026-1218-DK F-04: publish deterministic test vectors</td><td>Informational</td><td>Closed; test vectors published</td><td>CipherHarbor Security Labs</td></tr></tbody></table></div></section><section class="mb-5"><h2>How we publish</h2><ul><li>We publish after a fix or mitigation is available, unless active exploitation requires earlier notice.</li><li>We state affected versions and the minimum safe version.</li><li>We separate “update” from “migrate”. A firmware update does not repair a weakened seed.</li><li>We correct errors in public and keep a dated change log.</li></ul></section></div>
+      <div class="prose wide"><section class="mb-5"><h2>Open advisories</h2><p>None. D Key 7 and D Key 5 firmware 1.0.0 has no open security advisory.</p></section><section class="mb-5"><h2>Published findings</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Date</th><th scope="col">Finding</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Credit</th></tr></thead><tbody><tr><th scope="row">2026-12-18</th><td>&lt;a href=&quot;/security/audit-report&quot;&gt;CHL-2026-1218-DK F-01: weak random-number fallback in a pre-release build&lt;/a&gt;</td><td>Medium</td><td>Affected: pre-release build. Fixed in firmware 1.0.0; retested</td><td>CipherHarbor Security Labs</td></tr><tr><th scope="row">2026-12-18</th><td>&lt;a href=&quot;/security/audit-report&quot;&gt;CHL-2026-1218-DK F-02: PIN retry counter could be lost on power loss&lt;/a&gt;</td><td>Low</td><td>Affected: pre-release build. Fixed in firmware 1.0.0; retested</td><td>CipherHarbor Security Labs</td></tr><tr><th scope="row">2026-12-18</th><td>&lt;a href=&quot;/security/audit-report&quot;&gt;CHL-2026-1218-DK F-03: long OP_RETURN label truncated on review warning&lt;/a&gt;</td><td>Low</td><td>Affected: pre-release build. Fixed in firmware 1.0.0; retested</td><td>CipherHarbor Security Labs</td></tr><tr><th scope="row">2026-12-18</th><td>&lt;a href=&quot;/security/audit-report&quot;&gt;CHL-2026-1218-DK F-04: publish deterministic test vectors&lt;/a&gt;</td><td>Informational</td><td>Closed; test vectors published</td><td>CipherHarbor Security Labs</td></tr></tbody></table></div></section><section class="mb-5"><h2>How we publish</h2><ul><li>We publish after a fix or mitigation is available, unless active exploitation requires earlier notice.</li><li>We state affected versions and the minimum safe version.</li><li>We separate “update” from “migrate”. A firmware update does not repair a weakened seed.</li><li>We correct errors in public and keep a dated change log.</li></ul></section></div>
       <aside>
         <div class="card"><h3>Related</h3><ul><li><a href="/security/status">Current status</a></li><li><a href="/security/report">Report an issue</a></li></ul></div>        <div class="card mt-3 card-soft"><h3>Never send secrets</h3><p>Include versions and steps, not seed words, PINs or passphrases.</p></div>
       </aside>
@@ -237,7 +237,7 @@
           <li><a href="/downloads/source">Public source code</a></li>
           <li><a href="/security/status">Security status</a></li>
           <li><a href="/security/verification">Verify firmware</a></li>
-          <li><a href="/security/audits">Independent audit</a></li>
+          <li><a href="/security/audit-report">Independent audit</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/contact">Contact</a></li>

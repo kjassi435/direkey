@@ -248,6 +248,7 @@ $redirects = [
     '/legal/returns' => '/legal/returns-refunds',
     '/legal/disclosure' => '/legal/responsible-disclosure',
     '/security.txt' => '/.well-known/security.txt',
+    '/security/audits' => '/security/audit-report',
 ];
 $lines = [];
 foreach ($redirects as $from => $to) {

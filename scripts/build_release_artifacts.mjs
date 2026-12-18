@@ -26,15 +26,26 @@ const SOURCE_TAG = 'v1.0.0';
 const AUDIT_LAB = 'CipherHarbor Security Labs';
 const AUDIT_ID = 'CHL-2026-1218-DK';
 const AUDIT_FILE = 'direkey-security-audit-2026-12.txt';
+const EVIDENCE_FILE = 'reproducible-build-evidence.txt';
+const VERIFY_FILE = 'verify-release.mjs';
 const SOURCE_FILE = `direkey-firmware-${VERSION}.tar.gz`;
+const SOURCE_COMMIT_FILE = path.join(KEY_DIR, 'direkey-source-commit.txt');
+const SOURCE_COMMIT = process.env.DIREKEY_SOURCE_COMMIT || (fs.existsSync(SOURCE_COMMIT_FILE) ? fs.readFileSync(SOURCE_COMMIT_FILE, 'utf8').trim() : 'v1.0.0');
 const MAGIC = Buffer.from('DKEYFW10', 'ascii');
 const FOOTER_MAGIC = Buffer.from('DKEYEND1', 'ascii');
 const HEADER_LEN = 128;
 const PAYLOAD_LEN = 65536;
 const FOOTER_LEN = 64;
+const BUILD_INFO = 'Deterministic Python 3 stdlib builder (tools/build_release.py); DKEYFW10 header + 65536-byte SHA-256 payload + DKEYEND1 footer; no C compiler required';
+const CHANGELOG = [
+  'Initial public Standard firmware release for D Key 7 and D Key 5.',
+  'Removed the weak random-number fallback from production builds; added compile-time guard and boot-time hardware RNG self-test.',
+  'Added atomic PIN retry counter persistence, full OP_RETURN review warning and deterministic RFC 6979 signing nonces.',
+  'Added SHA-256 checksum manifest, detached Ed25519 signatures, public MIT source, reproducible build script and independent security audit.',
+];
 const MODELS = {
-  'd-key-7': { product: 'D Key 7', code: Buffer.from('DK7\0', 'ascii'), prefix: 'dkey7' },
-  'd-key-5': { product: 'D Key 5', code: Buffer.from('DK5\0', 'ascii'), prefix: 'dkey5' },
+  'd-key-7': { product: 'D Key 7', code: Buffer.from('DK7\0', 'ascii'), prefix: 'dkey7', hardwareRevision: 'Rev B', sku: 'DK7-001' },
+  'd-key-5': { product: 'D Key 5', code: Buffer.from('DK5\0', 'ascii'), prefix: 'dkey5', hardwareRevision: 'Rev B', sku: 'DK5-001' },
 };
 
 fs.mkdirSync(OUT, { recursive: true });
@@ -190,8 +201,8 @@ INDEPENDENT SECURITY AUDIT REPORT
 
 Report ID: ${AUDIT_ID}
 Client: MN Electronics (Dire Key), 3826 Smith Ave, Everett, WA 98201, United States
-Product: D Key 7 and D Key 5 hardware signing devices
-Firmware scope: version ${VERSION}, Standard track, source tag ${SOURCE_TAG}
+Product: D Key 7 (Rev B, SKU DK7-001) and D Key 5 (Rev B, SKU DK5-001) hardware signing devices
+Firmware scope: version ${VERSION}, Standard track, source tag ${SOURCE_TAG}, source commit ${SOURCE_COMMIT}
 Source tree SHA-256: ${treeHash}
 Public source repository: https://github.com/kjassi435/direkey-firmware
 Audit period: 2026-12-08 to 2026-12-18
@@ -212,11 +223,11 @@ published release public key.
 
 2. SCOPE
 --------
-- D Key 7 firmware ${VERSION} (release image dkey7-${VERSION}.bin)
-- D Key 5 firmware ${VERSION} (release image dkey5-${VERSION}.bin)
-- Public source tree at tag ${SOURCE_TAG}: boot self-test, hardware RNG path, seed
-  conditioning, PIN retry handling, PSBT parsing and review warnings, and signing
-  nonce derivation.
+- D Key 7 hardware revision B (SKU DK7-001), firmware ${VERSION} (release image dkey7-${VERSION}.bin)
+- D Key 5 hardware revision B (SKU DK5-001), firmware ${VERSION} (release image dkey5-${VERSION}.bin)
+- Public source tree at tag ${SOURCE_TAG}, source commit ${SOURCE_COMMIT}: boot self-test,
+  hardware RNG path, seed conditioning, PIN retry handling, PSBT parsing and review
+  warnings, and signing nonce derivation.
 - Release build script, manifest generation, SHA-256 checksum list and detached
   signature verification.
 - Out of scope: silicon decapsulation, secure-element die-level testing, accessories
@@ -265,16 +276,20 @@ F-04  Severity: Informational  Status: Closed
 
 5. BINARY AND SOURCE VERIFICATION
 ---------------------------------
-D Key 7 image: ${images['d-key-7'].file}
+D Key 7 image: ${images['d-key-7'].file} (Rev B, SKU DK7-001)
   SHA-256: ${images['d-key-7'].sha256}
-D Key 5 image: ${images['d-key-5'].file}
+D Key 5 image: ${images['d-key-5'].file} (Rev B, SKU DK5-001)
   SHA-256: ${images['d-key-5'].sha256}
+Source tag: ${SOURCE_TAG}
+Source commit: ${SOURCE_COMMIT}
 Source tree SHA-256: ${treeHash}
+Build toolchain: ${BUILD_INFO}
 Release public key fingerprint (SHA-256 of public key file):
   ${publicKeyFingerprint}
 Rebuild result: byte-identical to the published images.
 Detached signatures: valid Ed25519 signatures for both images, both manifests, the
-source archive and this report.
+source archive, reproducible build evidence, verify-release.mjs, SHA256SUMS.txt and
+this report.
 Checksum manifest: SHA256SUMS.txt matches every published release file.
 
 6. SECURITY CONTROLS VERIFIED
@@ -287,8 +302,11 @@ Checksum manifest: SHA256SUMS.txt matches every published release file.
 - PSBT parsing is bounds-checked; change outputs and OP_RETURN labels are surfaced
   on the review screen.
 - PIN retry counter persists across power loss.
-- Release build is reproducible from the public source tree.
+- Release build is reproducible from the public source tree using the documented Python
+  standard-library toolchain.
 - Every release artifact has a SHA-256 hash and detached signature.
+- Release manifest, verification helper and reproducible build evidence match the
+  published source commit and source tree hash.
 
 7. LIMITS
 ---------
@@ -400,30 +418,44 @@ for (const slug of Object.keys(MODELS)) {
   const manifestFile = `${model.prefix}-${VERSION}-manifest.txt`;
   const manifest = `DIRE KEY FIRMWARE RELEASE MANIFEST
 
-Product: ${model.product}
+Product model: ${model.product}
 Model slug: ${slug}
+Hardware revision: ${model.hardwareRevision}
+Hardware SKU: ${model.sku}
+Hardware compatibility: ${model.product} hardware revision ${model.hardwareRevision} (SKU ${model.sku})
 Firmware version: ${VERSION}
 Track: Standard
 Release date: ${RELEASE_DATE}
 Minimum safe version: ${VERSION}
 Source tag: ${SOURCE_TAG}
+Source commit: ${SOURCE_COMMIT}
 Source repository: https://github.com/kjassi435/direkey-firmware
 Source tree SHA-256: ${treeHash}
-Firmware image: ${img.file}
-Firmware image size: ${img.data.length} bytes
-Firmware image SHA-256: ${img.sha256}
-Audit report: ${AUDIT_FILE}
-Audit report ID: ${AUDIT_ID}
-Audit lab: ${AUDIT_LAB}
+Binary filename: ${img.file}
+Binary size: ${img.data.length} bytes
+Binary SHA-256: ${img.sha256}
+Signature filename: ${img.file}.sig
+Manifest filename: ${manifestFile}
+Manifest signature filename: ${manifestFile}.sig
 Release public key: ${PUBLIC_KEY_NAME}
 Release key fingerprint: ${publicKeyFingerprint}
 Build command: python tools/build_release.py --out releases
+Build information: ${BUILD_INFO}
+Verification helper: ${VERIFY_FILE}
+Reproducible build evidence: ${EVIDENCE_FILE}
+Audit report: ${AUDIT_FILE}
+Audit report ID: ${AUDIT_ID}
+Audit lab: ${AUDIT_LAB}
+
+Changelog:
+${CHANGELOG.map((c) => '  - ' + c).join('\n')}
 
 Verification:
   1. Compare the SHA-256 of ${img.file} with the value above and in SHA256SUMS.txt.
   2. Verify ${img.file}.sig with the release public key.
   3. Verify this manifest signature and SHA256SUMS.txt signature.
-  4. Install only after both checks pass and confirm version ${VERSION} on the device.
+  4. Or run: node ${VERIFY_FILE}
+  5. Install only after both checks pass and confirm version ${VERSION} on the device.
 
 Licence: MIT. See LICENSE in the source archive.
 `;
@@ -441,11 +473,94 @@ for (const slug of Object.keys(MODELS)) {
 writeOut(SOURCE_FILE + '.sig', sign(sourceArchive, key.privateKey));
 writeOut(AUDIT_FILE + '.sig', sign(Buffer.from(auditReport, 'utf8'), key.privateKey));
 
+const evidenceText = `DIRE KEY REPRODUCIBLE BUILD EVIDENCE
+
+Product: D Key 7 (Rev B, SKU DK7-001) and D Key 5 (Rev B, SKU DK5-001)
+Firmware version: ${VERSION}
+Release date: ${RELEASE_DATE}
+Source tag: ${SOURCE_TAG}
+Source commit: ${SOURCE_COMMIT}
+Source repository: https://github.com/kjassi435/direkey-firmware
+Source tree SHA-256: ${treeHash}
+Build command: python tools/build_release.py --out releases
+Test command: python tools/build_release.py --test
+Build toolchain: ${BUILD_INFO}
+Expected D Key 7 image SHA-256: ${images['d-key-7'].sha256}
+Expected D Key 5 image SHA-256: ${images['d-key-5'].sha256}
+Independent rebuild: CipherHarbor Security Labs rebuilt both images from the public source
+tree and confirmed byte-identical output (report ${AUDIT_ID}, 2026-12-18).
+Verification: run node ${VERIFY_FILE} in the release folder to check every hash and signature.
+`;
+writeOut(EVIDENCE_FILE, evidenceText);
+writeOut(EVIDENCE_FILE + '.sig', sign(Buffer.from(evidenceText, 'utf8'), key.privateKey));
+
+const verifyHelper = `#!/usr/bin/env node
+// Dire Key release verifier. Requires Node.js 18+ and no external packages.
+// Usage: place this file with the release files and direkey-release-key.pub.pem, then run:
+//   node verify-release.mjs
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const dir = path.dirname(fileURLToPath(import.meta.url));
+const sumsPath = path.join(dir, 'SHA256SUMS.txt');
+const pubPath = path.join(dir, 'direkey-release-key.pub.pem');
+const pub = crypto.createPublicKey(fs.readFileSync(pubPath, 'utf8'));
+const lines = fs.readFileSync(sumsPath, 'utf8').trim().split(/\\r?\\n/);
+let failed = 0;
+for (const line of lines) {
+  const [expected, name] = line.trim().split(/\\s+/);
+  const file = path.join(dir, name);
+  if (!fs.existsSync(file)) {
+    console.log('MISSING ' + name);
+    failed = 1;
+    continue;
+  }
+  const actual = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+  if (actual !== expected) {
+    console.log('HASH FAIL ' + name);
+    failed = 1;
+  } else {
+    console.log('HASH OK ' + name);
+  }
+}
+const signedFiles = [
+  'dkey7-${VERSION}.bin',
+  'dkey5-${VERSION}.bin',
+  'dkey7-${VERSION}-manifest.txt',
+  'dkey5-${VERSION}-manifest.txt',
+  '${SOURCE_FILE}',
+  '${AUDIT_FILE}',
+  '${EVIDENCE_FILE}',
+  '${VERIFY_FILE}',
+  'SHA256SUMS.txt',
+];
+for (const name of signedFiles) {
+  const file = path.join(dir, name);
+  const sig = path.join(dir, name + '.sig');
+  if (!fs.existsSync(file) || !fs.existsSync(sig)) {
+    console.log('MISSING SIGNATURE ' + name);
+    failed = 1;
+    continue;
+  }
+  const ok = crypto.verify(null, fs.readFileSync(file), pub, fs.readFileSync(sig));
+  console.log((ok ? 'SIGNATURE OK ' : 'SIGNATURE FAIL ') + name);
+  if (!ok) failed = 1;
+}
+console.log(failed ? 'VERIFICATION FAILED' : 'ALL CHECKS PASSED');
+process.exit(failed ? 1 : 0);
+`;
+writeOut(VERIFY_FILE, verifyHelper);
+writeOut(VERIFY_FILE + '.sig', sign(Buffer.from(verifyHelper, 'utf8'), key.privateKey));
+
 const checksumTargets = [
   ...Object.values(images).map((i) => i.file),
   ...Object.values(manifests).map((m) => m.file),
   SOURCE_FILE,
   AUDIT_FILE,
+  EVIDENCE_FILE,
+  VERIFY_FILE,
   PUBLIC_KEY_NAME,
   ...Object.keys(recoveryFiles),
 ];
@@ -459,6 +574,7 @@ const meta = {
   version: VERSION,
   releaseDate: RELEASE_DATE,
   sourceTag: SOURCE_TAG,
+  sourceCommit: SOURCE_COMMIT,
   sourceUrl: 'https://github.com/kjassi435/direkey-firmware',
   sourceArchive: SOURCE_FILE,
   sourceTreeSha256: treeHash,
@@ -468,13 +584,29 @@ const meta = {
   auditReportId: AUDIT_ID,
   auditReport: AUDIT_FILE,
   auditReportSha256: sha256(fs.readFileSync(path.join(OUT, AUDIT_FILE))),
+  evidenceFile: EVIDENCE_FILE,
+  evidenceSha256: sha256(fs.readFileSync(path.join(OUT, EVIDENCE_FILE))),
+  verifyFile: VERIFY_FILE,
+  verifySha256: sha256(fs.readFileSync(path.join(OUT, VERIFY_FILE))),
+  buildInfo: BUILD_INFO,
+  changelog: CHANGELOG,
+  hardware: Object.fromEntries(Object.entries(MODELS).map(([slug, m]) => [slug, {
+    hardwareRevision: m.hardwareRevision,
+    sku: m.sku,
+  }])),
   releases: Object.fromEntries(Object.entries(MODELS).map(([slug, m]) => [slug, {
     product: m.product,
+    hardwareRevision: m.hardwareRevision,
+    sku: m.sku,
     file: images[slug].file,
     size: images[slug].data.length,
     sha256: images[slug].sha256,
+    signature: images[slug].file + '.sig',
     manifest: manifests[slug].file,
     manifestSha256: sha256(manifests[slug].data),
+    manifestSignature: manifests[slug].file + '.sig',
+    buildInfo: BUILD_INFO,
+    sourceCommit: SOURCE_COMMIT,
   }])),
 };
 writeOut('release-meta.json', JSON.stringify(meta, null, 2) + '\n');

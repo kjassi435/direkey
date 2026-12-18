@@ -30,6 +30,9 @@
   function isAvailable(p) {
     return !!(p && p.available && p.price_cents != null);
   }
+  function orderLabel(p) {
+    return String(p.type || "") === "device" ? "Order hardware device" : "Order " + (p.name || "item");
+  }
 
   function productCard(p) {
     var avail = isAvailable(p);
@@ -39,7 +42,7 @@
         (p.compare_at_cents ? '<span class="compare-at">' + money(p.compare_at_cents) + '</span>' : '')
       : '<span class="price" style="font-size:15px;color:#666">Unavailable</span>';
     var addBtn = avail
-      ? '<button type="button" class="btn btn-red" data-shop-add="' + esc(p.id) + '" data-shop-qty="1">Order hardware device</button>'
+      ? '<button type="button" class="btn btn-red" data-shop-add="' + esc(p.id) + '" data-shop-qty="1">' + esc(orderLabel(p)) + '</button>'
       : '';
     var detailBtn = avail
       ? '<a class="btn btn-outline" href="' + href + '">Details</a>'
@@ -125,10 +128,27 @@
         includesHtml += "<div><h3>In the box</h3><ul>" + p.includes.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>";
       }
       if (p.not_included && p.not_included.length) {
-        includesHtml += "<div><h3>Not included</h3><ul>" + p.not_included.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>";
+        includesHtml += "<div><h3>Sold separately</h3><ul>" + p.not_included.map(function (i) { return "<li>" + esc(i) + "</li>"; }).join("") + "</ul></div>";
       }
       includesHtml += "</div>";
     }
+
+    var isDevice = String(p.type || "") === "device";
+    var firmwareBlock = "";
+    if (isDevice) {
+      firmwareBlock =
+        '<h3>Firmware status and updates</h3>' +
+        '<p>This model ships with signed Standard firmware 1.0.0. Download the firmware image, manifest, SHA-256 hash and detached Ed25519 signature from the <a href="' + MAIN + '/downloads">Downloads page</a>, verify both checks, and read the <a href="' + MAIN + '/security/status">Security status page</a> for current advisories. The source code is public under the MIT licence at <a href="' + MAIN + '/downloads/source">/downloads/source</a> and the release is independently audited by CipherHarbor Security Labs (<a href="' + MAIN + '/security/audit-report">audit report</a>). Do not install a firmware file from any other source.</p>' +
+        '<h3>Setup requirements</h3>' +
+        '<p>Inspect the tamper-evident bag, match the bag number with the device screen, set a PIN, create and back up the seed, then test recovery. Read the <a href="' + MAIN + '/start">Start here checklist</a> before you move funds.</p>';
+    } else {
+      firmwareBlock =
+        '<h3>Firmware and keys</h3>' +
+        '<p>This product is an accessory. It is not a hardware wallet and does not hold keys or sign transactions. D Key 7 and D Key 5 are the Dire Key hardware signing devices.</p>';
+    }
+    var compatBlock = isDevice
+      ? '<p>The signer holds keys and signs. Compatible third-party wallet software builds transactions and broadcasts them. That software is independently operated and is not owned or controlled by Dire Key. Review its terms and privacy policy.</p>'
+      : "";
 
     var priceHtml = avail
       ? '<span class="pd-price">' + money(p.price_cents) + ' USD</span>' +
@@ -143,8 +163,8 @@
             '<input type="number" min="1" max="99" step="1" value="1" readonly aria-label="Quantity">' +
             '<button type="button" data-dk-qty-inc aria-label="Increase quantity">+</button>' +
           '</div>' +
-          '<button type="button" class="btn btn-red btn-large pd-add" data-shop-add="' + esc(p.id) + '" data-shop-qty="1">Order hardware device</button>' +
-          '<button type="button" class="btn btn-outline btn-large" data-shop-checkout="' + esc(p.id) + '" data-shop-qty="1">Order hardware device — Checkout</button>' +
+          '<button type="button" class="btn btn-red btn-large pd-add" data-shop-add="' + esc(p.id) + '" data-shop-qty="1">' + esc(orderLabel(p)) + '</button>' +
+          '<button type="button" class="btn btn-outline btn-large" data-shop-checkout="' + esc(p.id) + '" data-shop-qty="1">' + esc(orderLabel(p)) + ' — Checkout</button>' +
         '</div>' +
         '<p class="pd-note">No payment is taken on this page. Add the item to your order, or go straight to checkout to send an order request. The Dire Key team replies by email.</p>'
       : '<div class="pd-unavailable">This product is not available to order right now. Contact support for the next restock.</div>' +
@@ -174,7 +194,9 @@
             cartHtml +
             '<ul class="pd-points">' +
               '<li><strong>Order request only.</strong> No card details are collected and no payment is taken online.</li>' +
+              '<li><strong>Availability confirmed by email.</strong> This page is not a live inventory counter. An order request does not reserve stock; we confirm availability and the next steps in our reply.</li>' +
               '<li><strong>Reply by email.</strong> The Dire Key team reviews each request and replies within 1 business day with an invoice or payment link and the next steps.</li>' +
+              '<li><strong>Order acceptance.</strong> Your request becomes a confirmed order only when MN Electronics accepts it by email. Any invoice or payment link comes from MN Electronics.</li>' +
               (p.notes ? '<li>' + esc(p.notes) + '</li>' : '') +
               '<li><strong>Seller and payment recipient:</strong> MN Electronics, 3826 Smith Ave, Everett, WA 98201, United States. Dire Key is a brand of MN Electronics.</li>' +
             '</ul>' +
@@ -202,6 +224,14 @@
               '<table>' + specsHtml + '</table>' +
             '</div>' +
             '<div class="pd-help">' +
+              '<h3>Shipping</h3><p>We ship within the United States only. Read the <a href="' + MAIN + '/legal/delivery-policy">Delivery Policy</a>.</p>' +
+              '<h3>Returns and warranty</h3><p>30-day returns for unused, unopened items and a 12-month warranty. Read the <a href="' + MAIN + '/legal/product-terms">Terms of Sale</a>, <a href="' + MAIN + '/legal/returns-refunds">Returns &amp; Refunds Policy</a> and <a href="' + MAIN + '/legal/warranty">Warranty Policy</a>.</p>' +
+              '<h3>Support</h3><p>Email <a href="mailto:support@direkey.world">support@direkey.world</a> or phone <a href="tel:+14252589193">+1 425 258 9193</a>. First human response target: 1 business day.</p>' +
+              '<p>Seller: MN Electronics, 3826 Smith Ave, Everett, WA 98201, United States.</p>' +
+            '</div>' +
+            '<div class="pd-help">' +
+              firmwareBlock +
+              compatBlock +
               '<h3>Need help choosing?</h3>' +
               '<p>Compare D Key 7 and D Key 5, or start with a tested backup before you rely on any device.</p>' +
               '<div class="product-cta-row">' +

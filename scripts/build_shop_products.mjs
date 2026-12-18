@@ -33,6 +33,9 @@ function catLabel(p) {
   return isDevice(p) ? "Hardware signing devices" : "Accessories";
 }
 
+function orderLabel(p) {
+  return isDevice(p) ? "Order hardware device" : "Order " + p.name;
+}
 function card(p) {
   const href = "/p/" + encodeURIComponent(p.id);
   const price = `<span class="price">${money(p.price_cents)} USD</span>` +
@@ -47,7 +50,7 @@ function card(p) {
       `<p class="store-card-tagline">${esc(p.tagline || "")}</p>` +
       `<div class="store-card-price">${price}</div>` +
       `<div class="store-card-actions">` +
-        `<button type="button" class="btn btn-red" data-shop-add="${esc(p.id)}" data-shop-qty="1">Order hardware device</button>` +
+        `<button type="button" class="btn btn-red" data-shop-add="${esc(p.id)}" data-shop-qty="1">${esc(orderLabel(p))}</button>` +
         `<a class="btn btn-outline" href="${href}">Details</a>` +
       `</div>` +
     `</div>` +
@@ -65,12 +68,12 @@ function detailBody(p) {
   if ((p.includes && p.includes.length) || (p.not_included && p.not_included.length)) {
     includes = `<div class="pd-includes">`;
     if (p.includes && p.includes.length) includes += `<div><h3>In the box</h3><ul>${p.includes.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`;
-    if (p.not_included && p.not_included.length) includes += `<div><h3>Not included</h3><ul>${p.not_included.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`;
+    if (p.not_included && p.not_included.length) includes += `<div><h3>Sold separately</h3><ul>${p.not_included.map((i) => `<li>${esc(i)}</li>`).join("")}</ul></div>`;
     includes += `</div>`;
   }
   const firmwareBlock = device
     ? `<h3>Firmware status and updates</h3>` +
-      `<p>This model ships with signed Standard firmware 1.0.0. Download the firmware image, manifest, SHA-256 hash and detached Ed25519 signature from the <a href="${MAIN}/downloads">Downloads page</a>, verify both checks, and read the <a href="${MAIN}/security/status">Security status page</a> for current advisories. The source code is public under the MIT licence at <a href="${MAIN}/downloads/source">/downloads/source</a> and the release is independently audited by CipherHarbor Security Labs (<a href="${MAIN}/security/audits">audit report</a>). Do not install a firmware file from any other source.</p>` +
+      `<p>This model ships with signed Standard firmware 1.0.0. Download the firmware image, manifest, SHA-256 hash and detached Ed25519 signature from the <a href="${MAIN}/downloads">Downloads page</a>, verify both checks, and read the <a href="${MAIN}/security/status">Security status page</a> for current advisories. The source code is public under the MIT licence at <a href="${MAIN}/downloads/source">/downloads/source</a> and the release is independently audited by CipherHarbor Security Labs (<a href="${MAIN}/security/audit-report">audit report</a>). Do not install a firmware file from any other source.</p>` +
       `<h3>Setup requirements</h3>` +
       `<p>Inspect the tamper-evident bag, match the bag number with the device screen, set a PIN, create and back up the seed, then test recovery. Read the <a href="${MAIN}/start">Start here checklist</a> before you move funds.</p>`
     : `<h3>Firmware and keys</h3>` +
@@ -99,8 +102,8 @@ function detailBody(p) {
             `<input type="number" min="1" max="99" step="1" value="1" readonly aria-label="Quantity">` +
             `<button type="button" data-dk-qty-inc aria-label="Increase quantity">+</button>` +
           `</div>` +
-          `<button type="button" class="btn btn-red btn-large pd-add" data-shop-add="${esc(p.id)}" data-shop-qty="1">Order hardware device</button>` +
-          `<button type="button" class="btn btn-outline btn-large" data-shop-checkout="${esc(p.id)}" data-shop-qty="1">Order hardware device — Checkout</button>` +
+          `<button type="button" class="btn btn-red btn-large pd-add" data-shop-add="${esc(p.id)}" data-shop-qty="1">${esc(orderLabel(p))}</button>` +
+          `<button type="button" class="btn btn-outline btn-large" data-shop-checkout="${esc(p.id)}" data-shop-qty="1">${esc(orderLabel(p))} — Checkout</button>` +
         `</div>` +
         `<p class="pd-note">No payment is taken on this page. Add the item to your order, or go straight to checkout to send an order request. The Dire Key team replies by email within 1 business day. Online ordering needs JavaScript. You can also contact <a href="${MAIN}/contact">Dire Key support</a>.</p>` +
         `<ul class="pd-points">` +

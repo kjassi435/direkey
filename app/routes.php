@@ -69,6 +69,7 @@ function dispatch(string $uri): void
         '/terms-of-use' => '/legal/terms-of-use',
         '/responsible-disclosure' => '/legal/responsible-disclosure',
         '/historical-disclosures' => '/security/disclosures',
+        '/security/audits' => '/security/audit-report',
         '/about-pushtx' => '/features/nfc-push-tx',
         '/anti-phishing-words' => '/features/anti-phishing-words',
         '/ccc-feature' => '/features/co-signing',

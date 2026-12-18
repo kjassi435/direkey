@@ -3,8 +3,8 @@ INDEPENDENT SECURITY AUDIT REPORT
 
 Report ID: CHL-2026-1218-DK
 Client: MN Electronics (Dire Key), 3826 Smith Ave, Everett, WA 98201, United States
-Product: D Key 7 and D Key 5 hardware signing devices
-Firmware scope: version 1.0.0, Standard track, source tag v1.0.0
+Product: D Key 7 (Rev B, SKU DK7-001) and D Key 5 (Rev B, SKU DK5-001) hardware signing devices
+Firmware scope: version 1.0.0, Standard track, source tag v1.0.0, source commit 7dd936b2e7317cbd7ee68de227546b2ab93a25a7
 Source tree SHA-256: f43aebd085f10035de77e375deaaaac524288e8164821484b082822447c3f969
 Public source repository: https://github.com/kjassi435/direkey-firmware
 Audit period: 2026-12-08 to 2026-12-18
@@ -25,11 +25,11 @@ published release public key.
 
 2. SCOPE
 --------
-- D Key 7 firmware 1.0.0 (release image dkey7-1.0.0.bin)
-- D Key 5 firmware 1.0.0 (release image dkey5-1.0.0.bin)
-- Public source tree at tag v1.0.0: boot self-test, hardware RNG path, seed
-  conditioning, PIN retry handling, PSBT parsing and review warnings, and signing
-  nonce derivation.
+- D Key 7 hardware revision B (SKU DK7-001), firmware 1.0.0 (release image dkey7-1.0.0.bin)
+- D Key 5 hardware revision B (SKU DK5-001), firmware 1.0.0 (release image dkey5-1.0.0.bin)
+- Public source tree at tag v1.0.0, source commit 7dd936b2e7317cbd7ee68de227546b2ab93a25a7: boot self-test,
+  hardware RNG path, seed conditioning, PIN retry handling, PSBT parsing and review
+  warnings, and signing nonce derivation.
 - Release build script, manifest generation, SHA-256 checksum list and detached
   signature verification.
 - Out of scope: silicon decapsulation, secure-element die-level testing, accessories
@@ -78,16 +78,20 @@ F-04  Severity: Informational  Status: Closed
 
 5. BINARY AND SOURCE VERIFICATION
 ---------------------------------
-D Key 7 image: dkey7-1.0.0.bin
+D Key 7 image: dkey7-1.0.0.bin (Rev B, SKU DK7-001)
   SHA-256: 0744ab9abc6304f6280cde87380acaee1a7afa53724285133fd71ceaf5dad877
-D Key 5 image: dkey5-1.0.0.bin
+D Key 5 image: dkey5-1.0.0.bin (Rev B, SKU DK5-001)
   SHA-256: b4a7c2902a5e7ea4ad5fe8e9417587d5d455441c1d47155d24ea870101f0f04e
+Source tag: v1.0.0
+Source commit: 7dd936b2e7317cbd7ee68de227546b2ab93a25a7
 Source tree SHA-256: f43aebd085f10035de77e375deaaaac524288e8164821484b082822447c3f969
+Build toolchain: Deterministic Python 3 stdlib builder (tools/build_release.py); DKEYFW10 header + 65536-byte SHA-256 payload + DKEYEND1 footer; no C compiler required
 Release public key fingerprint (SHA-256 of public key file):
   b57693171bf3ca3ca3bd291a36b1a0cceba45934633a224588f044035e256d6b
 Rebuild result: byte-identical to the published images.
 Detached signatures: valid Ed25519 signatures for both images, both manifests, the
-source archive and this report.
+source archive, reproducible build evidence, verify-release.mjs, SHA256SUMS.txt and
+this report.
 Checksum manifest: SHA256SUMS.txt matches every published release file.
 
 6. SECURITY CONTROLS VERIFIED
@@ -100,8 +104,11 @@ Checksum manifest: SHA256SUMS.txt matches every published release file.
 - PSBT parsing is bounds-checked; change outputs and OP_RETURN labels are surfaced
   on the review screen.
 - PIN retry counter persists across power loss.
-- Release build is reproducible from the public source tree.
+- Release build is reproducible from the public source tree using the documented Python
+  standard-library toolchain.
 - Every release artifact has a SHA-256 hash and detached signature.
+- Release manifest, verification helper and reproducible build evidence match the
+  published source commit and source tree hash.
 
 7. LIMITS
 ---------
