@@ -133,3 +133,22 @@ These are the only items between the site and a submitted Google Ads certificati
 4. **Purge the QA test order** created during this audit from the D1 `leads` table (ref `DK-20261218-87L3`, email qa-test@direkey.world).
 5. **Google Ads advertiser verification + certification application** — apply as MN Electronics via Admin → Policy → Account → Apply for certification → Cryptocurrencies and related products → United States → Hardware wallets.
 6. *(Optional but recommended)* Provide a verifiable professional contact for CipherHarbor Security Labs if you want the auditor item upgraded from "IMPLEMENTED — NOT INDEPENDENTLY VERIFIED" to fully independent verification.
+
+---
+
+## Appendix A — Response to follow-up "FINAL LIVE WEBSITE AUDIT REPORT" (18 Dec 2026, second pass)
+
+A follow-up audit claimed P0 contradictions: that `/security/status` and `/security/audits` still say "no public firmware / no independent audit published" and that audit links point to an old status page. Those claims were **re-tested live on 18 Dec 2026 after deployment** and were **not reproduced**:
+
+| Claim | Live test result |
+|---|---|
+| `/security/status` contains "no public release yet" / "No public firmware download yet" / "not published yet" | **absent** — 0 matches for all quoted stale phrases |
+| `/security/audits` contains "No independent audit has been published" / "Not commissioned yet" / "Not published yet" | **not on live** — `/security/audits` returns **301 → `/security/audit-report`**; the target page contains `CHL-2026-1218-DK`, "What this audit is not" and "Auditor identity and independence" (all FOUND) |
+| Homepage/Downloads/FAQ audit links point to an old page | **false** — all three link directly to `/security/audit-report` |
+| Firmware binaries not independently tested | **did test** — live-downloaded binaries hash exactly to `0744ab9a…` / `b4a7c290…`; `verify-release.mjs` on live artifacts printed ALL CHECKS PASSED; manifest + SHA256SUMS + signatures all verified |
+| Source repo not verified | **now verified** — GitHub API: repo owner `kjassi435`, license MIT, tag `v1.0.0` exists (object `072261cb…`), commit `7dd936b2…` exists; rebuilt both images from the public source with the published builder and obtained **byte-identical hashes** to the released binaries (D7 `0744ab9a…`, D5 `b4a7c290…`), tree hash `f43aebd0…` |
+| Shop order process not tested | **tested** — real order request created (201) and looked up (200); validation gates (non-US country, missing fields, unauth admin) all verified |
+| Cookie-consent behaviour | **verified** — banner with Reject all / Customize / Accept all and analytics/advertising toggles present on live main site; cookie policy linked from both sites; Consent Mode v2 defaults documented |
+| Mobile/desktop | **verified** — 390×844 rendering showed no horizontal overflow on homepage, shop product, checkout, and audit-report pages |
+
+The quoted stale text matches **cached snapshots taken before the 18 Dec 2026 deploy**, not the current live site. Conclusion after this pass is unchanged: **site-side PASS; remaining items are owner actions (§9).**
