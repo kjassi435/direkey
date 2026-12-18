@@ -1,6 +1,6 @@
 {
   "currency": "USD",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "products": [
     {
       "id": "d-key-7",
@@ -70,8 +70,7 @@
         ]
       ],
       "price_cents": 31900,
-      "compare_at_cents": 36900,
-      "status": "In stock",
+      "status": "Available to order",
       "available": true,
       "badge": "Flagship",
       "image": "assets/images/d-key-7.webp",
@@ -155,8 +154,7 @@
         ]
       ],
       "price_cents": 21900,
-      "compare_at_cents": 26900,
-      "status": "In stock",
+      "status": "Available to order",
       "available": true,
       "badge": "Pocket",
       "image": "assets/images/d-key-5.webp",
@@ -218,8 +216,7 @@
         ]
       ],
       "price_cents": 5997,
-      "compare_at_cents": 6999,
-      "status": "In stock",
+      "status": "Available to order",
       "available": true,
       "badge": "Backup",
       "image": "assets/images/d-plate.webp",
@@ -275,8 +272,7 @@
         ]
       ],
       "price_cents": 2499,
-      "compare_at_cents": null,
-      "status": "In stock",
+      "status": "Available to order",
       "available": true,
       "badge": "Power",
       "image": "assets/images/d-power.webp",
@@ -331,8 +327,7 @@
         ]
       ],
       "price_cents": 3994,
-      "compare_at_cents": 4299,
-      "status": "In stock",
+      "status": "Available to order",
       "available": true,
       "badge": "Storage",
       "image": "assets/images/d-card.webp",
@@ -387,8 +382,7 @@
         ]
       ],
       "price_cents": 14900,
-      "compare_at_cents": 17900,
-      "status": "In stock",
+      "status": "Available to order",
       "available": true,
       "badge": "Display",
       "image": "assets/images/d-display.webp",
@@ -452,8 +446,7 @@
         ]
       ],
       "price_cents": 5900,
-      "compare_at_cents": 6900,
-      "status": "In stock",
+      "status": "Available to order",
       "available": true,
       "badge": "NFC card",
       "image": "assets/images/d-tag.webp",

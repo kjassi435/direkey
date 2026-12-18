@@ -54,7 +54,7 @@ function guides_data(): array
                 ['Inspect the bag', 'Check the tamper-evident bag, record the number and open it only if intact.', 'The bag is intact and the number is recorded.'],
                 ['Power on and check Genuine', 'Insert the battery. Compare the screen number with the bag. Check Genuine before PIN entry.', 'The numbers match and the device is genuine.'],
                 ['Set PIN and anti-phishing words', 'Type the first PIN prefix, read the two words and memorise them. Finish the PIN.', 'You recognise the word pair.'],
-                ['Update firmware', 'Stop at the main menu. Install the verified release and confirm the version.', 'The LCD shows the recommended version.'],
+                ['Install verified firmware', 'Stop at the main menu. Download signed firmware 1.0.0 from /downloads, verify the SHA-256 hash and Ed25519 signature, install it and confirm version 1.0.0.', 'The device runs verified firmware 1.0.0.'],
                 ['Create and back up a seed', 'Generate a seed with private entropy. Write it down, pass the quiz and test recovery.', 'The backup is tested.'],
             ],
             [
@@ -76,7 +76,7 @@ function guides_data(): array
                 ['Inspect the bag', 'Check the tamper-evident bag, record the number and open it only if intact.', 'The bag is intact and the number is recorded.'],
                 ['Power on and check Genuine', 'Connect power-only USB. Compare the screen number with the bag. Check Genuine before PIN entry.', 'The numbers match and the device is genuine.'],
                 ['Set PIN and anti-phishing words', 'Type the first PIN prefix, read the two words and memorise them. Finish the PIN.', 'You recognise the word pair.'],
-                ['Update firmware', 'Stop at the main menu. Install the verified release and confirm the version.', 'The OLED shows the recommended version.'],
+                ['Install verified firmware', 'Stop at the main menu. Download signed firmware 1.0.0 from /downloads, verify the SHA-256 hash and Ed25519 signature, install it and confirm version 1.0.0.', 'The device runs verified firmware 1.0.0.'],
                 ['Create and back up a seed', 'Generate a seed with private entropy. Write it down, pass the quiz and test recovery.', 'The backup is tested.'],
             ],
             [

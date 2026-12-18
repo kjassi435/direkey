@@ -97,10 +97,10 @@ function start_data(): array
 {
     return [
         'hub_steps' => [
-            ['title' => 'First run', 'text' => 'Inspect the bag, set your PIN, update firmware and create a seed with your own entropy.', 'href' => '/start/first-run'],
+            ['title' => 'First run', 'text' => 'Inspect the bag, set your PIN, install signed firmware 1.0.0 and create a seed with your own entropy.', 'href' => '/start/first-run'],
             ['title' => 'Choose D Key 7 or D Key 5', 'text' => 'Pick the screen, input and signing paths that fit how you will use the device.', 'href' => '/start/choose-model'],
             ['title' => 'Back up first', 'text' => 'Write the seed clearly, add a metal or encrypted backup and test recovery before the stack.', 'href' => '/start/backup-first'],
-            ['title' => 'Update and verify firmware', 'text' => 'Check the current release, verify the hash and signature, then confirm the version on the device.', 'href' => '/start/firmware-update'],
+            ['title' => 'Update and verify firmware', 'text' => 'Download signed firmware 1.0.0, verify the SHA-256 hash and Ed25519 signature, then confirm version 1.0.0 on the device.', 'href' => '/start/firmware-update'],
         ],
         'first-run' => [
             'title' => 'First run',
@@ -111,7 +111,7 @@ function start_data(): array
                 ['title' => 'Inspect the bag and device', 'text' => 'Check the tamper-evident bag for cuts, resealing or missing pieces. Note the bag number. Open it only after you are satisfied.', 'outcome' => 'The bag is intact and the number is recorded.'],
                 ['title' => 'Power on and check the bag number', 'text' => 'Insert a battery or connect power-only USB. Compare the number on the screen with the bag and tear-off tab. Check the Genuine status before you enter a PIN.', 'outcome' => 'The numbers match and the device shows Genuine.'],
                 ['title' => 'Set a PIN and learn the anti-phishing words', 'text' => 'Choose a PIN you can remember. Split it into two parts. After the first part, read the two words and memorise them. Never share them.', 'outcome' => 'You can enter the PIN and recognise the word pair.'],
-                ['title' => 'Update firmware before creating a seed', 'text' => 'Stop at the main menu. Follow the firmware update guide. Verify the hash and signature before you install. Confirm the version on the device.', 'outcome' => 'The device runs the recommended release.'],
+                ['title' => 'Install verified firmware before creating a seed', 'text' => 'Stop at the main menu. Download signed firmware 1.0.0 from /downloads, verify the SHA-256 hash and Ed25519 signature, install it and confirm version 1.0.0 on the device.', 'outcome' => 'The device runs verified firmware 1.0.0.'],
                 ['title' => 'Create a seed with your own entropy', 'text' => 'Start seed generation. Add private user entropy with unpredictable key presses, dice rolls or coin flips. Do not use a seed from a website or a photo.', 'outcome' => 'The device shows a new 24-word seed.'],
                 ['title' => 'Write and verify the backup', 'text' => 'Write every word clearly in sequence. Run the device backup quiz. Store the seed apart from the passphrase and the device.', 'outcome' => 'The backup quiz passes and the words are readable.'],
                 ['title' => 'Run a recovery drill', 'text' => 'Restore the seed on a spare device. Confirm the same addresses appear. Do not skip this step.', 'outcome' => 'The restored device matches the original.'],

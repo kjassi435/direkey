@@ -39,7 +39,7 @@ function docs_data_a(): array
         ], [
             ['Inspect and power on', 'Check the bag, match the number on the LCD and confirm Genuine before PIN entry.'],
             ['Set PIN and words', 'Type the first PIN prefix, read the two words and memorise them. Finish the PIN.'],
-            ['Update and create seed', 'Install the verified release, then generate a seed with private entropy.'],
+            ['Install signed firmware and create seed', 'Download signed firmware 1.0.0 from /downloads, verify the SHA-256 hash and Ed25519 signature, install it and confirm version 1.0.0, then generate a seed with private entropy.'],
             ['Pair a wallet', 'Export the watch-only descriptor. Test a small receive and spend with QR or MicroSD.'],
         ], 'The QR camera does not connect the signer to the internet. It only reads frames from a screen or paper. Review every field on the LCD before signing.', ['quick', 'qr-scanner', 'd-key-7'], 'D Key 7'),
         'beginner' => dk_doc('Beginner guide', 'Getting started', 'A plain-language path through the first week with a Dire Key. Learn the words, the risks and the next safe step.', [

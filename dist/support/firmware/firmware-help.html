@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Fix firmware update problems — Support | Dire Key</title>
-  <meta name="description" content="Check the current release, verify the download and recover from a failed update.">
+  <meta name="description" content="Check the current release, verify the signed firmware 1.0.0 download and recover from a failed update.">
   <link rel="canonical" href="https://direkey.world/support/firmware/firmware-help">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dire Key">
   <meta property="og:title" content="Fix firmware update problems — Support | Dire Key">
-  <meta property="og:description" content="Check the current release, verify the download and recover from a failed update.">
+  <meta property="og:description" content="Check the current release, verify the signed firmware 1.0.0 download and recover from a failed update.">
   <meta property="og:image" content="https://direkey.world/assets/images/d-key-7.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/assets/images/favicon.svg?v=1797492365" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo-500.ttf?v=1797492202" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=1797568851">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797593320">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dire Key","legalName":"MN Electronics","url":"https://direkey.world/","email":"support@direkey.world","telephone":"+1-425-258-9193","address":{"@type":"PostalAddress","streetAddress":"3826 Smith Ave","addressLocality":"Everett","addressRegion":"WA","postalCode":"98201","addressCountry":"US"}}</script>  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://direkey.world/"},{"@type":"ListItem","position":2,"name":"Support","item":"https://direkey.world/support"},{"@type":"ListItem","position":3,"name":"Firmware","item":"https://direkey.world/support/firmware"},{"@type":"ListItem","position":4,"name":"Fix firmware update problems","item":"https://direkey.world/support/firmware/firmware-help"}]}</script></head>
 <body class="">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -172,7 +172,7 @@
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/support">Support</a></li><li><a href="/support/firmware">Firmware help</a></li><li aria-current="page">Fix firmware update problems</li></ol></nav>    <p class="eyebrow">Support · Firmware help</p>
     <h1>Fix firmware update problems</h1>
-    <p class="lead">Check the current release, verify the download and recover from a failed update.</p>
+    <p class="lead">Check the current release, verify the signed firmware 1.0.0 download and recover from a failed update.</p>
     <p class="byline"><span>Applies to: D Key 7, D Key 5</span><span>Verified 17 Dec 2026</span></p>
   </div>
 </section>
@@ -184,7 +184,7 @@
         <h2>What you may be seeing</h2>
         <ul><li>The hash or signature does not match.</li><li>The device does not see the release file.</li><li>The update stops or the version does not change.</li></ul>
         <h2>Step by step</h2>
-        <ol class="step-list"><li><h3>Check the status page</h3><p>Confirm the recommended version for your model and track.</p></li><li><h3>Download from the official page</h3><p>Get the manifest, signature and SHA256SUMS.txt. Delete any other copy.</p></li><li><h3>Verify hash and signature</h3><p>Compare the SHA-256 and verify the signature with the release key.</p></li><li><h3>Install with stable power</h3><p>Use a fresh battery or USB-C power. Do not disconnect during install.</p></li><li><h3>Confirm the version</h3><p>After reboot, open the version screen and compare it with the status page.</p></li></ol>
+        <ol class="step-list"><li><h3>Check the status page</h3><p>Confirm the recommended version for your model and track.</p></li><li><h3>Download from the official page</h3><p>Get the firmware image, manifest, signature, SHA256SUMS.txt and release public key from /downloads. Delete any other copy.</p></li><li><h3>Verify hash and signature</h3><p>Compare the SHA-256 and verify the signature with the release key.</p></li><li><h3>Install with stable power</h3><p>Use a fresh battery or USB-C power. Do not disconnect during install.</p></li><li><h3>Confirm the version</h3><p>After reboot, open the version screen and compare it with the status page.</p></li></ol>
         <div class="callout callout-warning" role="note"><div class="callout-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></div><div><strong class="callout-title">If it still fails</strong><div class="callout-body"><p>If verification fails, stop and download again. If the device does not see the file, check FAT32 and the folder path. If the update still fails, contact support with the exact error.</p></div></div></div>        <div class="content-grid-2 mt-4">
           <div class="card"><h3>What to send support</h3><p>Model, current firmware version, target version, the exact error and whether the hash and signature passed.</p></div>
           <div class="card card-soft"><h3>What never to send</h3><p>Seed words, PIN, passphrase, private keys, backup files, descriptors, xpubs and funded PSBTs. Dire Key support will never ask for them.</p></div>

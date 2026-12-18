@@ -93,13 +93,13 @@ function support_details(): array
             'category' => 'getting-started',
             'applies' => 'D Key 7, D Key 5',
             'verified' => '17 Dec 2026',
-            'summary' => 'A safe path from an unopened box to a tested device. Update firmware before you create or restore a seed.',
+            'summary' => 'A safe path from an unopened box to a tested device. Check the firmware status before you create or restore a seed.',
             'symptoms' => ['You have a new device and want the shortest safe path.', 'You are unsure whether to update firmware before creating a seed.', 'You want to verify your backup before you rely on it.'],
             'steps' => [
                 ['Inspect the bag', 'Check for cuts, resealing or missing pieces. Record the bag number.'],
                 ['Power on and match', 'Compare the screen number with the bag. Check Genuine before PIN entry.'],
                 ['Set PIN and words', 'Enter the first PIN prefix, read the two words and memorise them. Finish the PIN.'],
-                ['Update firmware', 'Install the verified release and confirm the version.'],
+                ['Install verified firmware', 'Download signed firmware 1.0.0 from /downloads, verify the SHA-256 hash and Ed25519 signature, install it and confirm version 1.0.0 on the device.'],
                 ['Create and back up', 'Generate a seed with private entropy. Write it down and test recovery.'],
             ],
             'if_fails' => 'If the bag number and screen number do not match, stop and contact support. Do not create a seed. If the device will not power on, check the battery or power source.',
@@ -107,7 +107,7 @@ function support_details(): array
             'never' => $never,
             'related' => ['/start/first-run', '/start/backup-first', '/guides'],
             'faqs' => [
-                ['q' => 'Can I skip the firmware update?', 'a' => '<p>No. Update before seed generation. A later update does not repair a weakened seed.</p>'],
+                ['q' => 'Can I skip the firmware update?', 'a' => '<p>No. Install signed firmware 1.0.0 and verify its SHA-256 hash and Ed25519 signature before seed generation. A later update does not repair a weakened seed.</p>'],
             ],
         ],
         'models/help-by-model' => [
@@ -183,11 +183,11 @@ function support_details(): array
             'category' => 'firmware',
             'applies' => 'D Key 7, D Key 5',
             'verified' => '17 Dec 2026',
-            'summary' => 'Check the current release, verify the download and recover from a failed update.',
+            'summary' => 'Check the current release, verify the signed firmware 1.0.0 download and recover from a failed update.',
             'symptoms' => ['The hash or signature does not match.', 'The device does not see the release file.', 'The update stops or the version does not change.'],
             'steps' => [
                 ['Check the status page', 'Confirm the recommended version for your model and track.'],
-                ['Download from the official page', 'Get the manifest, signature and SHA256SUMS.txt. Delete any other copy.'],
+                ['Download from the official page', 'Get the firmware image, manifest, signature, SHA256SUMS.txt and release public key from /downloads. Delete any other copy.'],
                 ['Verify hash and signature', 'Compare the SHA-256 and verify the signature with the release key.'],
                 ['Install with stable power', 'Use a fresh battery or USB-C power. Do not disconnect during install.'],
                 ['Confirm the version', 'After reboot, open the version screen and compare it with the status page.'],

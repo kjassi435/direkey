@@ -165,7 +165,7 @@ function careers_data(): array
                 'title' => 'Production Manager',
                 'posted' => '2026-12-01',
                 'type' => 'Full-time',
-                'location' => 'Remote, with Toronto business-hours overlap',
+                'location' => 'Remote, with US Pacific time business-hours overlap',
                 'summary' => 'Own the production flow for Dire Key hardware: bills of materials, component pricing, suppliers, contract manufacturers, shipping and inventory handoff.',
                 'sections' => [
                     ['heading' => 'What you will do', 'list' => [
@@ -192,7 +192,7 @@ function careers_data(): array
                 'title' => 'Sr. Designer',
                 'posted' => '2026-12-01',
                 'type' => 'Full-time',
-                'location' => 'Remote, with Toronto business-hours overlap',
+                'location' => 'Remote, with US Pacific time business-hours overlap',
                 'summary' => 'Design Dire Key products, websites, packaging and education material. Turn rough hardware ideas into clear, useful and memorable work.',
                 'sections' => [
                     ['heading' => 'What you will do', 'list' => [
@@ -218,7 +218,7 @@ function careers_data(): array
                 'title' => 'Sr. Embedded Engineer (MicroPython/C/ARM)',
                 'posted' => '2026-12-01',
                 'type' => 'Full-time',
-                'location' => 'Remote, with Toronto business-hours overlap',
+                'location' => 'Remote, with US Pacific time business-hours overlap',
                 'summary' => 'Build small, robust, security-focused hardware and firmware that Bitcoiners trust with real money. Own the work from idea through firmware, board bring-up and manufacturing support.',
                 'sections' => [
                     ['heading' => 'What you will do', 'list' => [

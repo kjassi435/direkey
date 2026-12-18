@@ -91,7 +91,7 @@ function detailBody(p) {
         (p.tagline ? `<p class="pd-tagline">${esc(p.tagline)}</p>` : "") +
         `<div class="pd-price-row"><span class="pd-price">${money(p.price_cents)} USD</span>` +
           (p.compare_at_cents ? `<span class="pd-compare">${money(p.compare_at_cents)}</span>` : "") +
-          `<span class="badge badge-green">${esc(p.status || "In stock")}</span></div>` +
+          `<span class="badge badge-green">${esc(p.status || "Available to order")}</span></div>` +
         `<p class="pd-summary">${esc(p.summary || "")}</p>` +
         `<div class="pd-cart">` +
           `<div class="qty" data-dk-qty>` +
@@ -105,7 +105,9 @@ function detailBody(p) {
         `<p class="pd-note">No payment is taken on this page. Add the item to your order, or go straight to checkout to send an order request. The Dire Key team replies by email within 1 business day. Online ordering needs JavaScript. You can also contact <a href="${MAIN}/contact">Dire Key support</a>.</p>` +
         `<ul class="pd-points">` +
           `<li><strong>Order request only.</strong> No card details are collected and no payment is taken online.</li>` +
+          `<li><strong>Availability confirmed by email.</strong> This page is not a live inventory counter. An order request does not reserve stock; we confirm availability and the next steps in our reply.</li>` +
           `<li><strong>Reply by email.</strong> The Dire Key team reviews each request and replies within 1 business day with an invoice or payment link and the next steps.</li>` +
+          `<li><strong>Order acceptance.</strong> Your request becomes a confirmed order only when MN Electronics accepts it by email. Any invoice or payment link comes from MN Electronics.</li>` +
           (p.notes ? `<li>${esc(p.notes)}</li>` : "") +
           `<li><strong>Seller and payment recipient:</strong> ${esc(SELLER)}. Dire Key is a brand of MN Electronics.</li>` +
         `</ul>` +

@@ -40,7 +40,7 @@
     function statusLabel(product) {
       if (!product) return "";
       if (!product.available) return "Unavailable";
-      return product.status || "In stock";
+      return product.status || "Available to order";
     }
 
     function isAvailable(product) {

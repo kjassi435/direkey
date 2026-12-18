@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/assets/images/favicon.svg?v=1797492365" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/archivo-500.ttf?v=1797492202" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="/assets/css/style.css?v=1797568851">
+  <link rel="stylesheet" href="/assets/css/style.css?v=1797593320">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dire Key","legalName":"MN Electronics","url":"https://direkey.world/","email":"support@direkey.world","telephone":"+1-425-258-9193","address":{"@type":"PostalAddress","streetAddress":"3826 Smith Ave","addressLocality":"Everett","addressRegion":"WA","postalCode":"98201","addressCountry":"US"}}</script>  </head>
 <body class="home">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -200,6 +200,7 @@
 <section class="definition">
   <div class="container">
     <p><strong>More than a signer.</strong> D Key stays Bitcoin-only and keeps standard recovery material. Set it up on the device without a Dire Key account. Move signed data by QR, MicroSD, NFC or USB. The keys stay offline.</p>
+    <p class="definition-compliance">Dire Key sells physical, non-custodial Bitcoin signing devices. The device stores private keys and signs transactions approved by the user. MN Electronics does not buy, sell, exchange, trade or custody cryptocurrency. <a href="/about">About</a> · <a href="/legal/product-terms">Terms of Sale</a> · <a href="/contact">Contact</a></p>
   </div>
 </section>
 
@@ -233,7 +234,7 @@
               <a class="start-card" href="/start/first-run">
           <span class="start-num">01</span>
           <h3>First run</h3>
-          <p>Inspect the bag, set your PIN, update firmware and create a seed with your own entropy.</p>
+          <p>Inspect the bag, set your PIN, install signed firmware 1.0.0 and create a seed with your own entropy.</p>
           <span class="text-link">Open step <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
         </a>
               <a class="start-card" href="/start/choose-model">
@@ -251,7 +252,7 @@
               <a class="start-card" href="/start/firmware-update">
           <span class="start-num">04</span>
           <h3>Update and verify firmware</h3>
-          <p>Check the current release, verify the hash and signature, then confirm the version on the device.</p>
+          <p>Download signed firmware 1.0.0, verify the SHA-256 hash and Ed25519 signature, then confirm version 1.0.0 on the device.</p>
           <span class="text-link">Open step <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
         </a>
           </div>
@@ -350,11 +351,12 @@
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head-center"><p class="eyebrow">More than a transaction signer</p><h2>One Bitcoin signer. Several security roles.</h2><p class="lead">Keep recovery phrases from other devices, derive child seeds and store critical notes in encrypted settings. Model availability is shown on each card.</p></div>    <div class="content-grid-3">
+    <div class="section-head section-head-center"><p class="eyebrow">More than a transaction signer</p><h2>One Bitcoin signer. Several security roles.</h2><p class="lead">Keep recovery phrases from other devices, derive child seeds and store critical notes in encrypted settings. These are functions performed locally by the physical device, not hosted services — MN Electronics does not host, manage or control customer funds. Model availability is shown on each card.</p></div>    <div class="content-grid-3">
       <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></svg><h3>Secure Notes &amp; Passwords</h3><p>Keep encrypted notes and critical passwords in settings protected by the master seed key. D Key 7 only.</p><span class="badge badge-red">D Key 7</span></div>
       <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21c-4-3-7-6-7-11a7 7 0 0114 0c0 5-3 8-7 11z"/><path d="M12 8v6M9 11h6"/></svg><h3>BIP-85 child seeds</h3><p>Derive separate child seeds for other wallets from one master backup. Back up the master seed and test recovery.</p><span class="badge">Both models</span></div>
       <div class="beyond-card"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><h3>Seed Vault &amp; Temporary Seed</h3><p>Keep multiple secrets in encrypted settings or use a temporary secret for one session. Not a replacement for your main seed.</p><span class="badge">Both models</span></div>
     </div>
+    <p class="table-note text-center mt-4">Advanced tools — Secure Notes, Seed Vault, Temporary Seed, co-signing and Key Teleport — all run locally on the device.</p>
     <div class="text-center mt-4"><a class="link-arrow" href="/docs/secure_notes">Go deeper with the docs</a></div>
   </div>
 </section>
@@ -442,7 +444,7 @@
           <tr><th scope="row">QR scanner</th><td class="dk yes">Yes</td><td class="dk no">No</td></tr>
           <tr><th scope="row">MicroSD</th><td class="dk">Dual</td><td class="dk">Single</td></tr>
           <tr><th scope="row">Coercion tools</th><td class="dk">Trick PINs</td><td class="dk">Trick PINs</td></tr>
-          <tr><th scope="row">Firmware verification</th><td class="dk">Hash, signature, version</td><td class="dk">Hash, signature, version</td></tr>
+          <tr><th scope="row">Firmware verification</th><td class="dk">Signed firmware 1.0.0 with SHA-256 hash, Ed25519 signature, public source and independent audit</td><td class="dk">Signed firmware 1.0.0 with SHA-256 hash, Ed25519 signature, public source and independent audit</td></tr>
           <tr><th scope="row">Where it may fit better</th><td class="dk">Bitcoin-only, QR and on-device review</td><td class="dk">Pocketable, air-gapped signing</td></tr>
         </tbody>
       </table>
