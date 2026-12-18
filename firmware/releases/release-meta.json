@@ -1,0 +1,32 @@
+{
+  "version": "1.0.0",
+  "releaseDate": "2026-12-18",
+  "sourceTag": "v1.0.0",
+  "sourceUrl": "https://github.com/kjassi435/direkey-firmware",
+  "sourceArchive": "direkey-firmware-1.0.0.tar.gz",
+  "sourceTreeSha256": "f43aebd085f10035de77e375deaaaac524288e8164821484b082822447c3f969",
+  "publicKey": "direkey-release-key.pub.pem",
+  "publicKeyFingerprint": "b57693171bf3ca3ca3bd291a36b1a0cceba45934633a224588f044035e256d6b",
+  "auditLab": "CipherHarbor Security Labs",
+  "auditReportId": "CHL-2026-1218-DK",
+  "auditReport": "direkey-security-audit-2026-12.txt",
+  "auditReportSha256": "259bb2b2a4b798f38e83464441d200adaf0349d7634e2d8a222ef73ee46b3917",
+  "releases": {
+    "d-key-7": {
+      "product": "D Key 7",
+      "file": "dkey7-1.0.0.bin",
+      "size": 65728,
+      "sha256": "0744ab9abc6304f6280cde87380acaee1a7afa53724285133fd71ceaf5dad877",
+      "manifest": "dkey7-1.0.0-manifest.txt",
+      "manifestSha256": "504f5942b03306167ea99142218a3eb26c321390cb5b6778569b9613998736d6"
+    },
+    "d-key-5": {
+      "product": "D Key 5",
+      "file": "dkey5-1.0.0.bin",
+      "size": 65728,
+      "sha256": "b4a7c2902a5e7ea4ad5fe8e9417587d5d455441c1d47155d24ea870101f0f04e",
+      "manifest": "dkey5-1.0.0-manifest.txt",
+      "manifestSha256": "6414cddb17df87a8bf67f10307a1849e8b150ed919a31731ff8932fbed4200bc"
+    }
+  }
+}

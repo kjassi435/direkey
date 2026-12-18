@@ -1,0 +1,10 @@
+DIRE KEY LEGACY ARCHIVE NOTICE
+
+Legacy models: D Key 3 and D Key 1
+Support status: Legacy archive. They do not receive new features.
+Legacy firmware notes are archived for reference only. Do not install a
+legacy build on a current D Key 7 or D Key 5.
+
+If a legacy seed was generated with a weakened random source, create a new
+seed on current D Key 7 or D Key 5 firmware 1.0.0, verify the backup and move
+funds. Read https://direkey.world/security/migrate.

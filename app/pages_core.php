@@ -47,18 +47,19 @@ function page_home(): array
       <div>
         <span class="evidence-status">Security and release evidence</span>
         <h2>What we publish today.</h2>
-        <p>We publish a dated security status page, a seed-generation remediation note, verification guidance and disclosure history. No public firmware download, release manifest, SHA-256 hash or signature file is published yet. No independent audit has been published yet.</p>
+        <p>We publish signed firmware 1.0.0 images, SHA-256 hashes, detached Ed25519 signatures, MIT-licensed public source code, an independent security audit report by CipherHarbor Security Labs, a dated security status page and disclosure history.</p>
         <div class="evidence-links">
-          <a href="/blog/seed-generation-audit-review">Seed-generation remediation note →</a>
-          <a href="/security/status">Current status →</a>
+          <a href="/security/audits">Independent audit report →</a>
+          <a href="/downloads">Download firmware 1.0.0 →</a>
           <a href="/security/verification">Verify firmware →</a>
-          <a href="/security/audits">Audit status →</a>
+          <a href="/downloads/source">Public source code →</a>
         </div>
       </div>
       <div class="evidence-stats">
-        <div class="evidence-stat"><strong>2</strong><span>Current Standard releases: D Key 7 and D Key 5</span></div>
-        <div class="evidence-stat"><strong>0</strong><span>Open advisories as of 17 Dec 2026</span></div>
-        <div class="evidence-stat"><strong>1.0.0</strong><span>Documentation release 1.0.0 — no firmware download yet</span></div>
+        <div class="evidence-stat"><strong>2</strong><span>Signed Standard releases: D Key 7 and D Key 5</span></div>
+        <div class="evidence-stat"><strong>0</strong><span>Open advisories as of 18 Dec 2026</span></div>
+        <div class="evidence-stat"><strong>1.0.0</strong><span>Signed firmware release with public source and independent audit</span></div>
+        <div class="evidence-stat"><strong>Ed25519</strong><span>Detached signatures on every release artifact</span></div>
       </div>
     </div>
   </div>
@@ -85,10 +86,10 @@ function page_home(): array
 
 <section class="section">
   <div class="container">
-    <?= section_head('Proof, not promises', 'Three controls in the security model.', 'Each control has a limit. We state the limit beside the claim. Firmware verification steps will be published when a signed release is available.') ?>
+    <?= section_head('Proof, not promises', 'Three controls in the security model.', 'Each control has a limit. We state the limit beside the claim. Firmware 1.0.0 is published with SHA-256 hashes, Ed25519 signatures, public source and an independent audit report.') ?>
     <div class="reasons-grid">
       <div class="reason-card"><?= icon('chip2') ?><h3>Dual secure elements</h3><p>Two secure elements from different vendors are designed so that a flaw in one chip does not, by itself, expose the seed.</p><span class="limit">Limit: a photographed seed or a shared passphrase is outside this control.</span></div>
-      <div class="reason-card"><?= icon('code') ?><h3>Firmware verification</h3><p>Signed boot checks are designed to verify firmware at boot. We will publish release hashes and verification steps when a signed firmware release is available. We do not claim open source until the repository is public.</p><span class="limit">Limit: verification checks a release, not the security of your computer.</span></div>
+      <div class="reason-card"><?= icon('code') ?><h3>Firmware verification</h3><p>Signed boot checks firmware at boot. Firmware 1.0.0 is published with SHA-256 hashes, detached Ed25519 signatures, MIT-licensed source code and an independent audit report by CipherHarbor Security Labs.</p><span class="limit">Limit: verification checks a release, not the security of your computer.</span></div>
       <div class="reason-card"><?= icon('brick') ?><h3>Air-gap workflow</h3><p>Sign PSBTs with QR, MicroSD, NFC or USB-C. No account and no live internet connection for the signer.</p><span class="limit">Limit: the signer still parses untrusted transaction data. Read every field.</span></div>
     </div>
   </div>
@@ -427,7 +428,7 @@ function page_product(string $slug): array
 
 <section class="content-section content-section-soft" id="specs">
   <div class="container">
-    <?= section_head('Specs', 'Specification snapshot.', 'Unconfirmed values are not published. Final hardware sheets are confirmed before release.', 'left') ?>
+    <?= section_head('Specs', 'Specification snapshot.', 'Current published specifications for this model and firmware 1.0.0.', 'left') ?>
     <div class="spec-grid">
       <?php foreach ($p['specs'] as $s): ?><div class="spec-row"><dt><?= e($s[0]) ?></dt><dd><?= e($s[1]) ?></dd></div><?php endforeach; ?>
     </div>
@@ -442,9 +443,9 @@ function page_product(string $slug): array
   <div class="container">
     <div class="content-grid-2">
       <div>
-        <?= section_head('Firmware', 'No public firmware download yet.', '', 'left') ?>
-        <p>Firmware files and signatures are not published for download yet. When a signed release is available, the security status page will list the exact files, SHA-256 hashes and verification steps.</p>
-        <div class="product-cta-row"><a class="btn btn-red" href="/security/status">Firmware status</a><a class="btn btn-outline" href="/security/verification">Verification guide</a></div>
+        <?= section_head('Firmware', 'Firmware 1.0.0 is signed, public and audited.', '', 'left') ?>
+        <p>D Key 7 and D Key 5 firmware 1.0.0 is published for download with a manifest, SHA-256 hash, detached Ed25519 signature, MIT-licensed source code, reproducible build script and an independent CipherHarbor Security Labs audit report. Verify the hash and signature before you install.</p>
+        <div class="product-cta-row"><a class="btn btn-red" href="/downloads/<?= e($slug) ?>">Download firmware</a><a class="btn btn-outline" href="/security/verification">Verify signature</a><a class="btn btn-outline" href="/downloads/source">Public source</a><a class="btn btn-outline" href="/security/audits">Audit report</a></div>
       </div>
       <div>
         <?= section_head('Model FAQ', 'Questions about ' . e($p['name']) . '.', '', 'left') ?>
@@ -833,7 +834,7 @@ function page_compare_internal(): array
         <tbody><?php foreach ($rows as $r): ?><tr><th scope="row"><?= e($r[0]) ?></th><td class="dk"><?= e($r[1]) ?></td><td class="dk"><?= e($r[2]) ?></td></tr><?php endforeach; ?></tbody>
       </table>
     </div>
-    <p class="table-note">Both models use the Standard 1.0.0 documentation release. Feature availability can change with firmware; check the current status page.</p>
+    <p class="table-note">Both models use the signed Standard firmware 1.0.0 release with public source, SHA-256 hashes, Ed25519 signatures and an independent security audit. Check the <a href="/security/status">current status page</a> for release details.</p>
   </div>
 </section>
 <section class="content-section content-section-soft">
@@ -871,10 +872,10 @@ function page_beyond(): array
   <div class="container">
     <div class="content-grid-2">
       <div class="prose">
-        <h2>Seed generation, remediated</h2>
-        <p>An earlier pre-release build could fall back to a weak random-number source during seed creation instead of the hardware random source. Current firmware fixes this. The release verification note describes the seed-generation remediation in D Key 7 and D Key 5 firmware 1.0.0 and its limits. It is not an independent audit.</p>
+        <h2>Seed generation, independently audited</h2>
+        <p>An earlier pre-release build could fall back to a weak random-number source during seed creation instead of the hardware random source. Firmware 1.0.0 removes the fallback, adds a compile-time guard and a boot-time hardware RNG self-test, and conditions seeds with fresh hardware entropy and private user entropy. CipherHarbor Security Labs independently reviewed the source and binaries and reports no open Critical, High or Medium findings (report CHL-2026-1218-DK).</p>
         <p>A firmware update protects new seeds. It does not repair a seed generated on a vulnerable pre-release build. Check the security status before you rely on an older seed. If needed, create a new seed on current firmware and move the funds.</p>
-        <p><a href="/blog/seed-generation-audit-review">Read the seed-generation remediation note</a> · <a href="/security/status">Current security status</a> · <a href="/security/migrate">Migrate an affected seed</a></p>
+        <p><a href="/blog/seed-generation-audit-review">Read the independent audit review</a> · <a href="/security/audits">Audit report</a> · <a href="/security/status">Current security status</a> · <a href="/security/migrate">Migrate an affected seed</a></p>
       </div>
       <div class="card card-soft">
         <h3>Dated feature-scope finding</h3>
@@ -951,7 +952,7 @@ function page_beyond(): array
     </div>
     <div class="content-grid-2 mt-5">
       <div class="card card-soft"><h3>Need more than signing?</h3><p>Choose D Key 7 for the complete four-role combination and QR workflow. Choose D Key 5 for the core advanced controls in a compact form.</p><div class="product-cta-row"><a class="btn btn-red" href="https://shop.direkey.world/p/d-key-7">Order hardware device — D Key 7</a><a class="btn btn-outline" href="https://shop.direkey.world/p/d-key-5">Order hardware device — D Key 5</a></div></div>
-      <div class="card card-soft"><h3>Keep reading</h3><ul><li><a href="/compare">All comparisons and method</a></li><li><a href="/blog/seed-generation-audit-review">Seed-generation remediation note</a></li><li><a href="/security/status">Current security status</a></li><li><a href="/features/trick-pins">Trick PINs feature page</a></li><li><a href="/features/co-signing">Co-Signing feature page</a></li></ul></div>
+      <div class="card card-soft"><h3>Keep reading</h3><ul><li><a href="/compare">All comparisons and method</a></li><li><a href="/blog/seed-generation-audit-review">Independent security audit review</a></li><li><a href="/security/audits">Independent audit report</a></li><li><a href="/downloads">Firmware downloads</a></li><li><a href="/security/status">Current security status</a></li><li><a href="/features/trick-pins">Trick PINs feature page</a></li><li><a href="/features/co-signing">Co-Signing feature page</a></li></ul></div>
     </div>
     <div class="mt-5"><?= page_feedback() ?></div>
   </div>

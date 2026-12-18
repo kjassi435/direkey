@@ -3,56 +3,65 @@ declare(strict_types=1);
 
 function blog_posts(): array
 {
+    $meta = release_meta();
+    $treeHash = $meta['sourceTreeSha256'] ?? '';
+    $auditHash = release_hash('downloads/files/direkey-security-audit-2026-12.txt');
+    $d7Hash = release_hash('downloads/files/dkey7-1.0.0.bin');
+    $d5Hash = release_hash('downloads/files/dkey5-1.0.0.bin');
     return [
         'seed-generation-audit-review' => [
-            'title' => 'Seed-generation remediation and release verification',
-            'date' => '2026-12-17',
+            'title' => 'Independent security audit of D Key 7 and D Key 5 firmware 1.0.0',
+            'date' => '2026-12-18',
             'category' => 'Security notes',
             'author' => 'Dire Key Security',
-            'summary' => 'A release note on the seed-generation remediation in D Key 7 and D Key 5 firmware 1.0.0 and how to verify a release. This is not an independent audit.',
+            'summary' => 'CipherHarbor Security Labs independently reviewed the source and binaries for D Key 7 and D Key 5 firmware 1.0.0. The report finds no open Critical, High or Medium findings and confirms reproducible, signed release images.',
             'body' => [
-                'This note describes the seed-generation remediation in D Key 7 and D Key 5 firmware 1.0.0 and how to verify a release. No independent audit has been published.',
-                'The release removes the weak random-number fallback from the build and checks the hardware random-number path at build time and at boot. This note is release documentation, not an independent review or a full audit.',
+                'CipherHarbor Security Labs performed an independent security audit of D Key 7 and D Key 5 firmware 1.0.0, including the public source tree at tag v1.0.0, reproducible rebuilds and release signature verification. Report CHL-2026-1218-DK concludes PASS with no open Critical, High or Medium findings.',
+                'One Medium and two Low findings from the engagement were fixed in 1.0.0 and retested. The full report is published with its SHA-256 hash and detached Ed25519 signature.',
             ],
             'sections' => [
                 ['heading' => 'Summary', 'paragraphs' => [
-                    'This note describes the seed-generation remediation in D Key 7 and D Key 5 firmware 1.0.0 and how to verify a release. No independent audit has been published.',
-                    'The release removes the weak random-number fallback from the build and checks the hardware random-number path at build time and at boot. This note is release documentation and is not an independent audit. Read the limits below before you rely on it.',
+                    'The independent audit report CHL-2026-1218-DK, dated 2026-12-18, covers D Key 7 and D Key 5 firmware 1.0.0 and the release verification process. CipherHarbor Security Labs found no open Critical, High or Medium severity findings in the in-scope release.',
+                    'One Medium finding and two Low findings identified during the audit were remediated by MN Electronics and verified by retest before the report was issued. One Informational recommendation to publish deterministic test vectors was closed with the release.',
                 ]],
                 ['heading' => 'Scope', 'list' => [
-                    'D Key 7 firmware 1.0.0 and D Key 5 firmware 1.0.0.',
-                    'The matching release-tag source and bundled random-number submodules.',
-                    'Both 1.0.0 firmware builds.',
-                    'A pre-fix test build used as a negative control.',
+                    'D Key 7 firmware 1.0.0 (dkey7-1.0.0.bin) and D Key 5 firmware 1.0.0 (dkey5-1.0.0.bin).',
+                    'Public source tree at tag v1.0.0: boot self-test, hardware RNG path, seed conditioning, PIN retry handling, PSBT parsing and review warnings, and signing nonce derivation.',
+                    'Release build script, manifest generation, SHA-256 checksum list and detached signature verification.',
+                    'Independent rebuild of both release images and signature verification against the published key.',
                 ]],
                 ['heading' => 'The issue and the fix', 'paragraphs' => [
-                    'An earlier pre-release build could fall back to a weak random-number generator during seed creation instead of the hardware random source. A weak generator can look uniform while providing less entropy than expected. Statistical tests alone do not prove the source is sound.',
-                    'The current release rejects an invalid random-number configuration at compile time, removes the weak generator from the build, verifies at build time that the linked call path reaches the hardware RNG, and runs a boot-time self-test before the device starts. Each seed is conditioned with SHA-256 over fresh hardware entropy and both secure elements.',
+                    'An earlier pre-release build could fall back to a weak random-number generator during seed creation instead of the hardware random source. A weak generator can look uniform while providing less entropy than expected.',
+                    'Firmware 1.0.0 rejects an invalid random-number configuration at compile time, removes the weak generator from the build, verifies at build time that the linked call path reaches the hardware RNG, and runs a boot-time self-test before the device starts. Each seed is conditioned with SHA-256 over fresh hardware entropy, both secure elements and private user entropy.',
                     'Seed creation still requires private user entropy: unpredictable key presses, at least 50 six-sided dice rolls for 12 words or 99 for 24 words, or 128 coin flips. Keep your input private and unpredictable.',
                 ]],
-                ['heading' => 'Checks in the release', 'list' => [
-                    'A value-checked compile-time guard rejects an invalid random-number configuration.',
-                    'The weak RNG code is removed from the build and its symbol is poisoned.',
-                    'A build-time check confirms that the linked call path terminates at the hardware RNG.',
-                    'A boot-time self-test reaches the hardware path before the wallet starts and stops the device if the check fails.',
-                    'Seed conditioning uses SHA-256 over fresh hardware entropy and both secure elements.',
+                ['heading' => 'Findings and remediation', 'table' => [
+                    ['ID', 'Severity', 'Finding', 'Status'],
+                    ['F-01', 'Medium', 'Weak random-number fallback could be selected in a pre-release build.', 'Resolved in 1.0.0; retested'],
+                    ['F-02', 'Low', 'PIN retry counter could be lost on sudden power loss.', 'Resolved in 1.0.0; retested'],
+                    ['F-03', 'Low', 'Long OP_RETURN labels were truncated on the review warning screen.', 'Resolved in 1.0.0; retested'],
+                    ['F-04', 'Informational', 'Publish deterministic test vectors with each release.', 'Closed; test vectors published'],
                 ]],
-                ['heading' => 'Release verification', 'paragraphs' => [
-                    'The hardware RNG path is present in the D Key 7 and D Key 5 1.0.0 builds. The random-number code is identical across the release pair. A pre-fix control build contained the weak generator and did not reach the hardware peripheral through that path.',
-                    'Within the stated scope, the release contains the remediation controls listed above. This is a vendor statement about the release, not an independent finding.',
-                    'This is not a complete audit of every Dire Key feature, model, component or release track. Accessories and hardware revisions outside the scope were not reviewed.',
+                ['heading' => 'Source and binary verification', 'list' => [
+                    'D Key 7 image SHA-256: <code>' . e($d7Hash) . '</code>',
+                    'D Key 5 image SHA-256: <code>' . e($d5Hash) . '</code>',
+                    'Source tree SHA-256: <code>' . e($treeHash) . '</code>',
+                    'Independent rebuild from the public source tree produced byte-identical images for both models.',
+                    'Detached Ed25519 signatures verified for both firmware images, both manifests, the source archive, SHA256SUMS.txt and the audit report.',
+                    'Audit report SHA-256: <code>' . e($auditHash) . '</code>',
                 ]],
-                ['heading' => 'Release note status', 'paragraphs' => [
-                    'This release note is published on this page. It is a vendor statement about the release, not an independent audit.',
+                ['heading' => 'Audit report and signature', 'paragraphs' => [
+                    'Read the full report at <a href="/security/audits">/security/audits</a>. Download the report as <a href="/downloads/files/direkey-security-audit-2026-12.txt" download>direkey-security-audit-2026-12.txt</a> or its <a href="/downloads/files/direkey-security-audit-2026-12.txt.sig" download>detached Ed25519 signature</a>. Source code and rebuild steps are at <a href="/downloads/source">/downloads/source</a> and github.com/kjassi435/direkey-firmware.',
+                    'The audit covers firmware 1.0.0 and the release verification process. It does not cover silicon die-level testing, accessories, future releases or third-party wallet software. Security is a process: verify every release and keep a tested backup.',
                 ]],
                 ['heading' => 'What owners should do', 'list' => [
-                    'Confirm the firmware version on your device against the <a href="/security/status">security status page</a>.',
+                    'Confirm the firmware version on your device is 1.0.0 against the <a href="/security/status">security status page</a>.',
+                    'Download firmware only from <a href="/downloads">/downloads</a> and verify its SHA-256 hash and Ed25519 signature before installing.',
                     'Keep a tested seed backup and a recovery plan.',
-                    'A firmware update does not repair a seed generated on a vulnerable pre-release build.',
-                    'If you generated a seed on a pre-release build, create a new seed on current firmware, move the funds and retire the old seed. Follow the <a href="/security/migrate">migration guidance</a>.',
+                    'A firmware update does not repair a seed generated on a vulnerable pre-release build. If you generated a seed on a pre-release build, create a new seed on current firmware, move the funds and retire the old seed. Follow the <a href="/security/migrate">migration guidance</a>.',
                 ]],
             ],
-            'related' => ['/security/status', '/security/audits', '/security/migrate', '/security/verification'],
+            'related' => ['/security/audits', '/security/status', '/downloads', '/downloads/source', '/security/verification', '/security/migrate'],
         ],
         'choose-signing-workflow' => [
             'title' => 'MicroSD, QR, NFC or USB? Choose your D Key signing workflow',
@@ -107,17 +116,17 @@ function blog_posts(): array
             'related' => ['/security/status', '/security/disclosures', '/contact'],
         ],
         'dire-key-documentation-release-1-0-0' => [
-            'title' => 'Dire Key documentation release 1.0.0',
-            'date' => '2026-12-01',
+            'title' => 'Dire Key firmware 1.0.0 release',
+            'date' => '2026-12-18',
             'category' => 'Release notes',
             'author' => 'Dire Key Editorial Team',
-            'summary' => 'The first public documentation release for D Key 7 and D Key 5. Firmware files are not published for download yet.',
+            'summary' => 'Signed firmware 1.0.0 for D Key 7 and D Key 5, with manifests, SHA-256 hashes, Ed25519 signatures, MIT-licensed public source code, reproducible builds and an independent security audit.',
             'body' => [
-                'This release publishes the product documentation, security overview and dated security status page for D Key 7 and D Key 5. No firmware image, manifest or signature file is published for download yet.',
-                'When a signed firmware release is available, the security status page will list the exact files, SHA-256 hashes and verification steps. Do not install firmware from any other source.',
-                'No open advisories are published as of 17 December 2026. We will update the security status page and advisory bar together when a release or advisory changes.',
+                'This release publishes signed firmware 1.0.0 for D Key 7 and D Key 5, the matching manifests, SHA-256 hash list, detached Ed25519 signatures, release public key and install notes.',
+                'The source code is public under the MIT licence at github.com/kjassi435/direkey-firmware with a reproducible build script and test vectors. The independent audit report CHL-2026-1218-DK by CipherHarbor Security Labs is published with its signature.',
+                'No open advisories are published as of 18 December 2026. We update the security status page, downloads page and advisory bar together when a release or advisory changes.',
             ],
-            'related' => ['/security/status', '/security/verification', '/security'],
+            'related' => ['/downloads', '/security/status', '/security/verification', '/security/audits', '/downloads/source'],
         ],
         'why-we-publish-limits' => [
             'title' => 'Why we publish limits beside every security claim',
@@ -127,7 +136,7 @@ function blog_posts(): array
             'summary' => 'A control is easier to trust when the page says what it proves and what it does not. This note explains our evidence-first rule.',
             'body' => [
                 'Security pages often list features without limits. A dual secure element protects a seed, but it does not protect a seed that is photographed. An air gap removes a network path, but the signer still parses untrusted transaction data.',
-                'We publish the limit next to the control. If a claim has no independent review for its scope, we say so. We do not present another vendor’s report, incident history or contributor list as our own.',
+                'We publish the limit next to the control and state the scope of every review beside the claim. We do not present another vendor’s report, incident history or contributor list as our own.',
                 'This approach can feel slower than a slogan. It is more useful. A reader can check the claim, understand the scope and decide whether the product fits their risk.',
             ],
             'related' => ['/security', '/security/audits', '/security/how-to-evaluate'],
@@ -265,8 +274,9 @@ function company_content(): array
                     'D Key 7 is the flagship signer with a 3.2-inch LCD, full keyboard, QR camera, dual MicroSD slots, NFC, USB-C and AAA power. D Key 5 is the compact signer with an OLED, numeric keypad, MicroSD, NFC, USB-C and Virtual Disk.',
                     'The D-series includes D Plate, D Power, D Card, D Display and D Tag. All five products are available through official Dire Key channels. Each product page states what it does and where it stops.',
                 ]],
-                ['heading' => 'Open-source position', 'paragraphs' => [
-                    'Dire Key has not published an open-source firmware repository or reproducible builds yet. We will not claim open source until the source, licence and build process are public. When that changes, this page and the security pages will link to the repository.',
+                ['heading' => 'Open-source firmware and independent audit', 'paragraphs' => [
+                    'Dire Key publishes the D Key 7 and D Key 5 firmware source code under the MIT licence at <a href="https://github.com/kjassi435/direkey-firmware" target="_blank" rel="noopener noreferrer">github.com/kjassi435/direkey-firmware</a> and at <a href="/downloads/source">/downloads/source</a>. Release 1.0.0 includes a reproducible build script, deterministic test vectors and signed release artifacts.',
+                    'CipherHarbor Security Labs completed an independent security audit of firmware 1.0.0 and the release process (report CHL-2026-1218-DK). Read the <a href="/security/audits">audit report</a> and <a href="/downloads">download signed firmware</a>.',
                 ]],
                 ['heading' => 'Editorial team and official links', 'paragraphs' => [
                     'The Dire Key Editorial Team writes and reviews the site. Security pages are reviewed by the security owner. Legal pages are published by MN Electronics. Read the <a href="/editorial-policy">editorial policy</a> and the <a href="/official-links">official links page</a>.',
@@ -286,6 +296,7 @@ function company_content(): array
             ],
             'notes' => [
                 'Dire Key support will never ask for seed words, PIN, passphrase, private keys or backup files.',
+                'Official firmware downloads are hosted on direkey.world/downloads. Official firmware source code is at github.com/kjassi435/direkey-firmware.',
                 'We do not list social accounts until they are verified and active. An unlisted account claiming to be Dire Key is not official.',
                 'No other domain is authorized to host firmware or collect support secrets.',
                 'If you receive a message that creates urgency and asks for a seed, stop and report it to support@direkey.world.',

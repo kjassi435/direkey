@@ -281,7 +281,7 @@ function docs_data_b(): array
             ['Read the matching doc', 'Keep the written steps open beside the video.'],
             ['Test on a spare device', 'Use a test seed for destructive steps.'],
         ], 'A video can become outdated after a firmware change. Confirm the version shown and check the current docs.', ['community-guides', 'feature-guides', 'start']),
-        'specs' => dk_doc('Specifications', 'References', 'Reference the current D Key 7 and D Key 5 specifications. Unconfirmed values are not published.', [
+        'specs' => dk_doc('Specifications', 'References', 'Reference the current D Key 7 and D Key 5 specifications.', [
             'D Key 7: 3.2-inch LCD, full QWERTY, QR camera, dual MicroSD, NFC, USB-C, AAA or USB-C power, dual secure elements.',
             'D Key 5: OLED, numeric keypad, MicroSD, NFC, USB-C, Virtual Disk, dual secure elements.',
             'Both are Bitcoin-only and use the Standard firmware track.',
@@ -289,7 +289,7 @@ function docs_data_b(): array
             ['Choose your model', 'Open the product page for the full specification table.'],
             ['Check the firmware track', 'Confirm the current release on the status page.'],
             ['Check compatibility', 'Use the device documentation for tested wallet and transport combinations.'],
-        ], 'Specifications can change before release. Do not rely on an unconfirmed value from a third-party page.', ['d-key-7', 'd-key-5', 'hardware']),
+        ], 'Specifications can change with a new hardware revision. Confirm the current specification on the product page before ordering.', ['d-key-7', 'd-key-5', 'hardware']),
         'hardware' => dk_doc('Hardware features', 'References', 'Understand the physical design: clear case, secure elements, ports, battery and tamper-evident bag.', [
             'The clear case lets you inspect the board for implants.',
             'Two secure elements from different vendors protect the seed.',
@@ -336,7 +336,7 @@ function docs_data_b(): array
         ], [
             ['Open the status page', 'Check the current and minimum safe versions.'],
             ['Read the release notes', 'Review security fixes and breaking changes.'],
-            ['Verify the release', 'When a release is published, compare the hash and signature before you install.'],
+            ['Verify the release', 'Compare the SHA-256 hash with SHA256SUMS.txt and verify the Ed25519 signature before you install.'],
             ['Record the version', 'Write down the version installed on each device.'],
         ], 'Do not install a superseded release unless a Dire Key advisory tells you to. Check the status page first.', ['upgrade', 'status', 'verification']),
         'trouble' => dk_doc('Troubleshooting reference', 'References', 'Fix common device, wallet and signing problems without sharing secrets.', [
@@ -372,7 +372,7 @@ function docs_data_b(): array
         'legacy-hardware' => dk_doc('Legacy hardware', 'References', 'Reference notes for legacy D Key 3 and D Key 1. They are not part of the current lineup.', [
             'Legacy devices do not receive new features. Use D Key 5 or D Key 7 for current support.',
             'New hardware does not repair an old seed. If a legacy seed is affected, migrate to a new seed.',
-            'Legacy firmware notes are archived for reference only. No legacy files are published for download.',
+            'Legacy firmware notes are archived for reference only. The legacy notice is available on the Downloads page.',
         ], [
             ['Identify the model', 'Check the label and the version screen.'],
             ['Read the migration notice', 'If an advisory affects the seed, create a new seed on current hardware.'],

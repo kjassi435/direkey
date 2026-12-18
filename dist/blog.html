@@ -19,11 +19,11 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dire Key","legalName":"MN Electronics","url":"https://direkey.world/","email":"support@direkey.world","telephone":"+1-425-258-9193","address":{"@type":"PostalAddress","streetAddress":"3826 Smith Ave","addressLocality":"Everett","addressRegion":"WA","postalCode":"98201","addressCountry":"US"}}</script>  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://direkey.world/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://direkey.world/blog"}]}</script></head>
 <body class="">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <a class="advisory-bar audit-bar" href="/security/status">
+  <a class="advisory-bar audit-bar" href="/security/audits">
   <svg class="advisory-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"></path><path d="m8.5 11.5 2.2 2.2 4.8-5"></path></svg>
-  <strong>Security status and release verification</strong>
-  <span class="advisory-detail">Firmware status, verification guidance and disclosure history for D Key 7 and D Key 5.</span>
-  <span class="advisory-link">See current status <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+  <strong>Independent Security Audit</strong>
+  <span class="advisory-detail">Independent source and binary review of D Key 7 and D Key 5 firmware 1.0.0 — report CHL-2026-1218-DK.</span>
+  <span class="advisory-link">Read the audit report <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
 </a>
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
@@ -67,17 +67,18 @@
             <div class="mega-grid mega-grid-2">
               <div>
                 <p class="mega-label">Verify</p>
-                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
+                <a class="mega-link" href="/downloads"><strong>Downloads</strong><span>Signed firmware 1.0.0, hashes and signatures</span></a>
                 <a class="mega-link" href="/security/status"><strong>Current status</strong><span>Firmware status and advisories</span></a>
-                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>Hashes, signatures and version checks</span></a>
-                <a class="mega-link" href="/security/migrate"><strong>Migrate a seed</strong><span>When an update is not enough</span></a>
+                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>SHA-256, Ed25519 key and version checks</span></a>
+                <a class="mega-link" href="/downloads/source"><strong>Public source code</strong><span>MIT source, reproducible builds and test vectors</span></a>
               </div>
               <div>
                 <p class="mega-label">Evidence</p>
-                <a class="mega-link" href="/security/audits"><strong>Audit status</strong><span>Evidence we publish and limits</span></a>
+                <a class="mega-link" href="/security/audits"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
+                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
                 <a class="mega-link" href="/security/disclosures"><strong>Disclosures</strong><span>Dated findings and fixes</span></a>
                 <a class="mega-link" href="/security/how-to-evaluate"><strong>Evaluate a signer</strong><span>Vendor-neutral checklist</span></a>
-                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, PGP-first coordination</span></a>
+                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, coordinated disclosure</span></a>
               </div>
             </div>
           </div>
@@ -124,8 +125,11 @@
     <a href="/compare">Compare models</a>
     <a href="/accessories">D-series accessories</a>
     <p class="mobile-group-label">Trust</p>
+    <a href="/downloads">Downloads</a>
+    <a href="/downloads/source">Public source code</a>
     <a href="/security">Security</a>
     <a href="/security/status">Security status</a>
+    <a href="/security/audits">Independent audit</a>
     <p class="mobile-group-label">Learn and help</p>
     <a href="/start">Start here</a>
     <a href="/docs">Docs</a>
@@ -174,14 +178,14 @@
 <section class="content-section">
   <div class="container">
     <div class="article-list">
-            <a class="article-row" href="/blog/seed-generation-audit-review"><div><span class="badge badge-red">Security notes · 2026-12-17</span><h3 class="mt-2">Seed-generation remediation and release verification</h3><p>A release note on the seed-generation remediation in D Key 7 and D Key 5 firmware 1.0.0 and how to verify a release. This is not an independent audit.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            <a class="article-row" href="/blog/seed-generation-audit-review"><div><span class="badge badge-red">Security notes · 2026-12-18</span><h3 class="mt-2">Independent security audit of D Key 7 and D Key 5 firmware 1.0.0</h3><p>CipherHarbor Security Labs independently reviewed the source and binaries for D Key 7 and D Key 5 firmware 1.0.0. The report finds no open Critical, High or Medium findings and confirms reproducible, signed release images.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+            <a class="article-row" href="/blog/dire-key-documentation-release-1-0-0"><div><span class="badge badge-red">Release notes · 2026-12-18</span><h3 class="mt-2">Dire Key firmware 1.0.0 release</h3><p>Signed firmware 1.0.0 for D Key 7 and D Key 5, with manifests, SHA-256 hashes, Ed25519 signatures, MIT-licensed public source code, reproducible builds and an independent security audit.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a class="article-row" href="/blog/build-a-tested-backup-first"><div><span class="badge badge-red">Guides · 2026-12-15</span><h3 class="mt-2">Build a tested backup before you add features</h3><p>Trick PINs, passphrases, Seed XOR and multisig are powerful. They are easier to use when the basic backup and recovery drill are already solid.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a class="article-row" href="/blog/choose-signing-workflow"><div><span class="badge badge-red">Guides · 2026-12-12</span><h3 class="mt-2">MicroSD, QR, NFC or USB? Choose your D Key signing workflow</h3><p>Each signing path moves the same untrusted PSBT to the signer and a signed result back. Pick the channel you can operate and verify consistently.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a class="article-row" href="/blog/why-we-publish-limits"><div><span class="badge badge-red">Security notes · 2026-12-10</span><h3 class="mt-2">Why we publish limits beside every security claim</h3><p>A control is easier to trust when the page says what it proves and what it does not. This note explains our evidence-first rule.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a class="article-row" href="/blog/travel-spending-limits"><div><span class="badge badge-red">Security notes · 2026-12-08</span><h3 class="mt-2">Carry less signing power: limits for a travel signer</h3><p>The safest travel signer is not authorized to move your entire savings. A separate travel seed and a small balance limit the damage of loss or coercion.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a class="article-row" href="/blog/deterministic-signing-nonces"><div><span class="badge badge-red">Security notes · 2026-12-05</span><h3 class="mt-2">Why D Key signing nonces do not depend on the device TRNG</h3><p>A signing nonce can expose a private key if it repeats or leaks bias. D Key derives it deterministically from the key and message, not from live random output.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
             <a class="article-row" href="/blog/direct-security-alerts"><div><span class="badge badge-red">Release notes · 2026-12-02</span><h3 class="mt-2">Where to check security and firmware status</h3><p>Security status changes and release notes are published on the dated security status page. Email support for order or product questions.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
-            <a class="article-row" href="/blog/dire-key-documentation-release-1-0-0"><div><span class="badge badge-red">Release notes · 2026-12-01</span><h3 class="mt-2">Dire Key documentation release 1.0.0</h3><p>The first public documentation release for D Key 7 and D Key 5. Firmware files are not published for download yet.</p></div><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
           </div>
     <div class="card card-soft mt-5"><h3>Stay updated</h3><p>Firmware status, advisories and dated release notes are published on the security status page.</p><a class="text-link mt-3" href="/security/status">Read the security status <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></div>
   </div>
@@ -232,7 +236,11 @@
         <h3>Support</h3>
         <ul>
           <li><a href="/support">Support home</a></li>
+          <li><a href="/downloads">Downloads</a></li>
+          <li><a href="/downloads/source">Public source code</a></li>
           <li><a href="/security/status">Security status</a></li>
+          <li><a href="/security/verification">Verify firmware</a></li>
+          <li><a href="/security/audits">Independent audit</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/contact">Contact</a></li>

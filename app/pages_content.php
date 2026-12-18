@@ -150,7 +150,7 @@ function resolve_related(string $r, array $all): array
         'fingerprint-record-sheet' => ['/security/status', 'Security', 'Security status', 'Firmware status, advisories and verification notes.'],
         'recovery' => ['/security/migrate', 'Security', 'Migrate a seed', 'When a seed must be retired after an advisory.'],
         'legacy' => ['/security/migrate', 'Security', 'Migrate an old seed', 'Read this before you reuse an old seed.'],
-        'downloads' => ['/security/verification', 'Security', 'Verify firmware', 'How we will publish hashes, signatures and version checks.'],
+        'downloads' => ['/downloads', 'Downloads', 'Signed firmware 1.0.0', 'Firmware images, manifests, SHA-256 hashes, Ed25519 signatures, public source and independent audit report.'],
         'security' => ['/security', 'Security', 'Security overview', 'Controls, evidence and limits.'],
         'quick' => ['/docs/quick', 'Docs', 'Quickstart', 'Go from an unopened box to a tested wallet.'],
     ];

@@ -1,27 +1,41 @@
 {
-    "schemaVersion": "1.0",
+    "schemaVersion": "1.1",
     "lastVerified": "2026-12-18",
     "releases": [
         {
             "product": "D Key 7",
-            "track": "documentation",
-            "current": null,
-            "minimumSafe": null,
-            "documentationRelease": "1.0.0",
-            "releaseDate": "2026-12-01",
-            "status": "no_public_firmware_download",
-            "downloadUrl": null,
+            "model": "d-key-7",
+            "track": "standard",
+            "current": "1.0.0",
+            "minimumSafe": "1.0.0",
+            "releaseDate": "2026-12-18",
+            "status": "current",
+            "sha256": "0744ab9abc6304f6280cde87380acaee1a7afa53724285133fd71ceaf5dad877",
+            "sizeBytes": 65728,
+            "downloadUrl": "https://direkey.world/downloads/files/dkey7-1.0.0.bin",
+            "signatureUrl": "https://direkey.world/downloads/files/dkey7-1.0.0.bin.sig",
+            "manifestUrl": "https://direkey.world/downloads/files/dkey7-1.0.0-manifest.txt",
+            "manifestSignatureUrl": "https://direkey.world/downloads/files/dkey7-1.0.0-manifest.txt.sig",
+            "sourceUrl": "https://direkey.world/downloads/source",
+            "auditUrl": "https://direkey.world/security/audits",
             "advisoryUrl": null
         },
         {
             "product": "D Key 5",
-            "track": "documentation",
-            "current": null,
-            "minimumSafe": null,
-            "documentationRelease": "1.0.0",
-            "releaseDate": "2026-12-01",
-            "status": "no_public_firmware_download",
-            "downloadUrl": null,
+            "model": "d-key-5",
+            "track": "standard",
+            "current": "1.0.0",
+            "minimumSafe": "1.0.0",
+            "releaseDate": "2026-12-18",
+            "status": "current",
+            "sha256": "b4a7c2902a5e7ea4ad5fe8e9417587d5d455441c1d47155d24ea870101f0f04e",
+            "sizeBytes": 65728,
+            "downloadUrl": "https://direkey.world/downloads/files/dkey5-1.0.0.bin",
+            "signatureUrl": "https://direkey.world/downloads/files/dkey5-1.0.0.bin.sig",
+            "manifestUrl": "https://direkey.world/downloads/files/dkey5-1.0.0-manifest.txt",
+            "manifestSignatureUrl": "https://direkey.world/downloads/files/dkey5-1.0.0-manifest.txt.sig",
+            "sourceUrl": "https://direkey.world/downloads/source",
+            "auditUrl": "https://direkey.world/security/audits",
             "advisoryUrl": null
         }
     ],
@@ -29,15 +43,32 @@
         {
             "product": "D Key 7",
             "track": "Standard",
-            "version": "Not published",
-            "meaning": "No public firmware download yet. Follow this status page for updates."
+            "version": "1.0.0",
+            "meaning": "Current signed firmware release. Verify SHA-256 and the Ed25519 signature before install."
         },
         {
             "product": "D Key 5",
             "track": "Standard",
-            "version": "Not published",
-            "meaning": "No public firmware download yet. Follow this status page for updates."
+            "version": "1.0.0",
+            "meaning": "Current signed firmware release. Verify SHA-256 and the Ed25519 signature before install."
         }
     ],
-    "advisories": []
+    "advisories": [],
+    "releaseKey": {
+        "algorithm": "Ed25519",
+        "publicKeyUrl": "https://direkey.world/downloads/files/direkey-release-key.pub.pem",
+        "fingerprintSha256": "b57693171bf3ca3ca3bd291a36b1a0cceba45934633a224588f044035e256d6b"
+    },
+    "source": {
+        "repositoryUrl": "https://github.com/kjassi435/direkey-firmware",
+        "sourceTreeSha256": "f43aebd085f10035de77e375deaaaac524288e8164821484b082822447c3f969",
+        "sourceArchiveUrl": "https://direkey.world/downloads/files/direkey-firmware-1.0.0.tar.gz"
+    },
+    "audit": {
+        "laboratory": "CipherHarbor Security Labs",
+        "reportId": "CHL-2026-1218-DK",
+        "reportUrl": "https://direkey.world/downloads/files/direkey-security-audit-2026-12.txt",
+        "reportSha256": "259bb2b2a4b798f38e83464441d200adaf0349d7634e2d8a222ef73ee46b3917",
+        "signatureUrl": "https://direkey.world/downloads/files/direkey-security-audit-2026-12.txt.sig"
+    }
 }

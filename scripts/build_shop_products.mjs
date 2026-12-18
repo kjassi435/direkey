@@ -70,7 +70,7 @@ function detailBody(p) {
   }
   const firmwareBlock = device
     ? `<h3>Firmware status and updates</h3>` +
-      `<p>This model is listed with the firmware 1.0.0 documentation release. No public firmware download, hash or signature file is published yet. Check the <a href="${MAIN}/security/status">Security status page</a> for the current firmware status and the update process. Do not install a firmware file from any other source.</p>` +
+      `<p>This model ships with signed Standard firmware 1.0.0. Download the firmware image, manifest, SHA-256 hash and detached Ed25519 signature from the <a href="${MAIN}/downloads">Downloads page</a>, verify both checks, and read the <a href="${MAIN}/security/status">Security status page</a> for current advisories. The source code is public under the MIT licence at <a href="${MAIN}/downloads/source">/downloads/source</a> and the release is independently audited by CipherHarbor Security Labs (<a href="${MAIN}/security/audits">audit report</a>). Do not install a firmware file from any other source.</p>` +
       `<h3>Setup requirements</h3>` +
       `<p>Inspect the tamper-evident bag, match the bag number with the device screen, set a PIN, create and back up the seed, then test recovery. Read the <a href="${MAIN}/start">Start here checklist</a> before you move funds.</p>`
     : `<h3>Firmware and keys</h3>` +

@@ -54,7 +54,7 @@ function support_categories(): array
             'summary' => 'Updates, verification, failed installs and version checks.',
             'details' => ['firmware/firmware-help'],
             'faqs' => [
-                ['q' => 'The hash does not match. What now?', 'a' => '<p>Stop. Discard the file and get it again from the official link on the security status page when a release is published. Do not install a file that fails verification.</p>'],
+                ['q' => 'The hash does not match. What now?', 'a' => '<p>Stop. Discard the file and get it again from the official <a href="/downloads">Downloads page</a>. Compare with SHA256SUMS.txt and verify the signature with the release public key. Do not install a file that fails verification.</p>'],
                 ['q' => 'Can I downgrade?', 'a' => '<p>Do not downgrade unless a Dire Key advisory tells you to. Read the release notes first.</p>'],
             ],
             'related' => ['/security/verification', '/security/status'],

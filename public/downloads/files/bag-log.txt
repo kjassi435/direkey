@@ -1,0 +1,10 @@
+DIRE KEY TAMPER-EVIDENT BAG LOG
+
+Bag number:
+Screen number on first power-up:
+Bag condition at unboxing:
+Genuine status before PIN entry:
+Firmware version shown after update:
+Checked by:
+Date:
+Notes:

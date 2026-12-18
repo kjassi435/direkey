@@ -1,0 +1,10 @@
+DIRE KEY PASSPHRASE BACKUP SHEET
+
+The passphrase opens a separate wallet. Back it up separately from the seed.
+Store lowercase/uppercase, spaces and symbols exactly as written.
+
+Passphrase fingerprint:
+Passphrase backup location:
+Recovery test date:
+Recovery test result:
+Notes:

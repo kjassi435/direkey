@@ -2,11 +2,11 @@
 $site = site_config();
 $path = current_path();
 ?>
-<a class="advisory-bar audit-bar" href="/security/status">
+<a class="advisory-bar audit-bar" href="/security/audits">
   <svg class="advisory-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"></path><path d="m8.5 11.5 2.2 2.2 4.8-5"></path></svg>
-  <strong>Security status and release verification</strong>
-  <span class="advisory-detail">Firmware status, verification guidance and disclosure history for D Key 7 and D Key 5.</span>
-  <span class="advisory-link">See current status <?= icon('arrow') ?></span>
+  <strong>Independent Security Audit</strong>
+  <span class="advisory-detail">Independent source and binary review of D Key 7 and D Key 5 firmware 1.0.0 — report CHL-2026-1218-DK.</span>
+  <span class="advisory-link">Read the audit report <?= icon('arrow') ?></span>
 </a>
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
@@ -50,17 +50,18 @@ $path = current_path();
             <div class="mega-grid mega-grid-2">
               <div>
                 <p class="mega-label">Verify</p>
-                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
+                <a class="mega-link" href="/downloads"><strong>Downloads</strong><span>Signed firmware 1.0.0, hashes and signatures</span></a>
                 <a class="mega-link" href="/security/status"><strong>Current status</strong><span>Firmware status and advisories</span></a>
-                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>Hashes, signatures and version checks</span></a>
-                <a class="mega-link" href="/security/migrate"><strong>Migrate a seed</strong><span>When an update is not enough</span></a>
+                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>SHA-256, Ed25519 key and version checks</span></a>
+                <a class="mega-link" href="/downloads/source"><strong>Public source code</strong><span>MIT source, reproducible builds and test vectors</span></a>
               </div>
               <div>
                 <p class="mega-label">Evidence</p>
-                <a class="mega-link" href="/security/audits"><strong>Audit status</strong><span>Evidence we publish and limits</span></a>
+                <a class="mega-link" href="/security/audits"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
+                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
                 <a class="mega-link" href="/security/disclosures"><strong>Disclosures</strong><span>Dated findings and fixes</span></a>
                 <a class="mega-link" href="/security/how-to-evaluate"><strong>Evaluate a signer</strong><span>Vendor-neutral checklist</span></a>
-                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, PGP-first coordination</span></a>
+                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, coordinated disclosure</span></a>
               </div>
             </div>
           </div>
@@ -109,8 +110,11 @@ $path = current_path();
     <a href="/compare">Compare models</a>
     <a href="/accessories">D-series accessories</a>
     <p class="mobile-group-label">Trust</p>
+    <a href="/downloads">Downloads</a>
+    <a href="/downloads/source">Public source code</a>
     <a href="/security">Security</a>
     <a href="/security/status">Security status</a>
+    <a href="/security/audits">Independent audit</a>
     <p class="mobile-group-label">Learn and help</p>
     <a href="/start">Start here</a>
     <a href="/docs">Docs</a>

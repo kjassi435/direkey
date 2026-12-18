@@ -77,7 +77,7 @@ function dispatch(string $uri): void
         '/start/d-key-7-vs-d-key-5' => '/start/choose-model',
         '/start/no-app-lock-in' => '/start/wallet-software',
         '/docs/compatible-wallets' => '/wallet',
-        '/docs/downloads' => '/security/status',
+        '/docs/downloads' => '/downloads',
         '/docs/recovery-cards' => '/docs',
         '/docs/clone-coldcard' => '/docs/clone-dire-key',
         '/docs/coldcard-cosigning' => '/docs/dire-key-cosigning',
@@ -147,9 +147,6 @@ function dispatch(string $uri): void
     if (isset($redirects[$clean])) {
         redirect_to($redirects[$clean]);
     }
-    if (str_starts_with($clean, '/downloads')) {
-        redirect_to('/security/status');
-    }
     if (str_starts_with($clean, '/wallet/')) {
         redirect_to('/');
     }
@@ -182,6 +179,7 @@ function dispatch(string $uri): void
         '/start' => fn() => page_start_hub(),
         '/security' => fn() => page_security_overview(),
         '/security/status' => fn() => page_security_status(),
+        '/downloads' => fn() => page_download('home'),
         '/docs' => fn() => page_docs_hub(),
         '/learn' => fn() => page_learn_hub(),
         '/guides' => fn() => page_guides_hub(),
@@ -223,6 +221,7 @@ function dispatch(string $uri): void
         },
         '#^/start/([a-z0-9-]+)$#' => fn($m) => page_start($m[1]),
         '#^/security/([a-z0-9-]+)$#' => fn($m) => page_security($m[1]),
+        '#^/downloads/([a-z0-9-]+)$#' => fn($m) => page_download($m[1]),
         '#^/support/([a-z0-9-]+)$#' => fn($m) => page_support_category($m[1]),
         '#^/support/([a-z0-9-]+)/([a-z0-9-]+)$#' => fn($m) => page_support_detail($m[1], $m[1] . '/' . $m[2]),
         '#^/blog/([a-z0-9-]+)$#' => fn($m) => page_blog_post($m[1]),

@@ -1,0 +1,12 @@
+DIRE KEY RECOVERY WORKSHEET
+
+This worksheet is a helper, not a backup by itself. Store completed sheets
+privately and never photograph or upload seed words.
+
+Device model:
+Firmware version:
+Backup date:
+Backup location:
+Recovery drill date:
+Recovery drill result:
+Notes:

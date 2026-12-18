@@ -53,10 +53,8 @@
 /docs/hsm/cli /docs 301
 /docs/community-guides /docs 301
 /docs/how-to-videos /docs 301
-/docs/downloads /security/status 301
+/docs/downloads /downloads 301
 /docs/recovery-cards /docs 301
-/downloads /security/status 301
-/downloads/* /security/status 301
 /newsletter /contact 301
 /docs/clone-coldcard /docs/clone-dire-key 301
 /docs/coldcard-cosigning /docs/dire-key-cosigning 301

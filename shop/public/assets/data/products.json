@@ -63,6 +63,10 @@
         [
           "Status",
           "Order requests at shop.direkey.world (United States)"
+        ],
+        [
+          "Firmware",
+          "Standard 1.0.0 signed release with SHA-256, Ed25519 signature, public source and independent audit"
         ]
       ],
       "price_cents": 31900,
@@ -144,6 +148,10 @@
         [
           "Status",
           "Order requests at shop.direkey.world (United States)"
+        ],
+        [
+          "Firmware",
+          "Standard 1.0.0 signed release with SHA-256, Ed25519 signature, public source and independent audit"
         ]
       ],
       "price_cents": 21900,

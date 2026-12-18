@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verify firmware | Dire Key Security</title>
-  <meta name="description" content="How we will publish hashes, signatures and version checks when a signed firmware release is available. No public firmware download yet.">
+  <meta name="description" content="Verify firmware 1.0.0 with SHA-256 hashes, detached Ed25519 signatures, the published release key and the on-device version screen.">
   <link rel="canonical" href="https://direkey.world/security/verification">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dire Key">
   <meta property="og:title" content="Verify firmware | Dire Key Security">
-  <meta property="og:description" content="How we will publish hashes, signatures and version checks when a signed firmware release is available. No public firmware download yet.">
+  <meta property="og:description" content="Verify firmware 1.0.0 with SHA-256 hashes, detached Ed25519 signatures, the published release key and the on-device version screen.">
   <meta property="og:image" content="https://direkey.world/assets/images/d-key-7.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
@@ -19,11 +19,11 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dire Key","legalName":"MN Electronics","url":"https://direkey.world/","email":"support@direkey.world","telephone":"+1-425-258-9193","address":{"@type":"PostalAddress","streetAddress":"3826 Smith Ave","addressLocality":"Everett","addressRegion":"WA","postalCode":"98201","addressCountry":"US"}}</script>  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://direkey.world/"},{"@type":"ListItem","position":2,"name":"Security","item":"https://direkey.world/security"},{"@type":"ListItem","position":3,"name":"Verify firmware | Dire Key Security","item":"https://direkey.world/security/verification"}]}</script></head>
 <body class="">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <a class="advisory-bar audit-bar" href="/security/status">
+  <a class="advisory-bar audit-bar" href="/security/audits">
   <svg class="advisory-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"></path><path d="m8.5 11.5 2.2 2.2 4.8-5"></path></svg>
-  <strong>Security status and release verification</strong>
-  <span class="advisory-detail">Firmware status, verification guidance and disclosure history for D Key 7 and D Key 5.</span>
-  <span class="advisory-link">See current status <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+  <strong>Independent Security Audit</strong>
+  <span class="advisory-detail">Independent source and binary review of D Key 7 and D Key 5 firmware 1.0.0 — report CHL-2026-1218-DK.</span>
+  <span class="advisory-link">Read the audit report <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
 </a>
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
@@ -67,17 +67,18 @@
             <div class="mega-grid mega-grid-2">
               <div>
                 <p class="mega-label">Verify</p>
-                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
+                <a class="mega-link" href="/downloads"><strong>Downloads</strong><span>Signed firmware 1.0.0, hashes and signatures</span></a>
                 <a class="mega-link" href="/security/status"><strong>Current status</strong><span>Firmware status and advisories</span></a>
-                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>Hashes, signatures and version checks</span></a>
-                <a class="mega-link" href="/security/migrate"><strong>Migrate a seed</strong><span>When an update is not enough</span></a>
+                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>SHA-256, Ed25519 key and version checks</span></a>
+                <a class="mega-link" href="/downloads/source"><strong>Public source code</strong><span>MIT source, reproducible builds and test vectors</span></a>
               </div>
               <div>
                 <p class="mega-label">Evidence</p>
-                <a class="mega-link" href="/security/audits"><strong>Audit status</strong><span>Evidence we publish and limits</span></a>
+                <a class="mega-link" href="/security/audits"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
+                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
                 <a class="mega-link" href="/security/disclosures"><strong>Disclosures</strong><span>Dated findings and fixes</span></a>
                 <a class="mega-link" href="/security/how-to-evaluate"><strong>Evaluate a signer</strong><span>Vendor-neutral checklist</span></a>
-                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, PGP-first coordination</span></a>
+                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, coordinated disclosure</span></a>
               </div>
             </div>
           </div>
@@ -124,8 +125,11 @@
     <a href="/compare">Compare models</a>
     <a href="/accessories">D-series accessories</a>
     <p class="mobile-group-label">Trust</p>
+    <a href="/downloads">Downloads</a>
+    <a href="/downloads/source">Public source code</a>
     <a href="/security">Security</a>
     <a href="/security/status">Security status</a>
+    <a href="/security/audits">Independent audit</a>
     <p class="mobile-group-label">Learn and help</p>
     <a href="/start">Start here</a>
     <a href="/docs">Docs</a>
@@ -168,16 +172,16 @@
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/security">Security</a></li><li aria-current="page">Verify firmware</li></ol></nav>    <p class="eyebrow">Security · Verification</p>
     <h1>Verify firmware</h1>
-    <p class="lead">How we will publish hashes, signatures and version checks when a signed firmware release is available. No public firmware download yet.</p>
+    <p class="lead">Verify firmware 1.0.0 with SHA-256 hashes, detached Ed25519 signatures, the published release key and the on-device version screen.</p>
     <p class="byline"><span>By Dire Key Security</span><span>Reviewed 17 Dec 2026</span><span>Applies to: D Key 7, D Key 5</span></p>
   </div>
 </section>
 <section class="content-section">
   <div class="container">
     <div class="security-layout">
-      <div class="prose wide"><section class="mb-5"><h2>Why verify</h2><p>A download can be corrupted, replaced or served from a mirror you did not intend to use. A hash catches corruption. A signature checks who published the file. Neither check is useful if you skip it.</p><p>Verify before you install. After the upgrade, confirm the version on the device. If any check fails, stop and download again from the official page.</p></section><section class="mb-5"><h2>What you need</h2><ul><li>The release files from the official security status page, when a signed release is published.</li><li>A SHA-256 tool on Windows, macOS or Linux.</li><li>A PGP tool such as GnuPG or a desktop equivalent.</li><li>The Dire Key release key fingerprint, published on this page when a release key exists.</li></ul></section><section class="mb-5"><h2>Step by step</h2><ol class="step-list"><li><h3>Get the files from the official source</h3><p>No firmware files are published for download yet. When they are, get the manifest, detached signature and SHA256SUMS.txt only from the official link on the security status page. Do not use a random mirror or a file from a chat.</p></li><li><h3>Compare the SHA-256 hash</h3><p>Run a SHA-256 tool on the manifest and compare the result with the value on the security status page. They must match exactly.</p></li><li><h3>Verify the signature</h3><p>Import the Dire Key release key, confirm its fingerprint, then verify the detached signature against the manifest.</p></li><li><h3>Install and confirm the version</h3><p>Install the verified release. After reboot, open the version screen and confirm the version matches the status page.</p></li></ol></section><section class="mb-5"><h2>What each check proves</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Check</th><th scope="col">What it proves</th><th scope="col">What it does not prove</th></tr></thead><tbody><tr><th scope="row">SHA-256 match</th><td>The file is the same one listed on the security status page.</td><td>That the security status page itself was not altered.</td></tr><tr><th scope="row">Signature valid</th><td>The manifest was signed by the Dire Key release key.</td><td>That the signer’s computer was free of malware.</td></tr><tr><th scope="row">Version on device</th><td>The device reports the expected release.</td><td>That the seed or backup is healthy.</td></tr></tbody></table></div></section><section class="mb-5"><h2>Common failure reasons</h2><ul><li>The file was changed by a browser, download manager or text editor.</li><li>The wrong signature file or the wrong release key was used.</li><li>The hash was copied with a line break or missing character.</li><li>The device is on a different hardware revision or track.</li></ul></section><section class="mb-5"><h2>Release key</h2><p>No production release signing key fingerprint is published yet, and no firmware image, manifest or detached signature is available for download. When a signed release is ready, we will publish the key fingerprint, files, SHA-256 hashes and verification instructions on this page and the security status page. Do not install firmware from any other source. Never trust a fingerprint sent by a stranger.</p></section></div>
+      <div class="prose wide"><section class="mb-5"><h2>Why verify</h2><p>A download can be corrupted, replaced or served from a mirror you did not intend to use. A hash catches corruption. A signature checks who published the file. Neither check is useful if you skip it.</p><p>Verify before you install. After the upgrade, confirm version 1.0.0 on the device. If any check fails, stop and download again from the official downloads page.</p></section><section class="mb-5"><h2>Release key and files</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Item</th><th scope="col">Value</th></tr></thead><tbody><tr><th scope="row">Release key algorithm</th><td>Ed25519 (SPKI PEM)</td></tr><tr><th scope="row">Release key file</th><td>direkey-release-key.pub.pem</td></tr><tr><th scope="row">Release key fingerprint (SHA-256)</th><td>b57693171bf3ca3ca3bd291a36b1a0cceba45934633a224588f044035e256d6b</td></tr><tr><th scope="row">Checksum list</th><td>SHA256SUMS.txt (with detached signature SHA256SUMS.txt.sig)</td></tr><tr><th scope="row">D Key 7 image</th><td>dkey7-1.0.0.bin (0744ab9abc6304f6280cde87380acaee1a7afa53724285133fd71ceaf5dad877)</td></tr><tr><th scope="row">D Key 5 image</th><td>dkey5-1.0.0.bin (b4a7c2902a5e7ea4ad5fe8e9417587d5d455441c1d47155d24ea870101f0f04e)</td></tr><tr><th scope="row">Public source</th><td>github.com/kjassi435/direkey-firmware — source tree SHA-256 f43aebd085f10035de77e375deaaaac524288e8164821484b082822447c3f969</td></tr></tbody></table></div></section><section class="mb-5"><h2>What you need</h2><ul><li>The release files from <a href="/downloads">/downloads</a>: firmware image, signature, manifest, SHA256SUMS.txt and release public key.</li><li>A SHA-256 tool (sha256sum, shasum -a 256, CertUtil or PowerShell Get-FileHash).</li><li>OpenSSL 3 or Node.js 18+ to verify the Ed25519 detached signature.</li></ul></section><section class="mb-5"><h2>Step by step</h2><ol class="step-list"><li><h3>Get the files from the official source</h3><p>Download the firmware image, its .sig file, manifest, SHA256SUMS.txt and direkey-release-key.pub.pem from /downloads. Do not use a random mirror or a file from a chat.</p></li><li><h3>Compare the SHA-256 hash</h3><p>Run sha256sum -c SHA256SUMS.txt (or Get-FileHash on Windows) and confirm the firmware image hash matches both SHA256SUMS.txt and this page. They must match exactly.</p></li><li><h3>Verify the Ed25519 signature</h3><p>Confirm the release key fingerprint above, then run: openssl pkeyutl -verify -pubin -inkey direkey-release-key.pub.pem -rawin -in dkey7-1.0.0.bin -sigfile dkey7-1.0.0.bin.sig. The output must say Signature Verified Successfully. Verify the manifest and SHA256SUMS signature the same way.</p></li><li><h3>Install and confirm the version</h3><p>Install the verified release. After reboot, open the version screen and confirm the device reports version 1.0.0.</p></li></ol></section><section class="mb-5"><h2>What each check proves</h2><div class="table-wrap"><table class="data-table"><thead><tr><th scope="col">Check</th><th scope="col">What it proves</th><th scope="col">What it does not prove</th></tr></thead><tbody><tr><th scope="row">SHA-256 match</th><td>The file is the same one listed in SHA256SUMS.txt and on this page.</td><td>That the downloads page itself was not altered.</td></tr><tr><th scope="row">Ed25519 signature valid</th><td>The firmware image and manifest were signed by the Dire Key release key.</td><td>That the signer’s computer was free of malware.</td></tr><tr><th scope="row">Version on device</th><td>The device reports the expected release 1.0.0.</td><td>That the seed or backup is healthy.</td></tr></tbody></table></div></section><section class="mb-5"><h2>Common failure reasons</h2><ul><li>The file was changed by a browser, download manager or text editor.</li><li>The wrong signature file or the wrong release key was used.</li><li>The hash was copied with a line break or missing character.</li><li>The device is on a different hardware revision or track.</li></ul></section><section class="mb-5"><h2>Release signing key</h2><p>The release signing key is an Ed25519 key. Its public half is published as <a href="/downloads/files/direkey-release-key.pub.pem">direkey-release-key.pub.pem</a>. Its SHA-256 fingerprint is <code>b57693171bf3ca3ca3bd291a36b1a0cceba45934633a224588f044035e256d6b</code>. The private key is held offline by MN Electronics and is not published.</p><p>Every firmware image, manifest, source archive, SHA256SUMS.txt and the independent audit report has a detached .sig file signed by this key. Source code and build instructions are public at <a href="/downloads/source">/downloads/source</a> and <a href="https://github.com/kjassi435/direkey-firmware" target="_blank" rel="noopener noreferrer">GitHub</a>. Never trust a fingerprint sent by a stranger.</p></section></div>
       <aside>
-        <div class="card"><h3>Related</h3><ul><li><a href="/security/status">Current status</a></li><li><a href="/security">Security overview</a></li><li><a href="/official-links">Official links</a></li></ul></div>        <div class="card mt-3 card-soft"><h3>Never send secrets</h3><p>Include versions and steps, not seed words, PINs or passphrases.</p></div>
+        <div class="card"><h3>Related</h3><ul><li><a href="/downloads">Downloads</a></li><li><a href="/security/status">Current status</a></li><li><a href="/security">Security overview</a></li><li><a href="/security/audits">Independent audit report</a></li><li><a href="/downloads/source">Public firmware source</a></li><li><a href="/official-links">Official links</a></li></ul></div>        <div class="card mt-3 card-soft"><h3>Never send secrets</h3><p>Include versions and steps, not seed words, PINs or passphrases.</p></div>
       </aside>
     </div>
     <div class="mt-5"><div class="page-feedback" data-feedback><p><strong>Was this page helpful?</strong></p><div class="feedback-actions"><button type="button" class="btn btn-small btn-outline" data-feedback-yes>Yes</button><button type="button" class="btn btn-small btn-outline" data-feedback-no>No</button></div><p class="feedback-note" hidden>Thank you. Your answer helps us improve this page.</p></div></div>
@@ -229,7 +233,11 @@
         <h3>Support</h3>
         <ul>
           <li><a href="/support">Support home</a></li>
+          <li><a href="/downloads">Downloads</a></li>
+          <li><a href="/downloads/source">Public source code</a></li>
           <li><a href="/security/status">Security status</a></li>
+          <li><a href="/security/verification">Verify firmware</a></li>
+          <li><a href="/security/audits">Independent audit</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/contact">Contact</a></li>

@@ -186,6 +186,27 @@ function release_size(string $relative): string
     return $bytes >= 1024 ? number_format($bytes / 1024, 1) . ' KB' : $bytes . ' B';
 }
 
+function release_key_fingerprint(): string
+{
+    $file = PUBLIC_DIR . '/downloads/files/direkey-release-key.pub.pem';
+    return is_file($file) ? hash_file('sha256', $file) : '';
+}
+
+function release_source_url(): string
+{
+    return 'https://github.com/kjassi435/direkey-firmware';
+}
+
+function release_meta(): array
+{
+    static $meta = null;
+    if ($meta === null) {
+        $file = PUBLIC_DIR . '/downloads/files/release-meta.json';
+        $meta = is_file($file) ? (json_decode((string)file_get_contents($file), true) ?: []) : [];
+    }
+    return $meta;
+}
+
 function json_ld(array $data): string
 {
     return '<script type="application/ld+json">' . json_encode($data, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>';

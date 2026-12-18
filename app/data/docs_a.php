@@ -29,7 +29,7 @@ function docs_data_a(): array
         ], [
             ['Power on and inspect', 'Insert a battery or connect power-only USB. Check the bag number and the Genuine status.'],
             ['Set a PIN', 'Choose a PIN you can remember. Memorise the two anti-phishing words shown after the first prefix.'],
-            ['Update firmware', 'Stop at the main menu. When a signed release is published, install it from the official link on the security status page and confirm the version.'],
+            ['Update firmware', 'Stop at the main menu. Download signed firmware 1.0.0 from /downloads, verify the SHA-256 hash and Ed25519 signature, install it and confirm version 1.0.0.'],
             ['Create and back up a seed', 'Generate a new seed with private user entropy. Write every word, run the quiz and test recovery before you add funds.'],
         ], 'Do not create, import or restore a seed before you update firmware. If the bag number and screen number do not match, stop and contact support.', ['beginner', 'master-seed', 'upgrade']),
         'd-key-7-quick' => dk_doc('D Key 7 quickstart', 'Getting started', 'Set up D Key 7 with the LCD, full keyboard and QR camera. This page covers the model-specific steps.', [
@@ -123,12 +123,12 @@ function docs_data_a(): array
             ['Review and broadcast', 'Check the destination, amount, fee and change on the signer. Sign, return the PSBT and broadcast.'],
         ], 'Do not sign if the signer shows a different destination or change address. A clipboard or wallet compromise can swap an address.', ['ready-to-sign', 'multisig', 'qr-scanner']),
         'upgrade' => dk_doc('Firmware upgrade', 'General', 'Install a verified release, confirm the version and understand when an update is not enough.', [
-            'Get firmware only from the official link on the security status page. Compare the SHA-256 hash and verify the signature when a release is published.',
+            'Get firmware 1.0.0 only from the official /downloads page. Compare the SHA-256 hash with SHA256SUMS.txt and verify the Ed25519 signature with the release public key before you install.',
             'Copy the file to a MicroSD card you control or connect by USB. Do not disconnect power during install.',
             'An update does not repair a weakened seed. Follow the migration guide when a release note says so.',
         ], [
             ['Check status', 'Read the current status page for your model and track.'],
-            ['Get the files and verify', 'No firmware files are published yet. When they are, get the manifest, signature and hash list from the official link and verify both checks before you install.'],
+            ['Get the files and verify', 'Get the firmware image, manifest, signature, SHA256SUMS.txt and release public key from /downloads. Verify both the SHA-256 hash and the Ed25519 signature before you install.'],
             ['Install', 'Use the on-device upgrade menu. Keep power connected.'],
             ['Confirm version', 'After reboot, open the version screen and compare it with the status page.'],
         ], 'Never install a build from a random mirror. If verification fails, stop and get the file again from the official page.', ['verification', 'migrate', 'version-history']),

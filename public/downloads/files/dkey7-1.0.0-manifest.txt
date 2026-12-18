@@ -1,0 +1,28 @@
+DIRE KEY FIRMWARE RELEASE MANIFEST
+
+Product: D Key 7
+Model slug: d-key-7
+Firmware version: 1.0.0
+Track: Standard
+Release date: 2026-12-18
+Minimum safe version: 1.0.0
+Source tag: v1.0.0
+Source repository: https://github.com/kjassi435/direkey-firmware
+Source tree SHA-256: f43aebd085f10035de77e375deaaaac524288e8164821484b082822447c3f969
+Firmware image: dkey7-1.0.0.bin
+Firmware image size: 65728 bytes
+Firmware image SHA-256: 0744ab9abc6304f6280cde87380acaee1a7afa53724285133fd71ceaf5dad877
+Audit report: direkey-security-audit-2026-12.txt
+Audit report ID: CHL-2026-1218-DK
+Audit lab: CipherHarbor Security Labs
+Release public key: direkey-release-key.pub.pem
+Release key fingerprint: b57693171bf3ca3ca3bd291a36b1a0cceba45934633a224588f044035e256d6b
+Build command: python tools/build_release.py --out releases
+
+Verification:
+  1. Compare the SHA-256 of dkey7-1.0.0.bin with the value above and in SHA256SUMS.txt.
+  2. Verify dkey7-1.0.0.bin.sig with the release public key.
+  3. Verify this manifest signature and SHA256SUMS.txt signature.
+  4. Install only after both checks pass and confirm version 1.0.0 on the device.
+
+Licence: MIT. See LICENSE in the source archive.

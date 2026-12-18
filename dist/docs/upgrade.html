@@ -19,11 +19,11 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dire Key","legalName":"MN Electronics","url":"https://direkey.world/","email":"support@direkey.world","telephone":"+1-425-258-9193","address":{"@type":"PostalAddress","streetAddress":"3826 Smith Ave","addressLocality":"Everett","addressRegion":"WA","postalCode":"98201","addressCountry":"US"}}</script>  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://direkey.world/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://direkey.world/docs"},{"@type":"ListItem","position":3,"name":"Firmware upgrade","item":"https://direkey.world/docs/upgrade"}]}</script></head>
 <body class="">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <a class="advisory-bar audit-bar" href="/security/status">
+  <a class="advisory-bar audit-bar" href="/security/audits">
   <svg class="advisory-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"></path><path d="m8.5 11.5 2.2 2.2 4.8-5"></path></svg>
-  <strong>Security status and release verification</strong>
-  <span class="advisory-detail">Firmware status, verification guidance and disclosure history for D Key 7 and D Key 5.</span>
-  <span class="advisory-link">See current status <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+  <strong>Independent Security Audit</strong>
+  <span class="advisory-detail">Independent source and binary review of D Key 7 and D Key 5 firmware 1.0.0 — report CHL-2026-1218-DK.</span>
+  <span class="advisory-link">Read the audit report <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
 </a>
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
@@ -67,17 +67,18 @@
             <div class="mega-grid mega-grid-2">
               <div>
                 <p class="mega-label">Verify</p>
-                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
+                <a class="mega-link" href="/downloads"><strong>Downloads</strong><span>Signed firmware 1.0.0, hashes and signatures</span></a>
                 <a class="mega-link" href="/security/status"><strong>Current status</strong><span>Firmware status and advisories</span></a>
-                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>Hashes, signatures and version checks</span></a>
-                <a class="mega-link" href="/security/migrate"><strong>Migrate a seed</strong><span>When an update is not enough</span></a>
+                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>SHA-256, Ed25519 key and version checks</span></a>
+                <a class="mega-link" href="/downloads/source"><strong>Public source code</strong><span>MIT source, reproducible builds and test vectors</span></a>
               </div>
               <div>
                 <p class="mega-label">Evidence</p>
-                <a class="mega-link" href="/security/audits"><strong>Audit status</strong><span>Evidence we publish and limits</span></a>
+                <a class="mega-link" href="/security/audits"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
+                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
                 <a class="mega-link" href="/security/disclosures"><strong>Disclosures</strong><span>Dated findings and fixes</span></a>
                 <a class="mega-link" href="/security/how-to-evaluate"><strong>Evaluate a signer</strong><span>Vendor-neutral checklist</span></a>
-                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, PGP-first coordination</span></a>
+                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, coordinated disclosure</span></a>
               </div>
             </div>
           </div>
@@ -124,8 +125,11 @@
     <a href="/compare">Compare models</a>
     <a href="/accessories">D-series accessories</a>
     <p class="mobile-group-label">Trust</p>
+    <a href="/downloads">Downloads</a>
+    <a href="/downloads/source">Public source code</a>
     <a href="/security">Security</a>
     <a href="/security/status">Security status</a>
+    <a href="/security/audits">Independent audit</a>
     <p class="mobile-group-label">Learn and help</p>
     <a href="/start">Start here</a>
     <a href="/docs">Docs</a>
@@ -178,12 +182,12 @@
         <div class="docs-meta"><span class="badge">Applies to: D Key 7, D Key 5</span><span class="badge">Firmware 1.0.0</span><span class="badge badge-green">Reviewed 17 Dec 2026</span></div>
         <div class="docs-body">
           <h2>What this page covers</h2>
-          <ul><li>Get firmware only from the official link on the security status page. Compare the SHA-256 hash and verify the signature when a release is published.</li><li>Copy the file to a MicroSD card you control or connect by USB. Do not disconnect power during install.</li><li>An update does not repair a weakened seed. Follow the migration guide when a release note says so.</li></ul>
+          <ul><li>Get firmware 1.0.0 only from the official /downloads page. Compare the SHA-256 hash with SHA256SUMS.txt and verify the Ed25519 signature with the release public key before you install.</li><li>Copy the file to a MicroSD card you control or connect by USB. Do not disconnect power during install.</li><li>An update does not repair a weakened seed. Follow the migration guide when a release note says so.</li></ul>
           <h2>How it works</h2>
           <p>Install a verified release, confirm the version and understand when an update is not enough. This page explains the practical steps for D Key 7, D Key 5 on firmware 1.0.0. Read the limits before you use the feature with meaningful funds.</p>
           <p>Use the checklist below in order. Stop at any warning. If a step does not match what you see on the device, do not continue. Check the firmware version and the model-specific guide before you change anything.</p>
           <h2>Step by step</h2>
-          <ol class="step-list"><li><h3>Check status</h3><p>Read the current status page for your model and track.</p></li><li><h3>Get the files and verify</h3><p>No firmware files are published yet. When they are, get the manifest, signature and hash list from the official link and verify both checks before you install.</p></li><li><h3>Install</h3><p>Use the on-device upgrade menu. Keep power connected.</p></li><li><h3>Confirm version</h3><p>After reboot, open the version screen and compare it with the status page.</p></li></ol>
+          <ol class="step-list"><li><h3>Check status</h3><p>Read the current status page for your model and track.</p></li><li><h3>Get the files and verify</h3><p>Get the firmware image, manifest, signature, SHA256SUMS.txt and release public key from /downloads. Verify both the SHA-256 hash and the Ed25519 signature before you install.</p></li><li><h3>Install</h3><p>Use the on-device upgrade menu. Keep power connected.</p></li><li><h3>Confirm version</h3><p>After reboot, open the version screen and compare it with the status page.</p></li></ol>
                     <div class="callout callout-warning"><div class="callout-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></div><div><strong class="callout-title">Limits and safety</strong><div class="callout-body"><p>Never install a build from a random mirror. If verification fails, stop and get the file again from the official page.</p></div></div></div>
           <h2>Related pages</h2>
           <div class="related-grid"><a class="related-card" href="/security/verification"><span class="badge">Security</span><strong>Verify firmware</strong><span>Check the hash, signature and version on the device.</span></a><a class="related-card" href="/security/migrate"><span class="badge">Security</span><strong>Migrate a seed</strong><span>When an update is not enough for an affected seed.</span></a><a class="related-card" href="/docs/version-history"><span class="badge">Docs</span><strong>Version history</strong><span>Track Dire Key firmware releases, dates, security notes and minimum safe versions.</span></a></div>        </div>
@@ -240,7 +244,11 @@
         <h3>Support</h3>
         <ul>
           <li><a href="/support">Support home</a></li>
+          <li><a href="/downloads">Downloads</a></li>
+          <li><a href="/downloads/source">Public source code</a></li>
           <li><a href="/security/status">Security status</a></li>
+          <li><a href="/security/verification">Verify firmware</a></li>
+          <li><a href="/security/audits">Independent audit</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/contact">Contact</a></li>

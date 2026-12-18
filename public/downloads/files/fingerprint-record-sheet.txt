@@ -1,0 +1,9 @@
+DIRE KEY WALLET FINGERPRINT RECORD
+
+Wallet label:
+Script type:
+Master fingerprint:
+First receive address:
+Descriptor backup location:
+Multisig policy (if any):
+Reviewed date:

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Update and verify firmware — Start checklist | Dire Key</title>
-  <meta name="description" content="When a signed firmware release is available, verify it before you install and confirm the version on the device. No public firmware download exists yet.">
+  <meta name="description" content="Download signed firmware 1.0.0, verify its SHA-256 hash and Ed25519 signature before you install, and confirm version 1.0.0 on the device.">
   <link rel="canonical" href="https://direkey.world/start/firmware-update">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Dire Key">
   <meta property="og:title" content="Update and verify firmware — Start checklist | Dire Key">
-  <meta property="og:description" content="When a signed firmware release is available, verify it before you install and confirm the version on the device. No public firmware download exists yet.">
+  <meta property="og:description" content="Download signed firmware 1.0.0, verify its SHA-256 hash and Ed25519 signature before you install, and confirm version 1.0.0 on the device.">
   <meta property="og:image" content="https://direkey.world/assets/images/d-key-7.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#ffffff">
@@ -19,11 +19,11 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Dire Key","legalName":"MN Electronics","url":"https://direkey.world/","email":"support@direkey.world","telephone":"+1-425-258-9193","address":{"@type":"PostalAddress","streetAddress":"3826 Smith Ave","addressLocality":"Everett","addressRegion":"WA","postalCode":"98201","addressCountry":"US"}}</script>  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://direkey.world/"},{"@type":"ListItem","position":2,"name":"Start","item":"https://direkey.world/start"},{"@type":"ListItem","position":3,"name":"Update and verify firmware","item":"https://direkey.world/start/firmware-update"}]}</script></head>
 <body class="">
   <a class="skip-link" href="#main">Skip to main content</a>
-  <a class="advisory-bar audit-bar" href="/security/status">
+  <a class="advisory-bar audit-bar" href="/security/audits">
   <svg class="advisory-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 20 5v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3Z"></path><path d="m8.5 11.5 2.2 2.2 4.8-5"></path></svg>
-  <strong>Security status and release verification</strong>
-  <span class="advisory-detail">Firmware status, verification guidance and disclosure history for D Key 7 and D Key 5.</span>
-  <span class="advisory-link">See current status <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
+  <strong>Independent Security Audit</strong>
+  <span class="advisory-detail">Independent source and binary review of D Key 7 and D Key 5 firmware 1.0.0 — report CHL-2026-1218-DK.</span>
+  <span class="advisory-link">Read the audit report <svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span>
 </a>
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
@@ -67,17 +67,18 @@
             <div class="mega-grid mega-grid-2">
               <div>
                 <p class="mega-label">Verify</p>
-                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
+                <a class="mega-link" href="/downloads"><strong>Downloads</strong><span>Signed firmware 1.0.0, hashes and signatures</span></a>
                 <a class="mega-link" href="/security/status"><strong>Current status</strong><span>Firmware status and advisories</span></a>
-                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>Hashes, signatures and version checks</span></a>
-                <a class="mega-link" href="/security/migrate"><strong>Migrate a seed</strong><span>When an update is not enough</span></a>
+                <a class="mega-link" href="/security/verification"><strong>Verify firmware</strong><span>SHA-256, Ed25519 key and version checks</span></a>
+                <a class="mega-link" href="/downloads/source"><strong>Public source code</strong><span>MIT source, reproducible builds and test vectors</span></a>
               </div>
               <div>
                 <p class="mega-label">Evidence</p>
-                <a class="mega-link" href="/security/audits"><strong>Audit status</strong><span>Evidence we publish and limits</span></a>
+                <a class="mega-link" href="/security/audits"><strong>Independent audit</strong><span>CipherHarbor Security Labs report</span></a>
+                <a class="mega-link" href="/security"><strong>Security overview</strong><span>Controls, evidence and limits</span></a>
                 <a class="mega-link" href="/security/disclosures"><strong>Disclosures</strong><span>Dated findings and fixes</span></a>
                 <a class="mega-link" href="/security/how-to-evaluate"><strong>Evaluate a signer</strong><span>Vendor-neutral checklist</span></a>
-                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, PGP-first coordination</span></a>
+                <a class="mega-link" href="/security/report"><strong>Report an issue</strong><span>Private, coordinated disclosure</span></a>
               </div>
             </div>
           </div>
@@ -124,8 +125,11 @@
     <a href="/compare">Compare models</a>
     <a href="/accessories">D-series accessories</a>
     <p class="mobile-group-label">Trust</p>
+    <a href="/downloads">Downloads</a>
+    <a href="/downloads/source">Public source code</a>
     <a href="/security">Security</a>
     <a href="/security/status">Security status</a>
+    <a href="/security/audits">Independent audit</a>
     <p class="mobile-group-label">Learn and help</p>
     <a href="/start">Start here</a>
     <a href="/docs">Docs</a>
@@ -168,7 +172,7 @@
   <div class="container">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/start">Start</a></li><li aria-current="page">Update and verify firmware</li></ol></nav>    <p class="eyebrow">Start · Update and verify firmware</p>
     <h1>Update and verify firmware</h1>
-    <p class="lead">When a signed firmware release is available, verify it before you install and confirm the version on the device. No public firmware download exists yet.</p>
+    <p class="lead">Download signed firmware 1.0.0, verify its SHA-256 hash and Ed25519 signature before you install, and confirm version 1.0.0 on the device.</p>
     <p class="byline"><span>By Dire Key Editorial Team</span><span>Reviewed 17 Dec 2026</span><span>Applies to: D Key 7, D Key 5</span></p>
   </div>
 </section>
@@ -176,17 +180,17 @@
   <div class="container">
     <div class="content-grid-2">
       <div class="prose wide">
-        <div class="card card-soft mb-4"><h3>By the end, you will have</h3><p>A device running a verified release, with a verified hash and signature.</p></div>
+        <div class="card card-soft mb-4"><h3>By the end, you will have</h3><p>A device running verified firmware 1.0.0, with a verified hash and signature.</p></div>
         <h2>Steps</h2>
         <ol class="step-list">
-                    <li id="step-1"><h3>Check the current status</h3><p>Open the security status page. No public firmware download is available yet. When a release is published, confirm the recommended version for your model and read any open advisory.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: You know whether a release is available and which version to install.</span></li>
-                    <li id="step-2"><h3>Get the official release files</h3><p>No firmware files are published for download yet. When they are, get the manifest, signature and hash list only from the official link on the security status page.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: You have the release files and the signature from the official source.</span></li>
-                    <li id="step-3"><h3>Verify SHA-256 and signature</h3><p>Compare the hash with the published value. Verify the signature with the Dire Key release key. Stop if either check fails.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: The hash and signature are valid.</span></li>
+                    <li id="step-1"><h3>Check the current status</h3><p>Open the security status page and confirm firmware 1.0.0 is current and minimum safe for your model. Read any open advisory.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: You know which version to install.</span></li>
+                    <li id="step-2"><h3>Get the official release files</h3><p>Download the firmware image, manifest, SHA256SUMS.txt and detached signatures from /downloads. The public source and release key are on the same pages.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: You have the release files and the signatures from the official source.</span></li>
+                    <li id="step-3"><h3>Verify SHA-256 and Ed25519 signature</h3><p>Compare the hash with SHA256SUMS.txt. Verify the detached signature with the Dire Key release public key and confirm its fingerprint. Stop if either check fails.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: The hash and signature are valid.</span></li>
                     <li id="step-4"><h3>Copy to MicroSD or connect USB</h3><p>Place the verified file on a card you control, or connect the signer by USB. Follow the on-device upgrade menu.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: The signer sees the release file.</span></li>
-                    <li id="step-5"><h3>Install and confirm the version</h3><p>Run the upgrade. Do not disconnect power. After reboot, open the version screen and confirm the new version.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: The device shows the recommended version.</span></li>
+                    <li id="step-5"><h3>Install and confirm the version</h3><p>Run the upgrade. Do not disconnect power. After reboot, open the version screen and confirm it reports 1.0.0.</p><span class="step-outcome"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12l5 5L20 6"/></svg>Outcome: The device shows version 1.0.0.</span></li>
                   </ol>
         <h2>Common questions</h2>
-        <div class="accordion" data-accordion id="faq-start-firmware-update"><div class="accordion-item" id="faq-start-firmware-update-1"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-start-firmware-update-1-panel" id="faq-start-firmware-update-1-button"><span>What if verification fails?</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="faq-start-firmware-update-1-panel" role="region" aria-labelledby="faq-start-firmware-update-1-button" hidden><div class="accordion-content"><p>Stop. Discard the file and get it again from the official link on the security status page when a release is published. If it still fails, email support@direkey.world. Do not install it.</p></div></div></div><div class="accordion-item" id="faq-start-firmware-update-2"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-start-firmware-update-2-panel" id="faq-start-firmware-update-2-button"><span>Can I downgrade?</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="faq-start-firmware-update-2-panel" role="region" aria-labelledby="faq-start-firmware-update-2-button" hidden><div class="accordion-content"><p>Downgrades may be blocked or may carry risk. Do not downgrade unless a Dire Key advisory tells you to. Read the release notes first.</p></div></div></div><div class="accordion-item" id="faq-start-firmware-update-3"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-start-firmware-update-3-panel" id="faq-start-firmware-update-3-button"><span>Does updating fix a weak seed?</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="faq-start-firmware-update-3-panel" role="region" aria-labelledby="faq-start-firmware-update-3-button" hidden><div class="accordion-content"><p>No. If a seed was generated with a weakened random source, updating the firmware does not repair it. You must migrate to a new seed.</p></div></div></div></div>      </div>
+        <div class="accordion" data-accordion id="faq-start-firmware-update"><div class="accordion-item" id="faq-start-firmware-update-1"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-start-firmware-update-1-panel" id="faq-start-firmware-update-1-button"><span>What if verification fails?</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="faq-start-firmware-update-1-panel" role="region" aria-labelledby="faq-start-firmware-update-1-button" hidden><div class="accordion-content"><p>Stop. Discard the file and get it again from <a href="/downloads">/downloads</a>. If it still fails, email support@direkey.world. Do not install it.</p></div></div></div><div class="accordion-item" id="faq-start-firmware-update-2"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-start-firmware-update-2-panel" id="faq-start-firmware-update-2-button"><span>Can I downgrade?</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="faq-start-firmware-update-2-panel" role="region" aria-labelledby="faq-start-firmware-update-2-button" hidden><div class="accordion-content"><p>Downgrades may be blocked or may carry risk. Do not downgrade unless a Dire Key advisory tells you to. Read the release notes first.</p></div></div></div><div class="accordion-item" id="faq-start-firmware-update-3"><h3 class="accordion-heading"><button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="faq-start-firmware-update-3-panel" id="faq-start-firmware-update-3-button"><span>Does updating fix a weak seed?</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button></h3><div class="accordion-panel" id="faq-start-firmware-update-3-panel" role="region" aria-labelledby="faq-start-firmware-update-3-button" hidden><div class="accordion-content"><p>No. If a seed was generated with a weakened random source, updating the firmware does not repair it. You must migrate to a new seed.</p></div></div></div></div>      </div>
       <aside>
         <div class="callout callout-danger" role="alert"><div class="callout-icon"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2L12 3z"/><path d="M12 9v5M12 17h.01"/></svg></div><div><strong class="callout-title">Read this first</strong><div class="callout-body"><p>An update does not repair an existing weakened seed. If a release note says a seed must be migrated, updating the firmware is not enough. Follow the migration guide. Never install a build from a random mirror.</p></div></div></div>        <div class="card mt-3"><h3>Next step</h3><p>Continue the checklist or jump to the related guide.</p><div class="product-cta-row"><a class="btn btn-red" href="/start">All start steps</a><a class="btn btn-outline" href="/start/first-run">First run</a></div></div>
         <div class="card mt-3 card-soft"><h3>Never send</h3><p>Seed words, PIN, passphrase, private keys or backup files. Dire Key support will never ask for them.</p></div>
@@ -241,7 +245,11 @@
         <h3>Support</h3>
         <ul>
           <li><a href="/support">Support home</a></li>
+          <li><a href="/downloads">Downloads</a></li>
+          <li><a href="/downloads/source">Public source code</a></li>
           <li><a href="/security/status">Security status</a></li>
+          <li><a href="/security/verification">Verify firmware</a></li>
+          <li><a href="/security/audits">Independent audit</a></li>
           <li><a href="/faq">FAQ</a></li>
           <li><a href="/docs">Docs</a></li>
           <li><a href="/contact">Contact</a></li>

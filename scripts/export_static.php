@@ -85,6 +85,9 @@ function write_asset(string $path, string $contents): void
 rrmdir($dist);
 mkdir($dist, 0777, true);
 copy_tree(PUBLIC_DIR . '/assets', $dist . '/assets');
+if (is_dir(PUBLIC_DIR . '/downloads')) {
+    copy_tree(PUBLIC_DIR . '/downloads', $dist . '/downloads');
+}
 if (is_file(PUBLIC_DIR . '/_headers')) {
     copy(PUBLIC_DIR . '/_headers', $dist . '/_headers');
 }
@@ -196,10 +199,8 @@ $redirects = [
     '/docs/hsm/cli' => '/docs',
     '/docs/community-guides' => '/docs',
     '/docs/how-to-videos' => '/docs',
-    '/docs/downloads' => '/security/status',
+    '/docs/downloads' => '/downloads',
     '/docs/recovery-cards' => '/docs',
-    '/downloads' => '/security/status',
-    '/downloads/*' => '/security/status',
     '/newsletter' => '/contact',
     '/docs/clone-coldcard' => '/docs/clone-dire-key',
     '/docs/coldcard-cosigning' => '/docs/dire-key-cosigning',
